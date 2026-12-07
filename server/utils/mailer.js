@@ -1,6 +1,6 @@
 // Minimal email sender.
 // - If SMTP_* env vars are configured, delivers via SMTP (requires nodemailer).
-// - Otherwise logs the message to the server console (development/testing mode).
+// - Missing/failed delivery returns false; OTP endpoints must check the result.
 
 const fs = require('fs');
 const path = require('path');
@@ -36,16 +36,19 @@ async function sendMail({ to, subject, text, html }) {
   if (!to) return false;
 
   if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+    let transporter;
+    let deliveryTimer;
     try {
       // Lazy require so the server still boots without nodemailer installed
       // as long as no SMTP credentials are configured.
       const nodemailer = require('nodemailer');
-      const transporter = nodemailer.createTransport({
+      transporter = nodemailer.createTransport({
         host: process.env.SMTP_HOST,
         port: Number(process.env.SMTP_PORT || 587),
         secure: process.env.SMTP_SECURE === 'true',
         auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
         connectionTimeout: 4000,
+        dnsTimeout: 4000,
         greetingTimeout: 4000,
         socketTimeout: 5000,
       });
@@ -62,16 +65,29 @@ async function sendMail({ to, subject, text, html }) {
           if (logo) mail.attachments = [logo];
         }
       }
-      await transporter.sendMail(mail);
-      console.log(`[mailer] OTP email sent to ${to}`);
+      const info = await Promise.race([
+        transporter.sendMail(mail),
+        new Promise((_, reject) => {
+          deliveryTimer = setTimeout(() => {
+            const error = new Error('SMTP delivery timed out');
+            error.code = 'ETIMEDOUT';
+            reject(error);
+          }, 15000);
+        }),
+      ]);
+      if (!info.accepted?.length) return false;
+      console.log(`[mailer] Email accepted for ${maskEmail(to)}`);
       return true;
     } catch (err) {
-      console.error('[mailer] SMTP send failed:', err.message);
+      console.error('[mailer] SMTP send failed:', err.code || 'DELIVERY_FAILED', err.responseCode || '');
       return false;
+    } finally {
+      clearTimeout(deliveryTimer);
+      transporter?.close?.();
     }
   }
 
-  console.log(`[mailer][DEV] Email to ${to} — ${subject}\n${text}`);
+  console.error('[mailer] Email delivery unavailable: configure SMTP_HOST, SMTP_USER and SMTP_PASS.');
   return false;
 }
 

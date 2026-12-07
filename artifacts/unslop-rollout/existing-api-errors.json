@@ -1,0 +1,38 @@
+[
+  {
+    "url": "http://localhost:5173/api/tender/2139/bid-opening",
+    "status": 409,
+    "method": "GET",
+    "body": "{\"success\":false,\"error\":{\"code\":\"CONFLICT\",\"message\":\"Bid opening requires tender status BidsClosed/BidOpeningInProgress/TechnicalEvaluationPending (current: Awarded)\"}}"
+  },
+  {
+    "url": "http://localhost:5173/api/tender/2139/bid-opening",
+    "status": 409,
+    "method": "GET",
+    "body": "{\"success\":false,\"error\":{\"code\":\"CONFLICT\",\"message\":\"Bid opening requires tender status BidsClosed/BidOpeningInProgress/TechnicalEvaluationPending (current: Awarded)\"}}"
+  },
+  {
+    "url": "http://localhost:5173/api/loa/tender/2139",
+    "status": 404,
+    "method": "GET",
+    "body": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"No Letter of Award generated for this tender\"}}"
+  },
+  {
+    "url": "http://localhost:5173/api/loa/tender/2139",
+    "status": 404,
+    "method": "GET",
+    "body": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"No Letter of Award generated for this tender\"}}"
+  },
+  {
+    "url": "http://localhost:5173/api/loa/tender/2138",
+    "status": 404,
+    "method": "GET",
+    "body": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"No Letter of Award generated for this tender\"}}"
+  },
+  {
+    "url": "http://localhost:5173/api/loa/tender/2138",
+    "status": 404,
+    "method": "GET",
+    "body": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"No Letter of Award generated for this tender\"}}"
+  }
+]

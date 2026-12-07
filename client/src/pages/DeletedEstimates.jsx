@@ -135,7 +135,7 @@ export default function DeletedEstimates() {
       <div className="flex flex-wrap gap-3 mb-3">
         <div className="relative flex-1 min-w-[200px] max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
-          <input id="search-deleted" name="search" type="text" placeholder="Search by Estimate No, Work Name..." value={searchInput}
+          <input id="search-deleted" name="search" aria-label="Search deleted estimates" type="text" placeholder="Search by Estimate No, Work Name..." value={searchInput}
             onChange={e => setSearchInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && doSearch()}
             className="ec-input pl-9 py-1.5 text-sm" />

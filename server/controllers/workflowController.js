@@ -9,6 +9,7 @@ const { generateFcnNo } = require('../utils/fcnNo');
 const { buildOtpEmailHtml, buildOtpEmailText, buildWorkflowEmailHtml, buildWorkflowEmailText } = require('../utils/emailTemplate');
 const { startSla, stopSla } = require('../utils/sla');
 const { logOtp } = require('../utils/devOtpLog');
+const { deliverOtp, resolveOtpRecipient } = require('../utils/otpDelivery');
 const { resolveApprovalUser } = require('../services/locationScope');
 const { checkPermission } = require('../middleware/rbac');
 
@@ -142,9 +143,10 @@ exports.requestSubmitOtp = async (req, res, next) => {
       [estimateId, userId, hashOtp(code), expiresAt]
     );
 
-    const email = await resolveEmail(userId);
+    const registeredEmail = await resolveEmail(userId);
+    const email = resolveOtpRecipient(registeredEmail, userId);
 
-    await sendMail({
+    const delivery = await deliverOtp({ estimateId, userId, purpose: 'submission', code, mail: {
       to: email,
       subject: 'HMWSSB - OTP Verification for Estimate Submission',
       text: buildOtpEmailText({
@@ -167,7 +169,8 @@ exports.requestSubmitOtp = async (req, res, next) => {
         dateTime: formatIstTime(new Date()),
         expiresInMinutes: 5,
       }),
-    });
+    } });
+    if (!delivery.ok) return res.status(delivery.status).json({ error: delivery.error });
 
     if (process.env.NODE_ENV !== 'production') {
       console.log(`[OTP][DEV] Submit OTP for estimate ${est.EstimateNo} (user ${req.user.Name}): ${code}`);
@@ -514,11 +517,9 @@ exports.requestDgmApproveOtp = async (req, res, next) => {
 
     const userRes = await db.query('SELECT "Email" FROM "Users" WHERE "UserID" = $1', [userId]);
     const registeredEmail = userRes.rows[0]?.Email || null;
-    const devRecipient = process.env.NODE_ENV !== 'production' && process.env.MAIL_DEV_RECIPIENT
-      ? process.env.MAIL_DEV_RECIPIENT : null;
-    const email = devRecipient || registeredEmail;
+    const email = resolveOtpRecipient(registeredEmail, userId);
 
-    await sendMail({
+    const delivery = await deliverOtp({ estimateId, userId, purpose: 'dgm_approve', code, mail: {
       to: email,
       subject: 'HMWSSB - OTP Verification for DGM Approval',
       text: buildOtpEmailText({
@@ -533,7 +534,8 @@ exports.requestDgmApproveOtp = async (req, res, next) => {
         requestedByDesignation: req.user.Designation || 'DGM',
         dateTime: formatIstTime(new Date()), expiresInMinutes: 5,
       }),
-    });
+    } });
+    if (!delivery.ok) return res.status(delivery.status).json({ error: delivery.error });
 
     if (process.env.NODE_ENV !== 'production') {
       console.log(`[OTP][DEV] DGM Approve OTP for estimate ${est.EstimateNo} (user ${req.user.Name}): ${code}`);
@@ -715,16 +717,11 @@ exports.requestSignatureOtp = async (req, res, next) => {
       [estimateId, userId, hashOtp(code), expiresAt]
     );
 
-    // Development override: during non-production runs, deliver all OTPs to the
-    // configured dev mailbox (e.g. kodativamsikrishna@gmail.com) instead of the
-    // GM's registered email, so real-time delivery can be tested.
+    // Keep per-account registered-inbox choices consistent across OTP actions.
     const registeredEmail = userRes.rows[0]?.Email || null;
-    const devRecipient = process.env.NODE_ENV !== 'production' && process.env.MAIL_DEV_RECIPIENT
-      ? process.env.MAIL_DEV_RECIPIENT
-      : null;
-    const email = devRecipient || registeredEmail;
+    const email = resolveOtpRecipient(registeredEmail, userId);
 
-    await sendMail({
+    const delivery = await deliverOtp({ estimateId, userId, purpose: 'signature', code, mail: {
       to: email,
       subject: 'HMWSSB - OTP Verification for Digital Signature',
       text: buildOtpEmailText({
@@ -747,7 +744,8 @@ exports.requestSignatureOtp = async (req, res, next) => {
         dateTime: formatIstTime(new Date()),
         expiresInMinutes: 5,
       }),
-    });
+    } });
+    if (!delivery.ok) return res.status(delivery.status).json({ error: delivery.error });
 
     // Debug only: print the OTP to the backend server console during
     // development. It is never sent to the client in any environment.
@@ -1072,11 +1070,9 @@ async function genericRequestOtp({
 
     const userRes = await db.query('SELECT "Email" FROM "Users" WHERE "UserID" = $1', [userId]);
     const registeredEmail = userRes.rows[0]?.Email || null;
-    const devRecipient = process.env.NODE_ENV !== 'production' && process.env.MAIL_DEV_RECIPIENT
-      ? process.env.MAIL_DEV_RECIPIENT : null;
-    const email = devRecipient || registeredEmail;
+    const email = resolveOtpRecipient(registeredEmail, userId);
 
-    await sendMail({
+    const delivery = await deliverOtp({ estimateId, userId, purpose, code, mail: {
       to: email,
       subject: emailSubject,
       text: buildOtpEmailText({
@@ -1091,7 +1087,8 @@ async function genericRequestOtp({
         requestedByDesignation: req.user.Designation,
         dateTime: formatIstTime(new Date()), expiresInMinutes: 5,
       }),
-    });
+    } });
+    if (!delivery.ok) return res.status(delivery.status).json({ error: delivery.error });
 
     if (process.env.NODE_ENV !== 'production') {
       console.log(`[OTP][DEV] ${purpose} OTP for estimate ${est.EstimateNo} (user ${req.user.Name}): ${code}`);

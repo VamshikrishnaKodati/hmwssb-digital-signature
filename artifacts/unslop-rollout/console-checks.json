@@ -1,0 +1,234 @@
+{
+  "routes": [
+    {
+      "role": "manager",
+      "route": "/dashboard"
+    },
+    {
+      "role": "manager",
+      "route": "/estimates"
+    },
+    {
+      "role": "manager",
+      "route": "/estimates/new"
+    },
+    {
+      "role": "manager",
+      "route": "/estimates/3406"
+    },
+    {
+      "role": "manager",
+      "route": "/estimates/3406/edit"
+    },
+    {
+      "role": "manager",
+      "route": "/estimates/3406/abstract"
+    },
+    {
+      "role": "manager",
+      "route": "/estimates/3406/preview"
+    },
+    {
+      "role": "manager",
+      "route": "/deleted-estimates"
+    },
+    {
+      "role": "manager",
+      "route": "/notifications"
+    },
+    {
+      "role": "manager",
+      "route": "/reports"
+    },
+    {
+      "role": "dgm",
+      "route": "/dashboard"
+    },
+    {
+      "role": "dgm",
+      "route": "/approvals"
+    },
+    {
+      "role": "gm",
+      "route": "/dashboard"
+    },
+    {
+      "role": "cgm",
+      "route": "/dashboard"
+    },
+    {
+      "role": "dop",
+      "route": "/dashboard"
+    },
+    {
+      "role": "ed",
+      "route": "/dashboard"
+    },
+    {
+      "role": "md",
+      "route": "/dashboard"
+    },
+    {
+      "role": "soradmin",
+      "route": "/dashboard"
+    },
+    {
+      "role": "soradmin",
+      "route": "/items"
+    },
+    {
+      "role": "soradmin",
+      "route": "/roles"
+    },
+    {
+      "role": "soradmin",
+      "route": "/users"
+    },
+    {
+      "role": "soradmin",
+      "route": "/users/1"
+    },
+    {
+      "role": "director_admin",
+      "route": "/dashboard"
+    },
+    {
+      "role": "director_admin",
+      "route": "/agencies"
+    },
+    {
+      "role": "director_admin",
+      "route": "/tenders/2139"
+    },
+    {
+      "role": "director_admin",
+      "route": "/loa/2138"
+    },
+    {
+      "role": "finance_clerk",
+      "route": "/dashboard"
+    },
+    {
+      "role": "finance_clerk",
+      "route": "/finance"
+    },
+    {
+      "role": "finance_manager",
+      "route": "/dashboard"
+    },
+    {
+      "role": "finance_head",
+      "route": "/dashboard"
+    },
+    {
+      "role": "tender_officer",
+      "route": "/dashboard"
+    },
+    {
+      "role": "tender_officer",
+      "route": "/tenders"
+    },
+    {
+      "role": "tender_officer",
+      "route": "/tenders/new"
+    },
+    {
+      "role": "tender_officer",
+      "route": "/tenders/2139/edit"
+    },
+    {
+      "role": "tender_officer",
+      "route": "/tenders/2139/preview"
+    },
+    {
+      "role": "tender_officer",
+      "route": "/tenders/2139"
+    },
+    {
+      "role": "site_engineer",
+      "route": "/dashboard"
+    },
+    {
+      "role": "site_engineer",
+      "route": "/progress"
+    },
+    {
+      "role": "site_engineer",
+      "route": "/measurements"
+    },
+    {
+      "role": "billing_officer",
+      "route": "/dashboard"
+    },
+    {
+      "role": "billing_officer",
+      "route": "/billing"
+    },
+    {
+      "role": "admin_officer",
+      "route": "/dashboard"
+    },
+    {
+      "role": "admin_officer",
+      "route": "/audit-logs"
+    },
+    {
+      "role": "admin_officer",
+      "route": "/users"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "role": "director_admin",
+      "url": "http://localhost:5173/tenders/2139",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "role": "director_admin",
+      "url": "http://localhost:5173/tenders/2139",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "role": "director_admin",
+      "url": "http://localhost:5173/tenders/2139",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "director_admin",
+      "url": "http://localhost:5173/tenders/2139",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "director_admin",
+      "url": "http://localhost:5173/loa/2138",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "director_admin",
+      "url": "http://localhost:5173/loa/2138",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "tender_officer",
+      "url": "http://localhost:5173/tenders/2139",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "role": "tender_officer",
+      "url": "http://localhost:5173/tenders/2139",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "role": "tender_officer",
+      "url": "http://localhost:5173/tenders/2139",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "tender_officer",
+      "url": "http://localhost:5173/tenders/2139",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "runtimeErrors": [],
+  "mutations": []
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "Login page only; Option A artwork-backed white panel.",
+  "changedFiles": [
+    "client/src/components/login/DemoAccounts.jsx",
+    "client/src/components/login/PasswordField.jsx",
+    "client/src/pages/Login.jsx",
+    "client/src/styles/login-option-a.css (new)"
+  ],
+  "artworkUnchanged": true,
+  "artworkSha256": "10561cbd8a2d0e02c91dd708fb68b074ad52adc3a5bb712024faf1ded036e97d",
+  "dashboardAndOtherPagesUnchanged": true,
+  "existingUserIndexCssUnchanged": true,
+  "authentication": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+  },
+  "presentationAndInteraction": {
+    "passed": 17,
+    "failed": 0
+  },
+  "consoleErrorsAndWarnings": [],
+  "runtimeErrors": [],
+  "expectedMockResponse": "The pending-authentication check intercepts one login request and returns a simulated 422 to exercise the existing error path. It does not reach the backend.",
+  "build": "npm run build passed, exit 0. Non-blocking Vite plugin-timing warning.",
+  "layouts": [
+    "1440×1000",
+    "1366×768",
+    "768×1024",
+    "375×812",
+    "320×740"
+  ],
+  "themes": "White panel and original artwork retained in both light mode and a persisted dark preference, as requested.",
+  "demo": "Collapsed by default in development; verified absent in actual production build desktop/mobile.",
+  "limitations": [
+    "Sampled text contrast is not a full accessibility certification.",
+    "Artwork text is part of the unchanged image and scales with the image; meaningful alternative text supplies the board identity to assistive technology.",
+    "No deployments, commits, signing or workflow transitions were performed."
+  ],
+  "skillAttribution": "Unslop by Damir Sokolovsky (CC BY 4.0), https://github.com/heydamir/unslop; local UI UX Pro Max accessibility and form guidance."
+}

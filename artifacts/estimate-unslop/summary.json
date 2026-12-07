@@ -1,0 +1,26 @@
+{
+  "filesChangedThisPass": [
+    "client/src/components/Layout.jsx",
+    "client/src/main.jsx",
+    "client/src/pages/EstimateForm.jsx",
+    "client/src/components/estimate/ItemRow.jsx",
+    "client/src/styles/estimate-form.css"
+  ],
+  "checks": {
+    "passed": 13,
+    "failed": 0
+  },
+  "dashboardTests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "indexCssPreserved": true,
+  "calculationAndHandlersChanged": false,
+  "verifiedExampleTotal": "90192.12",
+  "businessMutations": [],
+  "limitations": [
+    "Saving a valid estimate to the database was not performed",
+    "Live approval, OTP and signature transitions were not exercised",
+    "Contrast checks are focused, not full WCAG certification"
+  ]
+}

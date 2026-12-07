@@ -1,0 +1,556 @@
+{
+  "stats": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "dgmDashboard": null,
+        "gmDashboard": null,
+        "cgmDashboard": null,
+        "dopDashboard": null,
+        "edDashboard": null,
+        "mdDashboard": null,
+        "tenderOfficerDashboard": null,
+        "siteEngineerDashboard": null,
+        "billingDashboard": null,
+        "adminDashboard": null,
+        "financeClerkDashboard": null,
+        "financeManagerDashboard": null,
+        "financeHeadDashboard": null,
+        "directorAdminDashboard": null,
+        "soRAdminDashboard": null,
+        "stats": {
+          "total": 3,
+          "draft": 0,
+          "submitted": 1,
+          "reverted": 0,
+          "dgm_approved": 0,
+          "approved": 0,
+          "signed": 0,
+          "tender_published": 0,
+          "agency_selected": 1,
+          "work_started": 0,
+          "work_completed": 0,
+          "billing": 1,
+          "completed": 0,
+          "today": 0,
+          "this_month": 0
+        },
+        "queues": {
+          "myAssigned": 0,
+          "myAssignedActive": 0,
+          "pendingReview": 0,
+          "pendingApproval": 0,
+          "toSign": 0,
+          "readyForTender": 0,
+          "pendingSelection": 0,
+          "pendingStart": 0,
+          "inProgress": 0,
+          "pendingBills": 0,
+          "pendingArchive": 0,
+          "drafts": 0,
+          "reverted": 0,
+          "createdByMe": 3,
+          "submittedCreated": 1,
+          "approvedToGM": 0,
+          "published": 0,
+          "selected": 0,
+          "completedWorks": 0,
+          "submittedBills": 0,
+          "archived": 0
+        },
+        "totalValue": "212844.12",
+        "recentEstimates": [
+          {
+            "EstimateID": 3406,
+            "WorkID": "EST/2026-27/003/0001",
+            "NameOfWork": "Bar bending for high wall construction including cutting, bending and binding",
+            "RegionID": 1,
+            "ZoneID": 1,
+            "DivisionID": 1,
+            "CircleID": 1,
+            "WardID": 3,
+            "WorkCategory": "Water Supply",
+            "GSTPercent": "18.00",
+            "LSProvision": "0.00",
+            "Status": "Submitted",
+            "Version": 15,
+            "CreatedBy": 1,
+            "CreatedDate": "2026-09-23T11:42:47.654Z",
+            "EstimateNo": "EST/2026-27/003/0001",
+            "CurrentOwner": 2,
+            "IsDigitallySigned": true,
+            "DigitallySignedBy": 13,
+            "DigitallySignedDate": "2026-09-23T13:09:09.940Z",
+            "IsCompleted": false,
+            "CompletedDate": null,
+            "ActionTakenReport": "sloved             .\nadding required items\n",
+            "FinancialYear": "2026-27",
+            "SubmissionDate": "2026-09-24T11:17:34.162Z",
+            "WardCode": "003",
+            "Sequence": 1,
+            "Description": null,
+            "LastModifiedBy": 1,
+            "LastModifiedDate": "2026-09-24T11:17:34.162Z",
+            "CertificateID": "HMWSSB-DSC-003406",
+            "SignatureHash": "927f1fa9296c30929c39b64ad6ae435b9b1c4857bb7ad972a46c98bdd1f73495",
+            "StartedDate": null,
+            "StartedBy": null,
+            "CompletedBy": null,
+            "SlaStartedAt": "2026-09-23T11:45:58.054Z",
+            "SlaDueAt": "2026-09-23T19:45:58.054Z",
+            "SlaStatus": "Resolved",
+            "EscalationLevel": 0,
+            "LastEscalatedAt": null,
+            "FCNID": 2019,
+            "AdminSanctionID": 2019,
+            "ReturnRemarks": null,
+            "ReturnedBy": null,
+            "ReturnedAt": null,
+            "TSID": 1841,
+            "FCNAuthorityRole": "DirectorOfAdministration",
+            "FCNAuthorityUserID": 17,
+            "CreatedByName": "Rajesh Kumar",
+            "GrandTotal": "166717.16"
+          },
+          {
+            "EstimateID": 2296,
+            "WorkID": "EST/2026-27/300/0001",
+            "NameOfWork": "Rising main replacement,",
+            "RegionID": 1,
+            "ZoneID": 1,
+            "DivisionID": 1,
+            "CircleID": 1,
+            "WardID": 6,
+            "WorkCategory": "Sewerage",
+            "GSTPercent": "18.00",
+            "LSProvision": "0.00",
+            "Status": "Billing",
+            "Version": 1,
+            "CreatedBy": 1,
+            "CreatedDate": "2026-09-22T19:13:27.993Z",
+            "EstimateNo": "EST/2026-27/300/0001",
+            "CurrentOwner": 9,
+            "IsDigitallySigned": true,
+            "DigitallySignedBy": 13,
+            "DigitallySignedDate": "2026-09-22T19:19:25.300Z",
+            "IsCompleted": false,
+            "CompletedDate": "2026-09-22T21:29:08.520Z",
+            "ActionTakenReport": null,
+            "FinancialYear": "2026-27",
+            "SubmissionDate": "2026-09-22T19:14:10.335Z",
+            "WardCode": "300",
+            "Sequence": 1,
+            "Description": null,
+            "LastModifiedBy": 7,
+            "LastModifiedDate": "2026-09-22T21:29:08.520Z",
+            "CertificateID": "HMWSSB-DSC-002296",
+            "SignatureHash": "b52797e4d1369b457644bad5c05009d55c0c632e8eefe0a45348c5d2ec7964fc",
+            "StartedDate": "2026-09-22T21:29:01.125Z",
+            "StartedBy": 7,
+            "CompletedBy": 7,
+            "SlaStartedAt": "2026-09-22T21:29:01.154Z",
+            "SlaDueAt": "2026-10-22T21:29:01.154Z",
+            "SlaStatus": "Resolved",
+            "EscalationLevel": 0,
+            "LastEscalatedAt": null,
+            "FCNID": 1144,
+            "AdminSanctionID": 1144,
+            "ReturnRemarks": null,
+            "ReturnedBy": null,
+            "ReturnedAt": null,
+            "TSID": 1047,
+            "FCNAuthorityRole": "DirectorOfAdministration",
+            "FCNAuthorityUserID": 17,
+            "CreatedByName": "Rajesh Kumar",
+            "GrandTotal": "39850.96"
+          },
+          {
+            "EstimateID": 2248,
+            "WorkID": "EST/2026-27/001/11724",
+            "NameOfWork": "water connection",
+            "RegionID": 1,
+            "ZoneID": 1,
+            "DivisionID": 1,
+            "CircleID": 1,
+            "WardID": 1,
+            "WorkCategory": "Water Supply",
+            "GSTPercent": "18.00",
+            "LSProvision": "1500.00",
+            "Status": "AgencySelected",
+            "Version": 1,
+            "CreatedBy": 1,
+            "CreatedDate": "2026-09-22T17:34:00.754Z",
+            "EstimateNo": "EST/2026-27/001/11724",
+            "CurrentOwner": 7,
+            "IsDigitallySigned": true,
+            "DigitallySignedBy": 13,
+            "DigitallySignedDate": "2026-09-22T17:54:44.865Z",
+            "IsCompleted": false,
+            "CompletedDate": null,
+            "ActionTakenReport": null,
+            "FinancialYear": "2026-27",
+            "SubmissionDate": "2026-09-22T17:49:29.083Z",
+            "WardCode": "001",
+            "Sequence": 11724,
+            "Description": null,
+            "LastModifiedBy": 17,
+            "LastModifiedDate": "2026-09-22T17:55:37.647Z",
+            "CertificateID": "HMWSSB-DSC-002248",
+            "SignatureHash": "af5e660df08778ed3ce78529f33e0b3345dbd527e1abe15e708a77b11ce450f1",
+            "StartedDate": null,
+            "StartedBy": null,
+            "CompletedBy": null,
+            "SlaStartedAt": "2026-09-22T17:49:29.248Z",
+            "SlaDueAt": "2026-09-23T01:49:29.248Z",
+            "SlaStatus": "Resolved",
+            "EscalationLevel": 0,
+            "LastEscalatedAt": null,
+            "FCNID": 1100,
+            "AdminSanctionID": 1100,
+            "ReturnRemarks": null,
+            "ReturnedBy": null,
+            "ReturnedAt": null,
+            "TSID": 1003,
+            "FCNAuthorityRole": "DirectorOfAdministration",
+            "FCNAuthorityUserID": 17,
+            "CreatedByName": "Rajesh Kumar",
+            "GrandTotal": "6276.00"
+          }
+        ],
+        "role": "Manager",
+        "modules": {
+          "pendingTenders": 1,
+          "agenciesAssigned": 1,
+          "worksInProgress": 0,
+          "billsPending": 0,
+          "awardedTenders": 2,
+          "billsPaid": 0
+        },
+        "managerDashboard": {
+          "pipeline": {
+            "Draft": 0,
+            "DGM": 1,
+            "GM": 0,
+            "CGM": 0,
+            "DOP": 0,
+            "ED": 0,
+            "MD": 0,
+            "FCN": 0,
+            "DirectorAdmin": 0,
+            "GMReview": 0,
+            "DGMReview": 0,
+            "Approved": 2
+          },
+          "statusBreakdown": [
+            {
+              "Status": "Billing",
+              "count": 1
+            },
+            {
+              "Status": "Submitted",
+              "count": 1
+            },
+            {
+              "Status": "AgencySelected",
+              "count": 1
+            }
+          ],
+          "escalation": [
+            {
+              "EstimateID": 3406,
+              "EstimateNo": "EST/2026-27/003/0001",
+              "NameOfWork": "Bar bending for high wall construction including cutting, bending and binding",
+              "Status": "Submitted",
+              "Version": 15,
+              "CreatedDate": "2026-09-23T11:42:47.654Z",
+              "CurrentOwnerName": "Srinivas Reddy",
+              "daysSinceCreated": "74.1430165366666667",
+              "daysAtCurrentStage": "73.1605337998958333",
+              "lastAction": "Submit"
+            },
+            {
+              "EstimateID": 2296,
+              "EstimateNo": "EST/2026-27/300/0001",
+              "NameOfWork": "Rising main replacement,",
+              "Status": "Billing",
+              "Version": 1,
+              "CreatedDate": "2026-09-22T19:13:27.993Z",
+              "CurrentOwnerName": "Administrator",
+              "daysSinceCreated": "74.8300496547222222",
+              "daysAtCurrentStage": "74.7342470555208333",
+              "lastAction": "SubmitBill"
+            },
+            {
+              "EstimateID": 2248,
+              "EstimateNo": "EST/2026-27/001/11724",
+              "NameOfWork": "water connection",
+              "Status": "AgencySelected",
+              "Version": 1,
+              "CreatedDate": "2026-09-22T17:34:00.754Z",
+              "CurrentOwnerName": "Site Engineer",
+              "daysSinceCreated": "74.8991149196875000",
+              "daysAtCurrentStage": "74.8496073844907407",
+              "lastAction": "SelectAgency"
+            }
+          ],
+          "downstream": [
+            {
+              "EstimateID": 2296,
+              "EstimateNo": "EST/2026-27/300/0001",
+              "NameOfWork": "Rising main replacement,",
+              "Status": "Billing",
+              "Version": 1,
+              "GrandTotal": "39850.96",
+              "TenderStatus": "AgreementExecuted",
+              "DownstreamLabel": "Billing"
+            },
+            {
+              "EstimateID": 2248,
+              "EstimateNo": "EST/2026-27/001/11724",
+              "NameOfWork": "water connection",
+              "Status": "AgencySelected",
+              "Version": 1,
+              "GrandTotal": "6276.00",
+              "TenderStatus": "Awarded",
+              "DownstreamLabel": "Agency Selected"
+            }
+          ],
+          "operationalMetrics": {
+            "totalWorks": 3,
+            "runningWorks": 0,
+            "completedWorks": 0,
+            "pendingWorks": 3,
+            "totalTenders": 3,
+            "activeTenders": 1,
+            "awardedTenders": 2,
+            "pendingBills": 0,
+            "totalAmount": "212844.12"
+          },
+          "billing": [],
+          "billingMetrics": {
+            "pendingBillCheck": 0,
+            "checkedToday": 0,
+            "returnedBills": 0,
+            "totalChecked": 0
+          }
+        },
+        "slaSummary": {
+          "estimate": {
+            "Normal": 0,
+            "Warning": 0,
+            "Overdue": 0,
+            "Escalated": 0
+          },
+          "finance": {
+            "Normal": 0,
+            "Warning": 0,
+            "Overdue": 0,
+            "Escalated": 0
+          }
+        }
+      }
+    }
+  },
+  "pipelineApproved": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "EstimateID": 2296,
+          "WorkID": "EST/2026-27/300/0001",
+          "NameOfWork": "Rising main replacement,",
+          "RegionID": 1,
+          "ZoneID": 1,
+          "DivisionID": 1,
+          "CircleID": 1,
+          "WardID": 6,
+          "WorkCategory": "Sewerage",
+          "GSTPercent": "18.00",
+          "LSProvision": "0.00",
+          "Status": "Billing",
+          "Version": 1,
+          "CreatedBy": 1,
+          "CreatedDate": "2026-09-22T19:13:27.993Z",
+          "EstimateNo": "EST/2026-27/300/0001",
+          "CurrentOwner": 9,
+          "IsDigitallySigned": true,
+          "DigitallySignedBy": 13,
+          "DigitallySignedDate": "2026-09-22T19:19:25.300Z",
+          "IsCompleted": false,
+          "CompletedDate": "2026-09-22T21:29:08.520Z",
+          "ActionTakenReport": null,
+          "FinancialYear": "2026-27",
+          "SubmissionDate": "2026-09-22T19:14:10.335Z",
+          "WardCode": "300",
+          "Sequence": 1,
+          "Description": null,
+          "LastModifiedBy": 7,
+          "LastModifiedDate": "2026-09-22T21:29:08.520Z",
+          "CertificateID": "HMWSSB-DSC-002296",
+          "SignatureHash": "b52797e4d1369b457644bad5c05009d55c0c632e8eefe0a45348c5d2ec7964fc",
+          "StartedDate": "2026-09-22T21:29:01.125Z",
+          "StartedBy": 7,
+          "CompletedBy": 7,
+          "SlaStartedAt": "2026-09-22T21:29:01.154Z",
+          "SlaDueAt": "2026-10-22T21:29:01.154Z",
+          "SlaStatus": "Resolved",
+          "EscalationLevel": 0,
+          "LastEscalatedAt": null,
+          "FCNID": 1144,
+          "AdminSanctionID": 1144,
+          "ReturnRemarks": null,
+          "ReturnedBy": null,
+          "ReturnedAt": null,
+          "TSID": 1047,
+          "FCNAuthorityRole": "DirectorOfAdministration",
+          "FCNAuthorityUserID": 17,
+          "CreatedByName": "Rajesh Kumar",
+          "GrandTotal": "39850.96",
+          "CircleName": "1 – Keesara",
+          "daysWaiting": "74.8295598946180556"
+        },
+        {
+          "EstimateID": 2248,
+          "WorkID": "EST/2026-27/001/11724",
+          "NameOfWork": "water connection",
+          "RegionID": 1,
+          "ZoneID": 1,
+          "DivisionID": 1,
+          "CircleID": 1,
+          "WardID": 1,
+          "WorkCategory": "Water Supply",
+          "GSTPercent": "18.00",
+          "LSProvision": "1500.00",
+          "Status": "AgencySelected",
+          "Version": 1,
+          "CreatedBy": 1,
+          "CreatedDate": "2026-09-22T17:34:00.754Z",
+          "EstimateNo": "EST/2026-27/001/11724",
+          "CurrentOwner": 7,
+          "IsDigitallySigned": true,
+          "DigitallySignedBy": 13,
+          "DigitallySignedDate": "2026-09-22T17:54:44.865Z",
+          "IsCompleted": false,
+          "CompletedDate": null,
+          "ActionTakenReport": null,
+          "FinancialYear": "2026-27",
+          "SubmissionDate": "2026-09-22T17:49:29.083Z",
+          "WardCode": "001",
+          "Sequence": 11724,
+          "Description": null,
+          "LastModifiedBy": 17,
+          "LastModifiedDate": "2026-09-22T17:55:37.647Z",
+          "CertificateID": "HMWSSB-DSC-002248",
+          "SignatureHash": "af5e660df08778ed3ce78529f33e0b3345dbd527e1abe15e708a77b11ce450f1",
+          "StartedDate": null,
+          "StartedBy": null,
+          "CompletedBy": null,
+          "SlaStartedAt": "2026-09-22T17:49:29.248Z",
+          "SlaDueAt": "2026-09-23T01:49:29.248Z",
+          "SlaStatus": "Resolved",
+          "EscalationLevel": 0,
+          "LastEscalatedAt": null,
+          "FCNID": 1100,
+          "AdminSanctionID": 1100,
+          "ReturnRemarks": null,
+          "ReturnedBy": null,
+          "ReturnedAt": null,
+          "TSID": 1003,
+          "FCNAuthorityRole": "DirectorOfAdministration",
+          "FCNAuthorityUserID": 17,
+          "CreatedByName": "Rajesh Kumar",
+          "GrandTotal": "6276.00",
+          "CircleName": "1 – Keesara",
+          "daysWaiting": "74.8883706853587963"
+        }
+      ]
+    }
+  },
+  "legacyApproved": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": []
+    }
+  },
+  "links": [
+    {
+      "text": "Prepare EstimateStart a new estimate draft",
+      "href": "/estimates/new"
+    },
+    {
+      "text": "My DraftsEstimates ready to submit",
+      "href": "/estimates?status=Draft&assignedTo=me"
+    },
+    {
+      "text": "Reverted EstimatesReturned for rework",
+      "href": "/estimates?status=Reverted&assignedTo=me"
+    },
+    {
+      "text": "View all",
+      "href": "/estimates?createdBy=me"
+    },
+    {
+      "text": "CURRENT STAGEManager0Submit / Preparation",
+      "href": "/estimates?createdBy=me&stage=Draft"
+    },
+    {
+      "text": "DGM1Verification",
+      "href": "/estimates?createdBy=me&stage=DGM"
+    },
+    {
+      "text": "GM0Recommendation",
+      "href": "/estimates?createdBy=me&stage=GM"
+    },
+    {
+      "text": "CGM0Submission",
+      "href": "/estimates?createdBy=me&stage=CGM"
+    },
+    {
+      "text": "DOP0Approval",
+      "href": "/estimates?createdBy=me&stage=DOP"
+    },
+    {
+      "text": "ED0Approval",
+      "href": "/estimates?createdBy=me&stage=ED"
+    },
+    {
+      "text": "MD0Final Approval",
+      "href": "/estimates?createdBy=me&stage=MD"
+    },
+    {
+      "text": "Approved2Completed",
+      "href": "/estimates?createdBy=me&stage=Approved"
+    },
+    {
+      "text": "3Estimates Prepared",
+      "href": "/estimates?createdBy=me"
+    },
+    {
+      "text": "0Approved",
+      "href": "/estimates?status=Signed%2CApproved&createdBy=me"
+    },
+    {
+      "text": "2Work Awarded",
+      "href": "/tenders?status=Awarded&createdBy=me"
+    },
+    {
+      "text": "0Work in Progress",
+      "href": "/estimates?status=WorkStarted&createdBy=me"
+    },
+    {
+      "text": "0Work Completed",
+      "href": "/estimates?status=Completed&createdBy=me"
+    },
+    {
+      "text": "0Bills to Check",
+      "href": "/billing?owner=me"
+    },
+    {
+      "text": "View all",
+      "href": "/billing?owner=me"
+    }
+  ]
+}

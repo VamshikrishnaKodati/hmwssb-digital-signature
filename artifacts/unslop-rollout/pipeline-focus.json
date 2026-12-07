@@ -1,0 +1,32 @@
+[
+  {
+    "role": "dgm",
+    "status": "passed",
+    "focus": {
+      "class": "workflow-stage-card enterprise-stage current-stage-card",
+      "visible": true,
+      "outline": "solid",
+      "width": "2px"
+    }
+  },
+  {
+    "role": "director_admin",
+    "status": "passed",
+    "focus": {
+      "class": "workflow-stage-card enterprise-stage",
+      "visible": true,
+      "outline": "solid",
+      "width": "2px"
+    }
+  },
+  {
+    "role": "finance_head",
+    "status": "passed",
+    "focus": {
+      "class": "workflow-stage-card enterprise-stage",
+      "visible": true,
+      "outline": "solid",
+      "width": "2px"
+    }
+  }
+]

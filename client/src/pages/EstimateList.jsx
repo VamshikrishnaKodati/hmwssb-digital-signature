@@ -388,7 +388,7 @@ export default function EstimateList() {
       <div className="flex items-center gap-2 mb-2">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
-          <input id="search-estimate" name="search" type="text" placeholder="Search by Estimate No, Name of Work or ID..." value={search}
+          <input id="search-estimate" name="search" aria-label="Search estimates" type="text" placeholder="Search by Estimate No, Name of Work or ID..." value={search}
             onChange={e => setSearch(e.target.value)}
             className="ec-input pl-9 py-1.5 text-sm w-full" onKeyDown={e => e.key === 'Enter' && loadEstimates({ page: 1 })} />
         </div>

@@ -1,0 +1,951 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\vamsh\\hmwssb-digital-signature\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/06-dashboard-integrity.spec.js",
+      "tests/e2e/07-workflow-progress.spec.js",
+      "--reporter=list,json",
+      "--output=artifacts/ui-pilot/existing-test-output"
+    ],
+    "configFile": "C:\\Users\\vamsh\\hmwssb-digital-signature\\playwright.config.js",
+    "rootDir": "C:/Users/vamsh/hmwssb-digital-signature/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/vamsh/hmwssb-digital-signature/artifacts/ui-pilot/existing-test-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/vamsh/hmwssb-digital-signature/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "06-dashboard-integrity.spec.js",
+      "file": "06-dashboard-integrity.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Dashboard data integrity (real data, KPI = drilldown)",
+          "file": "06-dashboard-integrity.spec.js",
+          "line": 31,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Manager dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2976,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:50:49.329Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-4dec932ae0131bfcbf91",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "DGM dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1786,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:50:52.824Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-9f125354ada163bd99dd",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "GM dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1822,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:50:54.629Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-dde6cae9853ce7faadae",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "CGM dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1839,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:50:56.462Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-411cdb60769a5535fea6",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "DOP dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1678,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:50:58.313Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-61c3d17eda632790362a",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "ED dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1772,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:00.005Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-2712b0f898bc972a44fb",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "MD dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1735,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:01.792Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-7a8270df73df7a1654d3",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "DirectorOfAdministration dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1947,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:03.539Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-7011d5b5ae794527276a",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FinanceClerk dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2527,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:05.499Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-b27fb4eb9009cbcfa6f6",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FinanceManager dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1929,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:08.046Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-8c97b8577d4be990b7b7",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FinanceHead dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1811,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:09.992Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-9c249717ebe2f0897fc1",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "TenderOfficer dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2161,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:11.819Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-7f4d84e1f85b4e0ec2d6",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "SiteEngineer dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1789,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:13.998Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-8a7ccfbdee31bdccaeaa",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "BillingOfficer dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2136,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:15.800Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-0dab3574501725334f8c",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "Administrator dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1852,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:17.950Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-655cb3f67fb5cd1eb2a9",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "SoRAdmin dashboard renders real data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1980,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:19.815Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "90882fbfa5b05a9a8cbe-5d4fd0f01af5ca27f39e",
+              "file": "06-dashboard-integrity.spec.js",
+              "line": 33,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "07-workflow-progress.spec.js",
+      "file": "07-workflow-progress.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Frozen WorkflowProgress — current-phase-only",
+          "file": "07-workflow-progress.spec.js",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ESTIMATE record (Draft): only ESTIMATE tracker, NO future phase rows",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 22234,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n\n    at C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js:17:22",
+                        "location": {
+                          "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                          "column": 22,
+                          "line": 17
+                        },
+                        "snippet": "  15 |     await page.goto('/estimates/2429'); // Draft\n  16 |     const wf = page.locator('[data-testid=\"workflow-progress\"]');\n> 17 |     await expect(wf).toBeVisible({ timeout: 20000 });\n     |                      ^\n  18 |\n  19 |     // Only ESTIMATE renders as the active tracker\n  20 |     await expect(page.locator('[data-testid=\"phase-active-0\"]')).toBeVisible();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                            "column": 22,
+                            "line": 17
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n\n\n  15 |     await page.goto('/estimates/2429'); // Draft\n  16 |     const wf = page.locator('[data-testid=\"workflow-progress\"]');\n> 17 |     await expect(wf).toBeVisible({ timeout: 20000 });\n     |                      ^\n  18 |\n  19 |     // Only ESTIMATE renders as the active tracker\n  20 |     await expect(page.locator('[data-testid=\"phase-active-0\"]')).toBeVisible();\n    at C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js:17:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:21.828Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-57e55-racker-NO-future-phase-rows\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-57e55-racker-NO-future-phase-rows\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-57e55-racker-NO-future-phase-rows\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                        "column": 22,
+                        "line": 17
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1490a42235f9e53ed1c9-02a828dd45cb044a3a39",
+              "file": "07-workflow-progress.spec.js",
+              "line": 13,
+              "column": 3
+            },
+            {
+              "title": "PROCUREMENT record (FCNGenerated): ESTIMATE COMPLETE + PROCUREMENT tracker only",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 22463,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n\n    at C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js:39:22",
+                        "location": {
+                          "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                          "column": 22,
+                          "line": 39
+                        },
+                        "snippet": "  37 |     await page.goto('/estimates/2430'); // FCNGenerated\n  38 |     const wf = page.locator('[data-testid=\"workflow-progress\"]');\n> 39 |     await expect(wf).toBeVisible({ timeout: 20000 });\n     |                      ^\n  40 |\n  41 |     // \"ESTIMATE\" is a compact complete summary (green)\n  42 |     await expect(page.locator('[data-testid=\"phase-0\"]')).toHaveCount(1);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                            "column": 22,
+                            "line": 39
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n\n\n  37 |     await page.goto('/estimates/2430'); // FCNGenerated\n  38 |     const wf = page.locator('[data-testid=\"workflow-progress\"]');\n> 39 |     await expect(wf).toBeVisible({ timeout: 20000 });\n     |                      ^\n  40 |\n  41 |     // \"ESTIMATE\" is a compact complete summary (green)\n  42 |     await expect(page.locator('[data-testid=\"phase-0\"]')).toHaveCount(1);\n    at C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js:39:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:51:45.006Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-cbb27-TE-PROCUREMENT-tracker-only\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-cbb27-TE-PROCUREMENT-tracker-only\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-cbb27-TE-PROCUREMENT-tracker-only\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                        "column": 22,
+                        "line": 39
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1490a42235f9e53ed1c9-d02299adf212355479ee",
+              "file": "07-workflow-progress.spec.js",
+              "line": 35,
+              "column": 3
+            },
+            {
+              "title": "WORK EXECUTION record (WorkStarted): 4 completed summaries + WORK EXECUTION tracker only",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 22223,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n\n    at C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js:62:22",
+                        "location": {
+                          "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                          "column": 22,
+                          "line": 62
+                        },
+                        "snippet": "  60 |     await page.goto('/estimates/2748'); // WorkStarted\n  61 |     const wf = page.locator('[data-testid=\"workflow-progress\"]');\n> 62 |     await expect(wf).toBeVisible({ timeout: 20000 });\n     |                      ^\n  63 |\n  64 |     // Completed summaries for the 4 prior sections\n  65 |     await expect(page.locator('[data-testid=\"phase-0\"]')).toContainText('ESTIMATE');"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                            "column": 22,
+                            "line": 62
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n\n\n  60 |     await page.goto('/estimates/2748'); // WorkStarted\n  61 |     const wf = page.locator('[data-testid=\"workflow-progress\"]');\n> 62 |     await expect(wf).toBeVisible({ timeout: 20000 });\n     |                      ^\n  63 |\n  64 |     // Completed summaries for the 4 prior sections\n  65 |     await expect(page.locator('[data-testid=\"phase-0\"]')).toContainText('ESTIMATE');\n    at C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js:62:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:52:08.453Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-5d52b-WORK-EXECUTION-tracker-only\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-5d52b-WORK-EXECUTION-tracker-only\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-5d52b-WORK-EXECUTION-tracker-only\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                        "column": 22,
+                        "line": 62
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1490a42235f9e53ed1c9-96c690c6dc1a93588034",
+              "file": "07-workflow-progress.spec.js",
+              "line": 58,
+              "column": 3
+            },
+            {
+              "title": "Stage click opens workflow stage detail drawer with canonical label",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 21990,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n\n    at C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js:87:22",
+                        "location": {
+                          "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                          "column": 22,
+                          "line": 87
+                        },
+                        "snippet": "  85 |     await page.goto('/estimates/2430'); // FCNGenerated\n  86 |     const wf = page.locator('[data-testid=\"workflow-progress\"]');\n> 87 |     await expect(wf).toBeVisible({ timeout: 20000 });\n     |                      ^\n  88 |\n  89 |     const stageBtn = wf.locator('button', { hasText: 'Administrative Sanction' }).first();\n  90 |     await stageBtn.click();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                            "column": 22,
+                            "line": 87
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=\"workflow-progress\"]')\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"workflow-progress\"]')\u001b[22m\n\n\n  85 |     await page.goto('/estimates/2430'); // FCNGenerated\n  86 |     const wf = page.locator('[data-testid=\"workflow-progress\"]');\n> 87 |     await expect(wf).toBeVisible({ timeout: 20000 });\n     |                      ^\n  88 |\n  89 |     const stageBtn = wf.locator('button', { hasText: 'Administrative Sanction' }).first();\n  90 |     await stageBtn.click();\n    at C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js:87:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:52:31.662Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-4821e-drawer-with-canonical-label\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-4821e-drawer-with-canonical-label\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\vamsh\\hmwssb-digital-signature\\artifacts\\ui-pilot\\existing-test-output\\07-workflow-progress-Froze-4821e-drawer-with-canonical-label\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\vamsh\\hmwssb-digital-signature\\tests\\e2e\\07-workflow-progress.spec.js",
+                        "column": 22,
+                        "line": 87
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1490a42235f9e53ed1c9-0806adc495eb658f1caf",
+              "file": "07-workflow-progress.spec.js",
+              "line": 83,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T14:50:48.798Z",
+    "duration": 125687.076,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

@@ -47,6 +47,13 @@ export default function Layout({ children }) {
   const location = useLocation()
   const navigate = useNavigate()
   const nav = useNavigation()
+  const isPrintRoute = location.pathname.startsWith('/print/')
+  const isManagerDashboard = location.pathname === '/dashboard' && user?.Designation === 'Manager'
+  const isEstimateDetail = /^\/estimates\/\d+(?:\/view)?\/?$/.test(location.pathname)
+  const isEstimateForm = location.pathname === '/estimates/new' || /^\/estimates\/\d+\/edit\/?$/.test(location.pathname)
+  const isDocumentPreview = /^\/estimates\/\d+\/preview\/?$/.test(location.pathname) || /^\/loa\/\d+\/?$/.test(location.pathname)
+  const isPilot = !isPrintRoute
+  const isEnterprisePage = isPilot && !isManagerDashboard && !isEstimateDetail && !isEstimateForm && !isDocumentPreview
 
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 1023px)').matches)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
@@ -59,6 +66,8 @@ export default function Layout({ children }) {
   }, [isDark])
 
   useEffect(() => {
+    // Operational screens use a static shell; document routes retain their layout.
+    if (isPilot) return
     const shell = document.querySelector('.app-shell')
     const animatedNodes = document.querySelectorAll('.app-header, .app-breadcrumb, .app-main')
 
@@ -124,7 +133,8 @@ export default function Layout({ children }) {
     : ''
 
   return (
-    <div className="app-shell flex h-screen overflow-hidden">
+    <div className={`app-shell flex h-screen overflow-hidden${isPilot ? ' pilot-shell enterprise-shell' : ''}${isManagerDashboard ? ' manager-dashboard-shell' : ''}${isEstimateForm ? ' estimate-form-shell' : ''}`}>
+      {isPilot && <a href="#app-main" className="pilot-skip-link">Skip to content</a>}
       <NavigationDrawer
         visibleItems={visibleItems}
         currentPath={location.pathname}
@@ -257,7 +267,7 @@ export default function Layout({ children }) {
           </div>
         )}
 
-        <main className={`app-main flex-1 overflow-y-auto p-3 md:p-5`} id="app-main">
+        <main className={`app-main flex-1 overflow-y-auto p-3 md:p-5${isEnterprisePage ? ' enterprise-main' : ''}${isDocumentPreview ? ' enterprise-document-main' : ''}`} id="app-main" tabIndex={isPilot ? -1 : undefined}>
           {children}
         </main>
       </div>

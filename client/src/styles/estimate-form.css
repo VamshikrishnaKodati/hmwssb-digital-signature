@@ -1,0 +1,85 @@
+/* Create Estimate redline pass. Guidance: Unslop by Damir Sokolovsky
+   https://github.com/heydamir/unslop. Presentation only; print is excluded. */
+.ew-apply-label, .estimate-table-hint { display: none; }
+@media screen {
+  .estimate-form-shell .estimate-readonly-notice { background: var(--pilot-positive-bg) !important; border-color: var(--pilot-border); }
+  .estimate-form-shell .estimate-readonly-notice > :is(div:first-child, p) { color: var(--pilot-positive) !important; }
+  .app-shell.pilot-shell.estimate-form-shell .app-header { background: #122b49 !important; border-color: #3d5573 !important; height: 64px; }
+  .app-shell.pilot-shell.estimate-form-shell .app-header :is(p, a, button, svg, .text-sky-500, .text-sky-600, .text-sky-700) { color: #e7eef9 !important; }
+  .estimate-form-shell .app-header > a img { padding: 3px; background: white; border-radius: 4px; }
+  .estimate-form-shell .app-header > a p:first-child { font-size: 16px; }
+  .estimate-form-shell .app-header > a p + p { font-size: 12px; }
+  .app-shell.pilot-shell.estimate-form-shell .app-header button:hover { background: #2c4668 !important; }
+  .app-shell.pilot-shell.estimate-form-shell .app-header [role="menu"] :is(p, a, button, svg) { color: var(--pilot-text) !important; }
+  .app-shell.pilot-shell.estimate-form-shell .app-header [role="menu"] :is(a, button):hover { background: var(--pilot-raised) !important; }
+  .estimate-form-shell .app-header :is(button, a):focus-visible { outline-color: #c3daff !important; }
+  .app-shell.pilot-shell.estimate-form-shell #app-navigation > div:last-child button { color: var(--pilot-danger) !important; }
+  .estimate-form-shell .estimate-form-pilot { height: auto; min-height: 100%; gap: 20px; max-width: 1560px; margin-inline: auto; }
+  .estimate-form-heading { padding: 0 0 0 16px; border-left: 3px solid var(--pilot-blue); }
+  .estimate-form-heading > p:first-child { color: var(--pilot-secondary); font-size: 12px; margin-bottom: 6px; }
+  .estimate-form-heading h1 { color: var(--pilot-text); font-size: 28px; font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
+  .estimate-form-heading > p:last-child { color: var(--pilot-secondary); font-size: 14px; margin-top: 8px; }
+  .app-shell.estimate-form-shell .ew-frame { background: none; box-shadow: none; border: 0; padding: 0; gap: 20px; flex: none; }
+  .app-shell.estimate-form-shell .ew-loc-bar { padding: 20px; background: var(--pilot-surface) !important; border: 1px solid var(--pilot-border) !important; border-radius: 10px; backdrop-filter: none; }
+  .estimate-form-shell .ew-loc-bar fieldset > div { gap: 12px; }
+  .estimate-form-shell .ew-loc-label { font-size: 12px !important; letter-spacing: 0; text-transform: none; color: var(--pilot-secondary) !important; margin-bottom: 6px; }
+  .estimate-form-shell .ew-loc-label > span, .estimate-form-shell .ec-error-text { color: var(--pilot-danger) !important; }
+  .app-shell.estimate-form-shell .ew-loc-input.border-red-500 { border-color: var(--pilot-danger); }
+  .estimate-form-shell :is(.ew-loc-input, .ew-items-search)::placeholder { color: var(--pilot-muted); }
+  .app-shell.estimate-form-shell .ew-loc-input { height: 40px; padding: 8px 12px; background: var(--pilot-surface) !important; color: var(--pilot-text) !important; border-color: var(--pilot-control); font-size: 14px; font-weight: 400; }
+  .estimate-form-shell .ew-workspace { gap: 20px; }
+  .app-shell.estimate-form-shell .ew-items-panel { background: var(--pilot-surface) !important; border: 1px solid var(--pilot-border); border-radius: 10px; box-shadow: none; }
+  .app-shell.estimate-form-shell .ew-items-headerbar { padding: 16px; background: var(--pilot-surface) !important; border-color: var(--pilot-border) !important; }
+  .estimate-form-shell .ew-items-headerbar h3 { font-size: 15px; font-weight: 600; color: var(--pilot-text); }
+  .app-shell.estimate-form-shell .ew-items-count { font-size: 12px; background: var(--pilot-raised) !important; color: var(--pilot-secondary) !important; font-weight: 400; }
+  .app-shell.estimate-form-shell .ew-item-scroll { overflow: auto; max-height: 420px; }
+  .estimate-form-shell .ew-item-table { --ew-cols: 36px minmax(220px, 1fr) 96px 44px 44px 44px 44px 72px 54px 90px 104px 112px; min-width: 1072px; }
+  .app-shell.estimate-form-shell .ew-grid-row { min-height: 60px; border-color: var(--pilot-border); }
+  .app-shell.estimate-form-shell .ew-grid-row-odd { background: var(--pilot-surface); }
+  .app-shell.estimate-form-shell .ew-grid-row:has(button[aria-label="Done editing"]) { background: var(--pilot-blue-soft) !important; box-shadow: inset 3px 0 var(--pilot-blue); }
+  .app-shell.estimate-form-shell .ew-grid-head { min-height: 40px; background: var(--pilot-raised); }
+  .app-shell.estimate-form-shell .ew-th { color: var(--pilot-secondary); font-size: 11px; letter-spacing: 0; font-weight: 500; }
+  .estimate-form-shell .ew-grid-cell { padding: 8px 4px; font-size: 13px; }
+  .estimate-form-shell .ew-desc-cell { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding-inline: 12px; }
+  .estimate-form-shell .ew-desc-cell > span:first-child { font-weight: 600; font-size: 13px; }
+  .estimate-form-shell .ew-desc-cell > span + span { font-size: 13px; line-height: 1.5; }
+  .app-shell.estimate-form-shell .ew-frame :is(.text-slate-400, .text-slate-500, .text-slate-600, .text-slate-700) { color: var(--pilot-secondary) !important; }
+  .app-shell.estimate-form-shell .ew-frame :is(.text-slate-800, .text-slate-900) { color: var(--pilot-text) !important; }
+  .app-shell.estimate-form-shell .ew-frame :is(.ew-dim-input, .ew-items-search, .ew-grid-cell select) { background: var(--pilot-surface) !important; color: var(--pilot-text) !important; border: 1px solid var(--pilot-control); font-size: 13px; min-height: 36px; border-radius: 6px; }
+  .estimate-form-shell .ew-grid-row button { min-width: 32px; min-height: 36px; }
+  .estimate-form-shell .ew-grid-row button[aria-label="Done editing"] { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 6px; font-size: 12px; color: var(--pilot-positive); background: var(--pilot-positive-bg); }
+  .estimate-form-shell .ew-apply-label { display: inline; }
+  .app-shell.estimate-form-shell .ew-add-item-btn { min-height: 36px; background: var(--pilot-surface) !important; color: var(--pilot-blue) !important; border-color: var(--pilot-control); font-size: 13px; font-weight: 500; }
+  .estimate-form-shell .ew-items-empty { margin: 16px; padding: 28px 16px; font-size: 14px; color: var(--pilot-secondary); }
+  .estimate-form-shell .ew-summary-panel { gap: 12px; }
+  .app-shell.estimate-form-shell .ew-sum-card { background: var(--pilot-surface) !important; border: 1px solid var(--pilot-border) !important; padding: 16px; border-radius: 10px; box-shadow: none; }
+  .app-shell.estimate-form-shell .ew-sum-card h4 { font-size: 13px; color: var(--pilot-text) !important; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .estimate-form-shell .ew-sum-card > div:first-child > div { font-size: 13px; margin-top: 12px; }
+  .estimate-form-shell .ew-sum-card > div:first-child > div > div { gap: 12px; min-height: 24px; }
+  .estimate-form-shell .ew-sum-card > div:last-child { margin-top: 16px; border-color: var(--pilot-border) !important; }
+  .estimate-form-shell .ew-sum-card button { min-height: 36px; font-size: 12px; font-weight: 500; background: var(--pilot-surface) !important; color: var(--pilot-blue) !important; border-color: var(--pilot-control); }
+  .app-shell.estimate-form-shell #gst { min-height: 32px; font-size: 13px; background: var(--pilot-surface) !important; color: var(--pilot-text) !important; border-color: var(--pilot-control); }
+  .app-shell.estimate-form-shell .ew-sum-grand { background: var(--pilot-blue-soft) !important; border-color: var(--pilot-blue) !important; }
+  .estimate-form-shell .ew-sum-grand > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 12px; }
+  .app-shell.estimate-form-shell .ew-sum-grand > div:last-child > span:last-child { font-size: 26px; font-weight: 600; color: var(--pilot-blue) !important; letter-spacing: -.025em; }
+  .estimate-form-shell .ew-sum-grand > div:last-child > span:first-child { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .app-shell.estimate-form-shell .ew-action-wrap { padding: 16px 0; border: 0; border-top: 1px solid var(--pilot-border); border-radius: 0; background: none; backdrop-filter: none; box-shadow: none; }
+  .estimate-form-shell .ew-action-wrap button { min-height: 40px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+  .app-shell.estimate-form-shell .ew-action-btn { color: var(--pilot-secondary); }
+  .app-shell.estimate-form-shell .ew-action-reset { margin-left: 8px; border-left: 1px solid var(--pilot-border); border-radius: 0; padding-left: 20px; }
+  .app-shell.estimate-form-shell .ew-action-reset:hover { color: var(--pilot-danger); }
+  @media (max-width: 1199px) {
+    .estimate-form-shell .ew-summary-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .estimate-form-shell .estimate-table-hint { display: block; font-size: 12px; color: var(--pilot-secondary); padding: 8px 16px; }
+  }
+  @media (max-width: 767px) {
+    .app-shell.estimate-form-shell .app-header { height: 60px; }
+    .estimate-form-heading h1 { font-size: 24px; }
+    .app-shell.estimate-form-shell .ew-loc-bar { padding: 16px; }
+    .app-shell.estimate-form-shell .ew-loc-input { min-height: 44px; font-size: 16px; }
+    .estimate-form-shell .ew-summary-panel { grid-template-columns: 1fr; }
+    .estimate-form-shell .ew-action-wrap > div { gap: 12px; }
+    .estimate-form-shell .ew-action-wrap button { min-height: 44px; }
+    .estimate-form-shell .ew-action-wrap > div > div { gap: 8px; }
+  }
+}

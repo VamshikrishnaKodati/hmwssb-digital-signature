@@ -42,7 +42,7 @@ const FALLBACK_ACCOUNTS = [
 const FALLBACK_DEV_PASSWORD = 'password123'
 
 export default function DemoAccounts({ onSelect, className = '' }) {
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(false)
   const [accounts, setAccounts] = useState(FALLBACK_ACCOUNTS)
   const [devPassword, setDevPassword] = useState(FALLBACK_DEV_PASSWORD)
   const [error, setError] = useState('')
@@ -86,6 +86,8 @@ export default function DemoAccounts({ onSelect, className = '' }) {
     <div className={`border border-[#CBD5E1] rounded-lg overflow-hidden ${className}`}>
       <button
         type="button"
+        aria-expanded={open}
+        aria-controls="login-demo-accounts"
         onClick={() => setOpen(o => !o)}
         className="w-full flex items-center justify-between px-3 py-2 text-[11px] text-[#475569] hover:bg-[#F8FAFC] transition-colors"
       >
@@ -97,7 +99,7 @@ export default function DemoAccounts({ onSelect, className = '' }) {
         {open ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
       </button>
       {open && (
-        <div className="px-3 pb-3 pt-1 space-y-1 animate-fadeIn">
+        <div id="login-demo-accounts" className="px-3 pb-3 pt-1 space-y-1">
           {error ? (
             <p className="text-[10px] text-[#EF4444]">{error}</p>
           ) : (

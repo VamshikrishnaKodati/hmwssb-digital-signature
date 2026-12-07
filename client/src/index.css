@@ -1273,13 +1273,9 @@
 
   /* Desktop table vs mobile cards toggle */
   @media (max-width: 767px) {
-    .ew-item-table,
-    .ew-detail-row {
-      display: none;
-    }
     .ew-item-scroll {
       max-height: none;
-      overflow: visible;
+      overflow: auto;
     }
     .ew-frame,
     .ew-workspace,

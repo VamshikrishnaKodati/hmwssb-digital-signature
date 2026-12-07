@@ -1,0 +1,14 @@
+{
+  "userId": 2,
+  "name": "Srinivas Reddy",
+  "designation": "DGM",
+  "email": "vamshikrishnakodati14@gmail.com",
+  "emailChangedUserIds": [
+    2
+  ],
+  "otherUserFieldsUnchanged": true,
+  "otherMailSettingsPreserved": true,
+  "registeredInboxUserIds": [
+    "2"
+  ]
+}

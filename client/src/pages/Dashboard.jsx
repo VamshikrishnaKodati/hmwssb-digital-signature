@@ -1,6 +1,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import api from '../utils/api'
 import RoleDashboardRouter from './dashboards/RoleDashboardRouter'
+import { roleLabel } from '../config/navConfig'
 
 export default function Dashboard() {
   const [data, setData] = useState(null)
@@ -36,6 +37,13 @@ export default function Dashboard() {
 
   return (
     <Suspense fallback={<div className="ec-loader"><div className="ec-spinner" /></div>}>
+      {data.role !== 'Manager' && (
+        <header className="enterprise-dashboard-heading">
+          <p>HMWSSB · Works administration</p>
+          <h1>{roleLabel(data.role)} workspace</h1>
+          <p>{user.Name}</p>
+        </header>
+      )}
       <RoleDashboardRouter role={data.role} props={{ ...data, user }} />
     </Suspense>
   )

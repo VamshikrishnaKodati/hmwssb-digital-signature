@@ -1,0 +1,12 @@
+[
+  {
+    "role": "manager",
+    "check": "Existing ownership-gated actions",
+    "status": "passed"
+  },
+  {
+    "role": "dgm",
+    "check": "Existing ownership-gated actions",
+    "status": "passed"
+  }
+]

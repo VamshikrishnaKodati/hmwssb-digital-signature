@@ -3,11 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { LogIn, User } from 'lucide-react'
 import toast from 'react-hot-toast'
-import Logo from '../components/Logo'
 import InputField from '../components/login/InputField'
 import PasswordField from '../components/login/PasswordField'
 import LoadingButton from '../components/login/LoadingButton'
 import DemoAccounts from '../components/login/DemoAccounts'
+import '../styles/login-option-a.css'
 
 const validators = {
   username: (v) => {
@@ -109,28 +109,20 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('/image.png')" }}>
-      <div className="absolute inset-0 bg-white/55 pointer-events-none" />
-      <div className="relative z-10 bg-white border-b border-[#E5E7EB] px-5 sm:px-6 py-3 flex items-center justify-center gap-4">
-        <Logo size={36} />
-        <div className="text-center">
-          <p className="text-xs sm:text-sm font-semibold text-[#1E293B] leading-tight">HYDERABAD METROPOLITAN WATER SUPPLY AND SEWERAGE BOARD</p>
-          <p className="text-xs text-[#475569] font-medium mt-0.5">Government of Telangana &middot; Works Management System</p>
-        </div>
-      </div>
-
-      <div className="flex-1 flex items-center justify-center px-4 py-10 relative z-10">
-        <div className="w-full max-w-[440px]">
-          <div className="bg-white rounded-2xl shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#CBD5E1] overflow-hidden">
-            <div className="h-1.5 bg-gradient-to-r from-[#2563EB] via-[#2563EB]/80 to-[#2563EB]/60" />
-
-            <div className="px-6 pt-5 pb-2 text-center">
-              <Logo size={100} />
-              <h2 className="text-lg font-bold text-[#0F172A] mt-3">Welcome Back</h2>
-              <p className="text-xs text-[#475569] mt-1">Sign in to your account</p>
+    <div className="enterprise-login login-option-a">
+      <img className="login-option-a-artwork" src="/image.png"
+        alt="HMWSSB — Hyderabad Metropolitan Water Supply and Sewerage Board. Clean water, healthy Hyderabad, brighter tomorrow."
+        fetchpriority="high" />
+      <main className="login-option-a-main">
+        <div className="login-option-a-workspace">
+          <section className="login-option-a-panel" aria-labelledby="login-heading">
+            <div className="login-option-a-heading">
+              <p className="login-option-a-context">Works Management System</p>
+              <h1 id="login-heading">Sign in</h1>
+              <p>Use your HMWSSB account to continue</p>
             </div>
 
-            <form onSubmit={handleSubmit} noValidate className="px-6 pb-5 space-y-[14px]">
+            <form onSubmit={handleSubmit} noValidate className="login-option-a-form">
               <InputField
                 ref={usernameRef}
                 label="Username"
@@ -167,25 +159,20 @@ export default function Login() {
                 loading={loading}
                 loadingText="Signing In..."
                 disabled={loading}
-                className="ec-btn-primary w-full justify-center h-[50px] text-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
+                className="ec-btn-primary w-full justify-center h-[48px] text-sm"
               >
                 <LogIn className="w-4 h-4" />
                 Sign In
               </LoadingButton>
             </form>
-          </div>
-
-          {import.meta.env.DEV && <DemoAccounts onSelect={handleDemoSelect} className="mt-6" />}
+            {import.meta.env.DEV && <DemoAccounts onSelect={handleDemoSelect} className="login-option-a-demo" />}
+          </section>
+          <footer className="login-option-a-footer">
+            <p>Government of Telangana</p>
+            <p>&copy; {new Date().getFullYear()} HMWSSB <span aria-hidden="true">·</span> Version 1.0.0</p>
+          </footer>
         </div>
-      </div>
-
-      <footer className="relative z-10 px-4 py-5 text-center">
-        <p className="text-[11px] text-[#94A3B8]">
-          &copy; {new Date().getFullYear()} Hyderabad Metropolitan Water Supply &amp; Sewerage Board
-        </p>
-        <p className="text-[10px] text-[#94A3B8]">Government of Telangana</p>
-        <p className="text-[10px] text-[#CBD5E1] mt-0.5">Version 1.0.0</p>
-      </footer>
+      </main>
     </div>
   )
 }

@@ -74,6 +74,7 @@ function ItemRow({
         }`}
       >
         {isEditing ? <Check className="w-4 h-4" /> : <Pencil className="w-4 h-4" />}
+        {isEditing && <span className="ew-apply-label">Apply</span>}
       </button>
       <button
         type="button"

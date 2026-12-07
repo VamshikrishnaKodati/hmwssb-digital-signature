@@ -65,6 +65,7 @@ export default function WorkflowProgress({
   showOwner = false,
   ownerName,
   hideInfoStrip = false,
+  autoScroll = true,
 }) {
   const phases = getWorkflowProgress(status, context)
   const info = getStatusInfo(status, context)
@@ -82,10 +83,10 @@ export default function WorkflowProgress({
   }
 
   useEffect(() => {
-    if (!scrollRef.current) return
+    if (!autoScroll || !scrollRef.current) return
     const active = scrollRef.current.querySelector('[data-current="true"]')
     if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
-  }, [status])
+  }, [status, autoScroll])
 
   if (info.flatIndex < 0) {
     return (
