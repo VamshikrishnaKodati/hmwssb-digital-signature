@@ -1,0 +1,101 @@
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+Open Procurement
+Open Source Software Toolkit powering ProZorro, ProZorro.sale, Rialto, MTender
+ 73 followers
+ https://openprocurement.io/
+ open-procurement-general@googlegroups.com
+Overview
+Repositories
+261
+Projects
+Packages
+People
+6
+Pinned
+Loading
+ openprocurement.api Public
+
+API interface to OpenProcurement database
+
+ Python  117  86
+
+ robot_tests Public
+
+Automated testing solution for OpenProcurement-based systems
+
+ RobotFramework  14  80
+
+ openprocurement.auction Public
+
+OpenProcurement Auction
+
+ Python  28  34
+
+ Repositories
+Loading
+Type 
+Language 
+Sort 
+Showing 10 of 261 repositories
+openprocurement.api Public
+
+API interface to OpenProcurement database
+
+ Python  117 Apache-2.0  86  13  57 Updated 
+openprocurement.tender.competitivedialogue Public
+ Python  0 Apache-2.0  16  2  42 Updated 
+openprocurement.tender.limited Public
+ Python  5 Apache-2.0  22  0  42 Updated 
+openprocurement.tender.openuadefense Public
+ Python  0 Apache-2.0  17  0  35 Updated 
+openprocurement.tender.openua Public
+
+Open Tender procedure for Ukrainian above threshold procurements
+
+ Python  9 Apache-2.0  25  0  42 Updated 
+openprocurement.documentservice.buildout Public
+ Python  1 Apache-2.0  10  0  5 Updated 
+ProzorroUKR-openprocurement.api Public
+
+API interface to OpenProcurement database
+
+ Python  5 Apache-2.0  3  0  13 Updated 
+openprocurement.auctions.dgf Public
+ Python  2 Apache-2.0  21  0  48 Updated 
+openprocurement.planning.api Public
+ Python  0 Apache-2.0  13  6  41 Updated 
+openprocurement.tender.openeu Public
+ Python  8 Apache-2.0  21  0  49 Updated 
+View all repositories
+People
+Top languages
+ Python  RobotFramework  JavaScript  HTML  Vue
+Most used topics
+ 
+python
+eauction
+openprocurement
+procurement
+ocds
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

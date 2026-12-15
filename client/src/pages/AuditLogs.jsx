@@ -34,6 +34,7 @@ export default function AuditLogs() {
             <input
               className="ec-input pl-8 w-40"
               placeholder="Estimate ID"
+                aria-label="Filter audit logs by estimate ID"
               value={estimateId}
               onChange={e => setEstimateId(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') load(estimateId.trim()) }}

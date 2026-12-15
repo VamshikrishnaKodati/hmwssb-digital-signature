@@ -2,6 +2,7 @@ const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 const jwt = require('jsonwebtoken');
+const db = require('../config/db');
 
 const SERVER_PORT = 5566;
 const BASE_URL = 'http://127.0.0.1:' + SERVER_PORT;
@@ -46,6 +47,11 @@ let mdRoleId;
 let mdGrantedKeys = [];
 
 before(async () => {
+  for (const [key,role] of [['sorAdmin','SoRAdmin'],['manager','Manager'],['md','MD']]) {
+    const user=(await db.query('SELECT "UserID","Username","Name","Designation" FROM "Users" WHERE "Designation"=$1 AND "IsActive"=TRUE ORDER BY "UserID" LIMIT 1',[role])).rows[0];
+    assert.ok(user,`Active ${role} fixture required`);
+    tokens[key]=makeToken(user);
+  }
   app = require('../app');
   server = app.listen(SERVER_PORT);
   await new Promise(r => setTimeout(r, 500));

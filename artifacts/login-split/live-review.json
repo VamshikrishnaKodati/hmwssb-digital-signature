@@ -1,0 +1,10 @@
+{
+  "colors": {
+    "input": "rgb(255, 255, 255)",
+    "button": "rgb(20, 85, 140)",
+    "page": "rgb(255, 255, 255)"
+  },
+  "overflow": false,
+  "pageErrors": [],
+  "savedDarkTheme": true
+}

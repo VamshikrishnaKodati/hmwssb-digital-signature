@@ -77,8 +77,8 @@ function OTPVerifyModal({
             <p className="text-xs font-semibold text-[#059669] mb-1">Verify OTP</p>
             <p className="text-xs text-[#475569] mb-4">
               {sending
-                ? 'An OTP is being sent to your registered contact. Please wait...'
-                : 'Enter the 6-digit OTP sent to your registered contact.'}
+                ? 'An OTP is being sent to your registered email. Please wait...'
+                : 'Enter the 6-digit OTP sent to your registered email.'}
             </p>
             <div className="flex items-center gap-2">
               <button onClick={onClose} disabled={sending} className="ec-btn-secondary flex-1">Cancel</button>
@@ -94,7 +94,7 @@ function OTPVerifyModal({
             <p className="text-xs text-[#475569] mb-1">
               Enter the 6-digit OTP sent to {sentTo ? (
                 <span className="font-medium text-[#0F172A]">{sentTo}</span>
-              ) : 'your registered contact'}.
+              ) : 'your registered email'}.
             </p>
             <p className="text-xs text-[#475569] mb-3">
               {secondsLeft > 0 ? (
@@ -246,6 +246,39 @@ export default function EstimateDetail() {
   const hasMaterial = (estimate?.Items || []).some(i => i.Category === 'Material')
 
   useEffect(() => { load() }, [id])
+
+  // Keyboard behaviour for the two read-only history/stage overlays.
+  // Approval and OTP handlers are intentionally untouched.
+  useEffect(() => {
+    if (!showHistory && !stepKey) return
+    const dialog = document.querySelector('[data-pilot-dialog]')
+    if (!dialog) return
+    const previous = document.activeElement
+    const focusable = () => Array.from(dialog.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]'))
+      .filter(el => !el.disabled && el.getClientRects().length > 0)
+    const initialFocus = focusable()[0] || dialog
+    initialFocus.focus()
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        if (showHistory) setShowHistory(false)
+        else setStepKey(null)
+      }
+      if (event.key === 'Tab') {
+        const elements = focusable()
+        const first = elements[0]
+        const last = elements[elements.length - 1]
+        if (!first) { event.preventDefault(); return }
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+      }
+    }
+    dialog.addEventListener('keydown', onKey)
+    return () => {
+      dialog.removeEventListener('keydown', onKey)
+      if (previous?.isConnected) previous.focus()
+    }
+  }, [showHistory, stepKey])
 
   useEffect(() => {
     if (activeTab !== 'documents') return
@@ -998,10 +1031,10 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
   const activeShown = visibleTabs.find(t => t.key === activeTab) || visibleTabs[0]
 
   return (
-    <div className="min-w-0">
+    <div className="estimate-detail-pilot pilot-page min-w-0">
       {/* Header */}
-      <div className="flex items-start gap-3 mb-5 flex-wrap">
-        <button onClick={() => navigate(-1)} className="p-1.5 rounded text-[#475569] hover:bg-[#F1F5F9] mt-1">
+      <div className="pilot-estimate-heading flex items-start gap-3 mb-5 flex-wrap">
+        <button onClick={() => navigate(-1)} aria-label="Back" className="p-1.5 rounded text-[#475569] hover:bg-[#F1F5F9] mt-1">
           <ArrowLeft className="w-4 h-4" />
         </button>
         <div className="flex-1 min-w-0">
@@ -1037,13 +1070,31 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
         </div>
       </div>
 
+      <section className="pilot-record-summary" aria-label="Estimate at a glance">
+        <div className="pilot-record-total">
+          <span>Total estimate value</span>
+          <strong>{hasAbstract ? fmt(a.GrandTotal) : 'Not available'}</strong>
+          <small>Financial year {estimate.FinancialYear || '—'}</small>
+        </div>
+        <div>
+          <span>Current officer</span>
+          <strong>{currentOwnerLabel}</strong>
+          <small>{estimate.CurrentOwnerDesignation || '—'}</small>
+        </div>
+        <div>
+          <span>Current responsibility</span>
+          <strong>{wfPos?.currentStage?.label || getStatusLabel(estimate.Status)}</strong>
+          <small className={estSla.tone === 'danger' ? 'pilot-text-danger' : undefined}>{estSla.label}</small>
+        </div>
+      </section>
+
       {/* Workflow History Modal */}
       {showHistory && (
         <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center" onClick={() => setShowHistory(false)}>
-          <div className="bg-white rounded-xl shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+          <div data-pilot-dialog role="dialog" aria-modal="true" aria-labelledby="pilot-history-title" tabIndex={-1} className="bg-white rounded-xl shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="sticky top-0 bg-white border-b border-[#CBD5E1] px-5 py-3 flex items-center justify-between">
-              <h3 className="font-semibold text-[#0F172A]">Audit Trail</h3>
-              <button onClick={() => setShowHistory(false)} className="p-1 rounded hover:bg-[#F1F5F9]">
+              <h3 id="pilot-history-title" className="font-semibold text-[#0F172A]">Audit Trail</h3>
+              <button onClick={() => setShowHistory(false)} aria-label="Close audit trail" className="p-1 rounded hover:bg-[#F1F5F9]">
                 <X className="w-4 h-4 text-[#475569]" />
               </button>
             </div>
@@ -1119,6 +1170,7 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
       {/* Workflow Progress — Current Phase First */}
       <div className="mb-5">
         <WorkflowProgress
+          autoScroll={false}
           status={estimate.Status}
           workflow={workflow}
           showOwner
@@ -1159,15 +1211,15 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
         const signedByDesig = signEntry?.FromDesignation ? (DESIGNATION_FULL[signEntry.FromDesignation] || signEntry.FromDesignation) : ''
         const statusText = STATUS_INFO[estimate.Status]?.waiting || getStatusLabel(estimate.Status)
         return (
-          <div className="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 overflow-hidden">
+          <div className="pilot-signature-record mb-5 rounded-lg border border-emerald-200 bg-emerald-50 overflow-hidden">
             <div className="flex items-start gap-3 p-4">
               <CheckCircle className="w-5 h-5 text-emerald-600 mt-0.5 flex-none" />
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-emerald-800">Estimate Successfully Approved</p>
+                <p className="text-sm font-semibold text-emerald-800">Signature record</p>
                 <p className="text-xs text-emerald-700 mt-0.5">
                   {PROC_PANEL[estimate.Status]
                     ? 'Final approval complete. The record has moved into the procurement workflow and requires the next responsibility below.'
-                    : 'This estimate has been digitally signed and forwarded to the Tender Officer for the next stage of the workflow.'}
+                    : 'A digital signature is recorded for this estimate. The current workflow status and responsibility are shown separately.'}
                 </p>
                 {PROC_PANEL[estimate.Status] && (
                   <div className="mt-3 rounded-lg border border-emerald-200 bg-white/60 p-3">
@@ -1213,7 +1265,7 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
       })()}
 
 {/* Estimate Information */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
+      <div className="pilot-information-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
         <div className="ec-card">
           <div className="ec-card-header">
             <FileText className="w-4 h-4 text-[#2563EB]" />
@@ -1360,16 +1412,28 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
       </div>
 
       {/* Tabs + Right-side Actions */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="pilot-detail-content grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="lg:col-span-2">
-          <div className="flex gap-0.5 border-b border-[#CBD5E1] mb-5 overflow-x-auto" role="tablist">
+          <div className="flex gap-0.5 border-b border-[#CBD5E1] mb-5 overflow-x-auto" role="tablist" aria-label="Estimate sections">
             {visibleTabs.map(t => (
               <button
                 key={t.key}
                 type="button"
                 role="tab"
+                id={`estimate-tab-${t.key}`}
+                aria-controls="estimate-tab-content"
+                tabIndex={activeShown.key === t.key ? 0 : -1}
                 aria-selected={activeShown.key === t.key}
                 onClick={() => setActiveTab(t.key)}
+                onKeyDown={(event) => {
+                  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+                  event.preventDefault()
+                  const index = visibleTabs.findIndex(tab => tab.key === t.key)
+                  const next = event.key === 'Home' ? 0 : event.key === 'End' ? visibleTabs.length - 1
+                    : (index + (event.key === 'ArrowRight' ? 1 : -1) + visibleTabs.length) % visibleTabs.length
+                  setActiveTab(visibleTabs[next].key)
+                  document.getElementById(`estimate-tab-${visibleTabs[next].key}`)?.focus()
+                }}
                 className={`flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium whitespace-nowrap border-b-2 -mb-px transition-colors ${activeShown.key === t.key ? 'text-[#2563EB] border-[#2563EB]' : 'text-[#475569] border-transparent hover:text-[#334155]'}`}
               >
                 <t.icon className="w-3.5 h-3.5" /> {t.label}
@@ -1377,6 +1441,7 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
             ))}
           </div>
 
+          <div id="estimate-tab-content" role="tabpanel" aria-labelledby={`estimate-tab-${activeShown.key}`} tabIndex={0}>
           {activeShown.key === 'civil' && (
             <div className="ec-card">
               <div className="ec-card-header">
@@ -1692,9 +1757,9 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
               </div>
             </div>
           )}
+          </div>
         </div>
-
-        <div className="space-y-4 lg:sticky lg:top-0 lg:self-start">
+        <div className="pilot-detail-actions space-y-4 lg:sticky lg:top-0 lg:self-start">
           <ActionPanel actions={allActions} />
         </div>
       </div>
@@ -1705,13 +1770,13 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
         const isActive = estimate.Status === stepKey
         return (
           <div className="fixed inset-0 bg-black/30 z-50" onClick={() => setStepKey(null)}>
-            <div className="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div data-pilot-dialog role="dialog" aria-modal="true" aria-labelledby="pilot-stage-title" tabIndex={-1} className="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl overflow-y-auto" onClick={e => e.stopPropagation()}>
               <div className="sticky top-0 bg-[#2563EB] px-5 py-4 flex items-center justify-between">
                 <div>
                   <p className="text-[10px] uppercase tracking-wider text-[#BFDBFE]">Workflow Stage</p>
-                  <h3 className="font-semibold text-white">{STEP_LABELS[stepKey] || getStatusLabel(stepKey)}</h3>
+                  <h3 id="pilot-stage-title" className="font-semibold text-white">{STEP_LABELS[stepKey] || getStatusLabel(stepKey)}</h3>
                 </div>
-                <button onClick={() => setStepKey(null)} className="p-1 rounded hover:bg-white/10">
+                <button onClick={() => setStepKey(null)} aria-label="Close workflow stage" className="p-1 rounded hover:bg-white/10">
                   <X className="w-4 h-4 text-white" />
                 </button>
               </div>

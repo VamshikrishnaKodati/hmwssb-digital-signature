@@ -1,0 +1,25 @@
+{
+  "database": "hmwssb_procurement_lab_test_1796727626433",
+  "isolated": true,
+  "externalEmail": false,
+  "results": {
+    "backend": {
+      "exitCode": 0,
+      "summary": [
+        "ℹ tests 519",
+        "ℹ pass 519",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 729219.4692"
+      ]
+    },
+    "browser": {
+      "exitCode": 0,
+      "summary": [
+        "  9 passed (2.7m)"
+      ]
+    }
+  },
+  "cleanedUp": true
+}

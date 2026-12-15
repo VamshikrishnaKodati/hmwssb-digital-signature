@@ -1,0 +1,14 @@
+{
+  "database": "hmwssb_procurement_lab_test_1796723860528",
+  "isolated": true,
+  "externalEmail": false,
+  "results": {
+    "browser": {
+      "exitCode": 0,
+      "summary": [
+        "  3 passed (15.4s)"
+      ]
+    }
+  },
+  "cleanedUp": true
+}

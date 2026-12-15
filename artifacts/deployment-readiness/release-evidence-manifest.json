@@ -1,0 +1,62 @@
+{
+  "recordedAt": "2026-12-08T11:17:17.807332+00:00",
+  "liveDeploymentVerified": false,
+  "files": [
+    {
+      "path": "artifacts/procurement-lab/full-regression-results.json",
+      "sha256": "9213298e721ff8dc32c9dcacf57a47306e5723edaa70f17a3501c5b9f29424a8"
+    },
+    {
+      "path": "artifacts/procurement-lab/targeted-regression-results.json",
+      "sha256": "781e8cefc12add9f17ebdba52ee90c07dc92653e39d6b32c6c45ba66fa76d436"
+    },
+    {
+      "path": "artifacts/reports-analytics/targeted-regression-results.json",
+      "sha256": "dbbf82fbf5ded5a55eacefa6f6e6d49e4cdfeb41b367f7f08d0f27a7ad9fabc4"
+    },
+    {
+      "path": "artifacts/reports-analytics/production-browser-results.json",
+      "sha256": "2a86f538407ebd8041a3aa1fcde4e94b7bf0ac373af1d3d226464c6a5afc1f13"
+    },
+    {
+      "path": "artifacts/deployment-readiness/fresh-release-results.json",
+      "sha256": "e4392b4c3062974889489cde2d25abd2effed7f62112f6194768da9e9585f7f3"
+    },
+    {
+      "path": "artifacts/deployment-readiness/server-audit-after.json",
+      "sha256": "c60779b5ea7aa23379280fa8bb065b619780ea839ac07366c438628ad358da10"
+    },
+    {
+      "path": "artifacts/deployment-readiness/client-audit-after.json",
+      "sha256": "f86bc26e84f7f999a552067fbca9c212a9d41af42e087215873d74a1d48ead68"
+    },
+    {
+      "path": "artifacts/deployment-readiness/compose-results.json",
+      "sha256": "d25bbe9ff831cddb44433fcdb365e1cb898be29a76cc4d5e79093f896dfd729b"
+    },
+    {
+      "path": "server/middleware/rbac.js",
+      "sha256": "f2a705fb0a53b8337f3f21a0053990c4c9de7dddba4cafa09c53ca14eb82ba83"
+    },
+    {
+      "path": "server/middleware/auth.js",
+      "sha256": "ed328516906726e2592930a74754116de8e35ffa7a7418100148c7bfad27608e"
+    },
+    {
+      "path": "server/controllers/authController.js",
+      "sha256": "adde4b20668f914b559657a0c70e4d9648a87efc6b68a224850d240bf2ad8a7a"
+    },
+    {
+      "path": "server/package-lock.json",
+      "sha256": "0bee99310829051de1bae330ecc201b8c612efd07f078d61fcd8f1f0b7671483"
+    },
+    {
+      "path": "client/package-lock.json",
+      "sha256": "3055932d2acf51aa68bc7a2301d812e13c69da55f0ecdec54cd004e29d3af91d"
+    },
+    {
+      "path": "docs\\deployment\\WMS_Release_Readiness_and_Test_Cases.docx",
+      "sha256": "b5b424ef5b98555cc256dcd28efbfe4e475623d237a29952daea95372766dd25"
+    }
+  ]
+}

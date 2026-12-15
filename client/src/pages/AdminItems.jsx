@@ -132,7 +132,7 @@ export default function AdminItems() {
           <div className="flex gap-2 mb-4">
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
-              <input id="admin-item-search" name="search" type="text" placeholder="Search by code or description..." value={search}
+              <input id="admin-item-search" name="search" aria-label="Search item master" type="text" placeholder="Search by code or description..." value={search}
                 onChange={e => setSearch(e.target.value)}
                 className="ec-input pl-9"
                 onKeyDown={e => e.key === 'Enter' && loadItems()} />

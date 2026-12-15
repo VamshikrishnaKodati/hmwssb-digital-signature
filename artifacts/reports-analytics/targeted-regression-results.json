@@ -1,0 +1,19 @@
+{
+  "database": "hmwssb_reports_test_18232_1797312552591",
+  "isolated": true,
+  "externalEmail": false,
+  "results": {
+    "backend": {
+      "exitCode": 0,
+      "summary": [
+        "ℹ tests 42",
+        "ℹ pass 42",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 14139.591"
+      ]
+    }
+  },
+  "cleanedUp": true
+}

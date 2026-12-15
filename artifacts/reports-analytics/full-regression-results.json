@@ -1,0 +1,21 @@
+{
+  "database": "hmwssb_reports_test_27968_1797316741957",
+  "isolated": true,
+  "externalEmail": false,
+  "results": {
+    "browser": {
+      "exitCode": 1,
+      "summary": [
+        "    ..\\AppData\\Local\\Temp\\hmwssb-reports-regression-XdFM3S\\browser-results\\04-golden-lifecycle-GOLDEN-e02de-tech-fin-eval-L1-identified\\test-failed-1.png",
+        "    ..\\AppData\\Local\\Temp\\hmwssb-reports-regression-XdFM3S\\browser-results\\04-golden-lifecycle-GOLDEN-9cb5b-issues-WO-records-agreement\\test-failed-1.png",
+        "    ..\\AppData\\Local\\Temp\\hmwssb-reports-regression-XdFM3S\\browser-results\\04-golden-lifecycle-GOLDEN-7edf0-gress-measurement-completes\\test-failed-1.png",
+        "    ..\\AppData\\Local\\Temp\\hmwssb-reports-regression-XdFM3S\\browser-results\\04-golden-lifecycle-GOLDEN-68804-bill-and-submits-to-Manager\\test-failed-1.png",
+        "    ..\\AppData\\Local\\Temp\\hmwssb-reports-regression-XdFM3S\\browser-results\\04-golden-lifecycle-GOLDEN-7c1a2----GM-check-bill-to-finance\\test-failed-1.png",
+        "    ..\\AppData\\Local\\Temp\\hmwssb-reports-regression-XdFM3S\\browser-results\\04-golden-lifecycle-GOLDEN-6733b-commend-head-approve-cheque\\test-failed-1.png",
+        "  17 failed",
+        "  1 passed (15.7m)"
+      ]
+    }
+  },
+  "cleanedUp": true
+}

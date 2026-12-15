@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-12-08T04:56:11.268Z",
+  "portalTitle": "WMS Procurement Portal",
+  "professionalLabels": true,
+  "quietEnvironmentNotice": true,
+  "seedDisplayLabelsClean": true,
+  "originalPublicationDetailsPreserved": true,
+  "mobileOverflow": false,
+  "publishedRecordCount": 3,
+  "backendTests": 20,
+  "browserJourneys": 6,
+  "buildPassed": true
+}

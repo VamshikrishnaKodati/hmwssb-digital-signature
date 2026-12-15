@@ -17,6 +17,9 @@ function checkLoginRateLimit(username, ip) {
   const key = getLoginKey(username, ip);
   const record = loginAttempts.get(key);
   if (!record) return { allowed: true, attempts: 0, lockoutUntil: null };
+  if(record.lockoutUntil&&new Date(record.lockoutUntil)<=new Date()){
+    loginAttempts.delete(key);return {allowed:true,attempts:0,lockoutUntil:null};
+  }
   if (record.lockoutUntil && new Date(record.lockoutUntil) > new Date()) {
     return { allowed: false, attempts: record.count, lockoutUntil: record.lockoutUntil };
   }

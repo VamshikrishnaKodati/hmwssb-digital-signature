@@ -1,0 +1,121 @@
+/* Manager-only refinement. Unslop guidance by Damir Sokolovsky:
+   https://github.com/heydamir/unslop. Shared pilot/document styles stay separate. */
+@media screen {
+  .app-shell.pilot-shell.manager-dashboard-shell { --manager-navy: #122b49; --manager-masthead-text: #e7eef9; }
+  html.dark .app-shell.pilot-shell.manager-dashboard-shell { --manager-navy: #0c1d32; }
+  .app-shell.pilot-shell.manager-dashboard-shell .app-header {
+    height: 64px; background: var(--manager-navy) !important; border-bottom: 1px solid #3d5573 !important;
+  }
+  .app-shell.pilot-shell.manager-dashboard-shell .app-header :is(p, button, a, svg, .text-sky-500, .text-sky-600, .text-sky-700) { color: var(--manager-masthead-text) !important; }
+  .app-shell.pilot-shell.manager-dashboard-shell .app-header button:hover,
+  .app-shell.pilot-shell.manager-dashboard-shell .app-header a[aria-label]:hover { background: #2c4668 !important; }
+  .app-shell.pilot-shell.manager-dashboard-shell .app-header > a img { background: white; border-radius: 4px; padding: 3px; }
+  .manager-dashboard-shell .app-header > a p:first-child { font-size: 16px; letter-spacing: .01em; }
+  .manager-dashboard-shell .app-header > a p + p { font-size: 12px; }
+  .manager-dashboard-shell .app-header button[aria-haspopup="menu"] p:first-child { font-size: 13px; }
+  .manager-dashboard-shell .app-header button[aria-haspopup="menu"] p + p { font-size: 12px; }
+  .app-shell.pilot-shell.manager-dashboard-shell .app-header :is(button, a):focus-visible { outline-color: #c3daff !important; }
+  .app-shell.pilot-shell.manager-dashboard-shell .app-header [role="menu"] :is(p, button, a, svg) { color: var(--pilot-text) !important; }
+  .app-shell.pilot-shell.manager-dashboard-shell .app-header [role="menu"] :is(button, a):hover { background: var(--pilot-raised) !important; }
+  .app-shell.pilot-shell.manager-dashboard-shell .app-main { padding: 28px 32px; }
+  .app-shell.pilot-shell.manager-dashboard-shell #app-navigation > div:last-child button { color: var(--pilot-danger) !important; }
+  .app-shell.pilot-shell.manager-dashboard-shell #app-navigation > div:last-child button:hover { background: var(--pilot-danger-bg) !important; }
+  .app-shell.pilot-shell.manager-dashboard-shell .manager-dashboard { display: flex; flex-direction: column; gap: 24px; background: transparent !important; }
+  .manager-dashboard-shell .manager-dashboard > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  .manager-dashboard-shell .pilot-page-heading { border-left: 3px solid var(--pilot-blue); padding: 0 0 0 16px; }
+  .manager-dashboard-shell .pilot-page-heading h1 { font-size: 30px; letter-spacing: -.035em; font-weight: 600; }
+  .manager-dashboard-shell .pilot-eyebrow { font-size: 12px; margin-bottom: 6px; color: var(--pilot-secondary); }
+  .manager-dashboard-shell .pilot-description { font-size: 14px; margin-top: 6px; }
+  .manager-dashboard-shell .pilot-officer { border: 0; padding-right: 4px; }
+  .manager-dashboard-shell .pilot-officer strong { font-size: 15px; }
+
+  /* Action bar: one clear primary, two quiet shortcuts; existing links unchanged. */
+  .manager-dashboard-shell [data-testid="quick-actions"] > h2 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .manager-dashboard-shell [data-testid="quick-actions"] > div { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 12px; }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-card { min-height: 64px; padding: 12px 16px; background: transparent !important; border: 1px solid var(--pilot-border); border-radius: 8px; box-shadow: none; transform: none; transition: background-color 150ms, border-color 150ms; }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-card:hover { background: var(--pilot-surface) !important; border-color: var(--pilot-control); }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-card > div:first-child { width: 28px; height: 28px; border-radius: 0; background: none; }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-card > div:first-child svg { color: var(--pilot-blue); width: 20px; height: 20px; }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-card > div:last-child { width: 20px; height: 20px; background: none; color: var(--pilot-muted); }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-title { color: var(--pilot-text) !important; font-size: 14px; font-weight: 500; white-space: normal; }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-desc { color: var(--pilot-secondary) !important; font-size: 12px; white-space: normal; }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-card:first-child { background: var(--pilot-primary) !important; border-color: var(--pilot-primary); box-shadow: 0 2px 3px rgb(15 23 42 / .08); }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-card:first-child :is(p, svg) { color: white !important; }
+  .app-shell.pilot-shell.manager-dashboard-shell .quick-action-card:first-child:hover { background: #1e40af !important; }
+
+  /* Connected approval rail: role position and occupied stages are distinct. */
+  .manager-dashboard-shell .manager-approval { padding: 4px 0 16px; border-bottom: 1px solid var(--pilot-border); }
+  .manager-approval-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .manager-approval-heading h2 { margin: 0; }
+  .manager-approval-heading p { color: var(--pilot-secondary); font-size: 12px; margin-top: 4px; }
+  .manager-view-link { display: inline-flex; align-items: center; gap: 6px; color: var(--pilot-blue); font-size: 13px; white-space: nowrap; }
+  .manager-view-link:hover { text-decoration: underline; }
+  .manager-approval-flow { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+  .manager-approval-flow > li { position: relative; min-width: 0; }
+  .manager-approval-flow > li:not(:last-child)::after { content: ''; position: absolute; top: 28px; left: 50%; width: 100%; height: 1px; background: var(--pilot-control); opacity: .6; }
+  .app-shell.pilot-shell.manager-dashboard-shell .manager-approval-stage { display: flex; position: relative; z-index: 1; flex-direction: column; align-items: center; padding: 12px 4px 8px; min-height: 152px; border: 0; border-radius: 8px; box-shadow: none; transform: none; background: transparent; text-align: center; transition: background-color 150ms; }
+  .manager-approval-stage:hover { background: var(--pilot-raised) !important; }
+  .manager-stage-node { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-bottom: 12px; border: 1px solid var(--pilot-control); border-radius: 50%; background: var(--pilot-canvas); color: var(--pilot-muted); }
+  .manager-stage-node svg { stroke-width: 1.75; }
+  .manager-stage-label { color: var(--pilot-text); font-size: 13px; font-weight: 500; }
+  .manager-stage-description { color: var(--pilot-secondary); font-size: 12px; min-height: 36px; padding-top: 4px; max-width: 128px; }
+  .manager-stage-count { color: var(--pilot-text); font-size: 24px; font-variant-numeric: tabular-nums; line-height: 1.2; font-weight: 500; }
+  .manager-stage-count small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font-size: 12px; color: var(--pilot-secondary); font-weight: 400; }
+  .manager-stage-state { display: block; font-size: 11px; line-height: 1.4; margin-top: 8px; color: var(--pilot-secondary); }
+  .manager-approval-flow li:not([data-own-role]):not([data-pending]):not([data-stage="Approved"]) .manager-stage-state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .manager-approval-flow [data-own-role] .manager-stage-node { color: white; border-color: var(--pilot-primary); background: var(--pilot-primary); box-shadow: 0 0 0 4px var(--pilot-blue-soft); }
+  .manager-approval-flow [data-own-role] .manager-stage-state { color: var(--pilot-blue); font-weight: 600; }
+  .manager-approval-flow [data-pending]:not([data-own-role]) .manager-stage-node { color: var(--pilot-warning); background: var(--pilot-warning-bg); border-color: var(--pilot-warning); }
+  .manager-approval-flow [data-pending] .manager-stage-state { color: var(--pilot-warning); font-weight: 500; }
+  .manager-approval-flow [data-stage="Approved"] .manager-stage-node { color: var(--pilot-positive); background: var(--pilot-positive-bg); border-color: var(--pilot-positive); }
+  .manager-approval-flow [data-stage="Approved"] .manager-stage-count { color: var(--pilot-positive); }
+
+  /* One ledger-like KPI surface instead of six interchangeable boxes. */
+  .manager-dashboard-shell [data-testid="operational-overview"] > h2 { margin-bottom: 12px; }
+  .manager-dashboard-shell [data-testid="operational-overview"] > div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; background: var(--pilot-surface); border-radius: 10px; padding: 16px 0; box-shadow: 0 1px 3px rgb(15 23 42 / .04); }
+  .app-shell.pilot-shell.manager-dashboard-shell [data-testid="dashboard-metric-card"] { min-height: 86px; padding: 12px 20px; align-items: flex-start; justify-content: flex-end; background: transparent !important; border: 0; border-radius: 0; text-align: left; box-shadow: none !important; filter: none !important; transform: none; transition: background-color 150ms; }
+  .app-shell.pilot-shell.manager-dashboard-shell [data-testid="dashboard-metric-card"] + [data-testid="dashboard-metric-card"] { border-left: 1px solid var(--pilot-border); }
+  .app-shell.pilot-shell.manager-dashboard-shell [data-testid="dashboard-metric-card"]:hover { background: var(--pilot-raised) !important; }
+  .manager-dashboard-shell [data-testid="dashboard-metric-card"] > span { display: none; }
+  .manager-dashboard-shell [data-testid="dashboard-metric-card"] > div { position: absolute; right: 16px; top: 8px; background: none; height: 18px; width: 18px; }
+  .manager-dashboard-shell [data-testid="dashboard-metric-card"] svg { color: var(--pilot-muted); width: 16px; height: 16px; }
+  .manager-dashboard-shell [data-testid="dashboard-metric-card"] p:first-of-type { font-size: 30px; font-weight: 500; letter-spacing: -.025em; color: var(--pilot-text); font-variant-numeric: tabular-nums; }
+  .manager-dashboard-shell [data-testid="dashboard-metric-card"] p:last-of-type { margin-top: 8px; color: var(--pilot-secondary); font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .manager-dashboard-shell .bi-title { color: var(--pilot-text); font-size: 15px; font-weight: 600; }
+  .manager-dashboard-shell .bi-title-sub { font-size: 12px; color: var(--pilot-secondary); margin-top: 4px; }
+  .manager-dashboard-shell .bi-panel { background: var(--pilot-raised) !important; border: 0; box-shadow: none; }
+  .manager-dashboard-shell .bi-panel > div.text-center { display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 18px 20px; text-align: left; }
+  .manager-dashboard-shell .bi-panel > div.text-center svg { color: var(--pilot-positive); margin: 0; width: 20px; height: 20px; flex-shrink: 0; }
+  .manager-dashboard-shell .bi-panel > div.text-center p { font-size: 13px; }
+
+  @media (max-width: 1100px) {
+    .manager-approval-flow { grid-template-columns: 1fr; }
+    .manager-approval-flow > li:not(:last-child)::after { left: 16px; top: 28px; width: 1px; height: 100%; }
+    .app-shell.pilot-shell.manager-dashboard-shell .manager-approval-stage { display: grid; grid-template-columns: 32px minmax(0, 1fr) 64px; column-gap: 16px; padding: 12px 0; min-height: 64px; text-align: left; }
+    .manager-stage-node { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+    .manager-stage-label { grid-column: 2; grid-row: 1; }
+    .manager-stage-description { grid-column: 2; grid-row: 2; padding-top: 2px; min-height: 0; max-width: none; }
+    .manager-stage-count { grid-column: 3; grid-row: 1 / span 3; text-align: right; font-size: 22px; padding-right: 8px; }
+    .manager-stage-count small { font-size: 11px; margin-top: 2px; }
+    .manager-stage-state { grid-column: 2; grid-row: 3; margin-top: 4px; }
+    .manager-approval-flow li:not([data-own-role]):not([data-pending]):not([data-stage="Approved"]) .manager-stage-state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .manager-dashboard-shell [data-testid="operational-overview"] > div { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; }
+    .app-shell.pilot-shell.manager-dashboard-shell [data-testid="dashboard-metric-card"]:nth-child(4) { border-left: 0; }
+  }
+  @media (max-width: 767px) {
+    .app-shell.pilot-shell.manager-dashboard-shell .app-header { height: 60px; }
+    .app-shell.pilot-shell.manager-dashboard-shell .app-main { padding: 24px 16px; }
+    .manager-dashboard-shell .pilot-page-heading h1 { font-size: 26px; }
+    .manager-dashboard-shell .pilot-officer { margin-top: 12px; }
+    .manager-dashboard-shell [data-testid="quick-actions"] > div { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .app-shell.pilot-shell.manager-dashboard-shell .quick-action-card { padding: 12px; min-height: 60px; gap: 8px; }
+    .manager-dashboard-shell .quick-action-card:first-child { grid-column: 1 / -1; }
+    .manager-dashboard-shell .quick-action-card:not(:first-child) > div:last-child { display: none; }
+    .manager-approval-heading { align-items: flex-start; }
+    .manager-approval-heading p { max-width: 26ch; }
+    .manager-dashboard-shell [data-testid="operational-overview"] > div { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+    .app-shell.pilot-shell.manager-dashboard-shell [data-testid="dashboard-metric-card"] { padding: 12px 16px; }
+    .app-shell.pilot-shell.manager-dashboard-shell [data-testid="dashboard-metric-card"]:nth-child(odd) { border-left: 0; }
+    .app-shell.pilot-shell.manager-dashboard-shell [data-testid="dashboard-metric-card"]:nth-child(even) { border-left: 1px solid var(--pilot-border); }
+  }
+}

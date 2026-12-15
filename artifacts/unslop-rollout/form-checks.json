@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "name": "Original two-item example retains totals and actions",
+      "status": "passed"
+    },
+    {
+      "name": "Inline Apply retains quantity and edit action",
+      "status": "passed"
+    },
+    {
+      "name": "light 1440px: responsive overflow and contrast",
+      "status": "passed"
+    },
+    {
+      "name": "light 768px: responsive overflow and contrast",
+      "status": "passed"
+    },
+    {
+      "name": "light 375px: responsive overflow and contrast",
+      "status": "passed"
+    },
+    {
+      "name": "dark 1440px: responsive overflow and contrast",
+      "status": "passed"
+    },
+    {
+      "name": "dark 768px: responsive overflow and contrast",
+      "status": "passed"
+    },
+    {
+      "name": "dark 375px: responsive overflow and contrast",
+      "status": "passed"
+    },
+    {
+      "name": "Existing GST selection recalculates and restores the same totals",
+      "status": "passed"
+    },
+    {
+      "name": "Existing reimbursement and LS dialogs retain local calculations",
+      "status": "passed"
+    },
+    {
+      "name": "Preview retains the unsaved A4 document and keyboard controls",
+      "status": "passed"
+    },
+    {
+      "name": "Required-field validation still prevents saving incomplete metadata",
+      "status": "passed"
+    },
+    {
+      "name": "No browser runtime errors or business mutations",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "mutations": []
+}

@@ -1,0 +1,79 @@
+{
+  "checks": [
+    {
+      "name": "Original artwork, single branding image, white panel and no overlays",
+      "status": "passed"
+    },
+    {
+      "name": "Demo accounts are collapsed by default and keyboard expandable",
+      "status": "passed"
+    },
+    {
+      "name": "Light 1440×1000: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Light 1366×768: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Light 768×1024: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Light 375×812: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Light 320×740: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Persisted dark preference 1440×1000: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Persisted dark preference 1366×768: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Persisted dark preference 768×1024: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Persisted dark preference 375×812: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Persisted dark preference 320×740: layout, contrast and targets",
+      "status": "passed"
+    },
+    {
+      "name": "Username Enter, keyboard password visibility and visible focus",
+      "status": "passed"
+    },
+    {
+      "name": "Required-field errors remain visible and prevent login requests",
+      "status": "passed"
+    },
+    {
+      "name": "Pending authentication keeps existing loading and disabled controls",
+      "status": "passed"
+    },
+    {
+      "name": "Production build omits demo accounts and retains the artwork",
+      "status": "passed"
+    },
+    {
+      "name": "No JavaScript runtime errors",
+      "status": "passed"
+    }
+  ],
+  "runtimeErrors": [],
+  "responses": [
+    {
+      "url": "http://localhost:5173/api/auth/login",
+      "status": 422
+    }
+  ]
+}

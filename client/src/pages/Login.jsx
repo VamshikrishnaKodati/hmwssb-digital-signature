@@ -1,13 +1,16 @@
+import { practiceUI } from '../utils/deployment'
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import Logo from '../components/Logo'
+import headquarters from '../assets/login/hmwssb-headquarters.png'
 import { useAuth } from '../contexts/AuthContext'
 import { LogIn, User } from 'lucide-react'
 import toast from 'react-hot-toast'
-import Logo from '../components/Logo'
 import InputField from '../components/login/InputField'
 import PasswordField from '../components/login/PasswordField'
 import LoadingButton from '../components/login/LoadingButton'
 import DemoAccounts from '../components/login/DemoAccounts'
+import '../styles/login-option-a.css'
 
 const validators = {
   username: (v) => {
@@ -34,7 +37,7 @@ export default function Login() {
   const submitting = useRef(false)
 
   useEffect(() => {
-    usernameRef.current?.focus()
+    if (window.matchMedia('(min-width: 901px)').matches) usernameRef.current?.focus({ preventScroll: true })
   }, [])
 
   const validate = useCallback((field, value) => {
@@ -109,28 +112,27 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url('/image.png')" }}>
-      <div className="absolute inset-0 bg-white/55 pointer-events-none" />
-      <div className="relative z-10 bg-white border-b border-[#E5E7EB] px-5 sm:px-6 py-3 flex items-center justify-center gap-4">
-        <Logo size={36} />
-        <div className="text-center">
-          <p className="text-xs sm:text-sm font-semibold text-[#1E293B] leading-tight">HYDERABAD METROPOLITAN WATER SUPPLY AND SEWERAGE BOARD</p>
-          <p className="text-xs text-[#475569] font-medium mt-0.5">Government of Telangana &middot; Works Management System</p>
+    <div className="enterprise-login login-option-a wms-login">
+      <a className="login-skip" href="#employee-sign-in">Skip to sign in</a>
+      <section className="login-branding" aria-label="HMWSSB branding">
+        <Link className="login-identity" to={practiceUI ? '/procurement-lab' : '/login'}>
+          <Logo size={56}/><span><strong>HMWSSB</strong><span>Hyderabad Metropolitan Water Supply<br className="login-brand-break"/> &amp; Sewerage Board</span></span>
+        </Link>
+        <div className="login-brand-story"><div className="login-brand-intro"><span className="login-brand-rule" aria-hidden="true"/><h2>Works Management System</h2><p>From estimate to execution.<br/>A connected workspace for every responsible desk.</p></div>
+          <figure className="login-illustration"><img src={headquarters} width="1536" height="1024" alt="Illustration of the HMWSSB headquarters" fetchPriority="high" decoding="async"/></figure>
         </div>
-      </div>
-
-      <div className="flex-1 flex items-center justify-center px-4 py-10 relative z-10">
-        <div className="w-full max-w-[440px]">
-          <div className="bg-white rounded-2xl shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#CBD5E1] overflow-hidden">
-            <div className="h-1.5 bg-gradient-to-r from-[#2563EB] via-[#2563EB]/80 to-[#2563EB]/60" />
-
-            <div className="px-6 pt-5 pb-2 text-center">
-              <Logo size={100} />
-              <h2 className="text-lg font-bold text-[#0F172A] mt-3">Welcome Back</h2>
-              <p className="text-xs text-[#475569] mt-1">Sign in to your account</p>
+        <p className="login-brand-motto">Clean water. Healthy Hyderabad. Brighter tomorrow.</p>
+      </section>
+      <main className="login-option-a-main" id="employee-sign-in" tabIndex={-1}>
+        <div className="login-option-a-workspace">
+          <section className="login-option-a-panel" aria-labelledby="login-heading">
+            <div className="login-option-a-heading">
+              <p className="login-option-a-context">Employee access</p>
+              <h1 id="login-heading">Sign in</h1>
+              <p>Use your assigned HMWSSB username and password.</p>
             </div>
 
-            <form onSubmit={handleSubmit} noValidate className="px-6 pb-5 space-y-[14px]">
+            <form onSubmit={handleSubmit} noValidate className="login-option-a-form">
               <InputField
                 ref={usernameRef}
                 label="Username"
@@ -141,7 +143,6 @@ export default function Login() {
                 icon={User}
                 error={errors.username}
                 autoComplete="username"
-                autoFocus
                 spellCheck={false}
                 onKeyDown={handleUsernameKey}
                 disabled={loading}
@@ -167,25 +168,21 @@ export default function Login() {
                 loading={loading}
                 loadingText="Signing In..."
                 disabled={loading}
-                className="ec-btn-primary w-full justify-center h-[50px] text-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
+                className="ec-btn-primary w-full justify-center h-[48px] text-sm"
               >
                 <LogIn className="w-4 h-4" />
                 Sign In
               </LoadingButton>
             </form>
-          </div>
-
-          {import.meta.env.DEV && <DemoAccounts onSelect={handleDemoSelect} className="mt-6" />}
+            <details className="login-recovery"><summary>Forgot password?</summary><p>Contact your WMS administrator to reset your account password. Keep your employee username ready. Self-service password recovery is not available on this service.</p></details>
+            {import.meta.env.DEV && <DemoAccounts onSelect={handleDemoSelect} className="login-option-a-demo" />}
+          </section>
+          {practiceUI && <nav className="login-other-services" aria-label="Other services"><Link to="/procurement-lab">Tender notices</Link><Link to="/procurement-lab/sign-in">Contractor sign-in</Link></nav>}
+          <footer className="login-option-a-footer">
+            <p>&copy; {new Date().getFullYear()} HMWSSB <span aria-hidden="true">·</span> Works Management System</p>
+          </footer>
         </div>
-      </div>
-
-      <footer className="relative z-10 px-4 py-5 text-center">
-        <p className="text-[11px] text-[#94A3B8]">
-          &copy; {new Date().getFullYear()} Hyderabad Metropolitan Water Supply &amp; Sewerage Board
-        </p>
-        <p className="text-[10px] text-[#94A3B8]">Government of Telangana</p>
-        <p className="text-[10px] text-[#CBD5E1] mt-0.5">Version 1.0.0</p>
-      </footer>
+      </main>
     </div>
   )
 }

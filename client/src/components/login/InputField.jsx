@@ -27,12 +27,13 @@ const InputField = forwardRef(function InputField(
           spellCheck={spellCheck === false ? false : undefined}
           onKeyDown={onKeyDown}
           disabled={disabled}
+          required={required}
           className={inputClasses}
           aria-invalid={!!error}
           aria-describedby={error ? `${name}-error` : undefined}
         />
       </div>
-      <ValidationMessage message={error} />
+      <ValidationMessage id={`${name}-error`} message={error} />
     </div>
   )
 })

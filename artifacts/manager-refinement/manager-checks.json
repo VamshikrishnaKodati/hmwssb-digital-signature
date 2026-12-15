@@ -1,0 +1,50 @@
+[
+  {
+    "name": "All 19 existing dashboard links retain their destinations",
+    "status": "passed"
+  },
+  {
+    "name": "Eight ordered stages retain baseline counts; role and pending state are distinct",
+    "status": "passed"
+  },
+  {
+    "name": "Sidebar pinning, favourites and search survive refresh",
+    "status": "passed"
+  },
+  {
+    "name": "light 1440px: connected pipeline, no overflow, text contrast",
+    "status": "passed"
+  },
+  {
+    "name": "light 1024px: connected pipeline, no overflow, text contrast",
+    "status": "passed"
+  },
+  {
+    "name": "light 768px: connected pipeline, no overflow, text contrast",
+    "status": "passed"
+  },
+  {
+    "name": "light 375px: connected pipeline, no overflow, text contrast",
+    "status": "passed"
+  },
+  {
+    "name": "dark 1440px: connected pipeline, no overflow, text contrast",
+    "status": "passed"
+  },
+  {
+    "name": "dark 1024px: connected pipeline, no overflow, text contrast",
+    "status": "passed"
+  },
+  {
+    "name": "dark 768px: connected pipeline, no overflow, text contrast",
+    "status": "passed"
+  },
+  {
+    "name": "dark 375px: connected pipeline, no overflow, text contrast",
+    "status": "passed"
+  },
+  {
+    "name": "New stylesheet has no effect on Estimate Details",
+    "status": "passed"
+  }
+]

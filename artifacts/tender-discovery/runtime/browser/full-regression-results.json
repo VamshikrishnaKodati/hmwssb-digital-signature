@@ -1,0 +1,21 @@
+{
+  "database": "hmwssb_reports_test_16860_1796648527921",
+  "isolated": true,
+  "externalEmail": false,
+  "results": {
+    "browser": {
+      "exitCode": 1,
+      "summary": [
+        "    Error: expect(locator).toBeVisible() failed",
+        "    ..\\AppData\\Local\\Temp\\hmwssb-reports-regression-YpTwNm\\browser-results\\08-officer-data-flow-Offic-27b85-vives-reload-with-real-rows\\test-failed-1.png",
+        "    Error: expect(locator).toBeVisible() failed",
+        "    ..\\AppData\\Local\\Temp\\hmwssb-reports-regression-YpTwNm\\browser-results\\08-officer-data-flow-Offic-5db9e-t-a-row-opens-a-real-detail\\test-failed-1.png",
+        "    Error: expect(locator).toBeVisible() failed",
+        "    ..\\AppData\\Local\\Temp\\hmwssb-reports-regression-YpTwNm\\browser-results\\09-director-agency-selecti-5cb01--with-publish-owner-records\\test-failed-1.png",
+        "  32 failed",
+        "  100 passed (25.7m)"
+      ]
+    }
+  },
+  "cleanedUp": true
+}

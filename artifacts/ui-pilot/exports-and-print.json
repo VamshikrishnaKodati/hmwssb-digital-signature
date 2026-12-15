@@ -1,0 +1,19 @@
+[
+  {
+    "name": "pdf export",
+    "status": "passed",
+    "http": 200,
+    "bytes": 320022
+  },
+  {
+    "name": "excel export",
+    "status": "passed",
+    "http": 200,
+    "bytes": 366394
+  },
+  {
+    "name": "Print style isolation",
+    "status": "passed",
+    "elements": 39
+  }
+]

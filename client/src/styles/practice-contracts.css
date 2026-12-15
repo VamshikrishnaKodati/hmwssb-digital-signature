@@ -1,0 +1,22 @@
+/* UI craft guidance: Unslop by Damir Sokolovsky (CC BY 4.0), https://heydamir.design/unslop */
+.practice-contracts{--practice-navy:var(--pilot-text,var(--wms-navy));--practice-teal:var(--pilot-blue,var(--wms-teal));--practice-border:var(--pilot-border,var(--wms-border));color:var(--practice-navy);max-width:1120px;margin:0 auto;padding:24px;line-height:1.6}
+.practice-contracts .practice-notice{background:#eef3f6;border-left:2px solid #b7cbd3;padding:8px 12px;color:#526674;font-size:13px}
+.practice-contracts header{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:24px 0}
+.practice-contracts h1{font-size:28px;line-height:1.3;font-weight:650;margin:4px 0 8px}.practice-contracts h2{font-size:18px;font-weight:650;margin:0}
+.practice-contracts p{margin:6px 0}.practice-contracts .practice-eyebrow{color:var(--practice-teal);font-size:14px}
+.practice-contracts button,.practice-contracts input,.practice-contracts select{min-height:44px;border:1px solid #8b9da9;border-radius:5px;padding:8px 14px;background:var(--pilot-surface,var(--wms-surface));font:inherit;color:inherit}
+.practice-contracts button{cursor:pointer}.practice-contracts button[type=submit]{background:var(--practice-navy);color:white;border-color:var(--practice-navy)}
+.practice-contracts button:disabled{background:#eaf0f4;color:#5c6c78;border-color:#d7e1e8;cursor:not-allowed}
+.practice-contracts :focus-visible{outline:3px solid var(--practice-teal);outline-offset:3px}
+.practice-contracts a{color:var(--practice-teal);text-decoration:underline;text-underline-offset:3px}
+.practice-contracts .practice-work{padding:20px 0;border-bottom:1px solid var(--practice-border);margin-bottom:24px}
+.practice-contracts .practice-timeline{list-style:none;padding:0;display:grid;gap:16px}
+.practice-contracts .practice-stage{display:flex;gap:16px;background:var(--pilot-surface,var(--wms-surface));border:1px solid var(--practice-border);border-radius:8px;padding:20px}
+.practice-contracts .practice-number{flex-shrink:0;width:32px;height:32px;display:grid;place-items:center;background:#eaf0f4;border-radius:50%;font-weight:650}
+.practice-contracts .practice-current{border-left:4px solid var(--practice-teal)}.practice-contracts .practice-completed .practice-number{background:#e0f1e9;color:#216041}
+.practice-contracts .practice-stage-body{min-width:0;flex:1;overflow-wrap:anywhere}.practice-contracts .practice-stage-title{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.practice-contracts .practice-state{font-size:13px;text-transform:capitalize;color:#526674}.practice-contracts .practice-completed .practice-state{color:#216041}.practice-contracts .practice-current .practice-state{color:var(--practice-teal);font-weight:650}
+.practice-contracts form{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-top:16px}.practice-contracts label{display:grid;gap:4px;max-width:100%;font-size:14px}.practice-contracts input,.practice-contracts select{width:100%;max-width:340px}.practice-contracts small{display:block;font-size:13px}
+.practice-contracts form small{flex-basis:100%;color:#526674}.practice-contracts .practice-error{color:#992d28;background:#fff0ef;padding:12px}.practice-contracts .practice-success{color:#216041;background:#e0f1e9;padding:12px}
+.practice-contracts .practice-records{display:grid;gap:12px;margin-top:24px}.practice-contracts .practice-records a{display:grid;gap:4px;padding:20px;border:1px solid var(--practice-border);background:var(--pilot-surface,var(--wms-surface));border-radius:8px;text-decoration:none}.practice-contracts .practice-records a strong{font-size:18px}
+@media(max-width:600px){.practice-contracts{padding:16px 8px}.practice-contracts header{align-items:start}.practice-contracts h1{font-size:24px}.practice-contracts .practice-stage{padding:16px 12px;gap:10px}.practice-contracts .practice-stage-title{display:block}.practice-contracts form{display:grid}.practice-contracts button{max-width:100%}}

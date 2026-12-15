@@ -1,0 +1,75 @@
+/* Shared WMS institutional tokens. Unslop by Damir Sokolovsky, CC BY 4.0:
+   https://heydamir.design/unslop. Screen presentation; issued documents retain their styles. */
+:root {
+  --wms-navy: #142d48;
+  --wms-blue: #244d76;
+  --wms-blue-hover: #193b5e;
+  --wms-teal: #216b69;
+  --wms-canvas: #f4f6f8;
+  --wms-surface: #fff;
+  --wms-raised: #edf2f6;
+  --wms-text: #172c40;
+  --wms-secondary: #4b6072;
+  --wms-border: #d4dfe7;
+  --wms-control: #7c8f9f;
+  --wms-radius: 6px;
+}
+.wms-brand {display:flex;align-items:center;gap:16px;min-width:0;color:var(--wms-navy);text-decoration:none}
+.wms-brand-copy {display:grid;gap:2px;min-width:0;line-height:1.35}
+.wms-brand-name {font-size:22px;font-weight:650;letter-spacing:.01em}
+.wms-brand-authority {font-size:13px;font-weight:400;color:var(--wms-secondary)}
+.wms-brand-product {font-size:15px;font-weight:500;color:var(--wms-blue)}
+.wms-brand img {max-width:64px;object-fit:contain}
+.finance-dialog {margin:auto;width:min(448px,calc(100% - 32px));max-height:90svh;overflow-y:auto;padding:24px;border:1px solid var(--wms-border);border-radius:var(--wms-radius);background:var(--wms-surface);color:var(--wms-text)}
+.finance-dialog::backdrop {background:rgb(15 23 42 / .45)}
+.finance-dialog h2 {font-size:20px;font-weight:600}
+.finance-dialog button {min-height:44px}
+.finance-dialog button[aria-label] {min-width:44px}
+.finance-dialog :focus-visible {outline:2px solid var(--wms-blue);outline-offset:3px}
+@media screen {
+  html:not(.dark) :is(.app-shell.pilot-shell.enterprise-shell, .enterprise-login) {
+    --pilot-canvas:var(--wms-canvas);--pilot-surface:var(--wms-surface);--pilot-raised:var(--wms-raised);
+    --pilot-text:var(--wms-text);--pilot-secondary:var(--wms-secondary);--pilot-border:var(--wms-border);
+    --pilot-control:var(--wms-control);--pilot-primary:var(--wms-blue);--pilot-blue:var(--wms-blue);
+  }
+  .app-shell.pilot-shell.enterprise-shell .app-header {height:88px}
+  .enterprise-shell .wms-brand {--wms-navy:var(--pilot-text);--wms-secondary:var(--pilot-secondary);--wms-blue:var(--pilot-blue)}
+  .enterprise-shell .app-header .wms-brand-name {font-size:20px}
+  .enterprise-shell .app-header .wms-brand-authority {font-size:12px}
+  .enterprise-shell .app-header .wms-brand-product {font-size:13px}
+  .enterprise-shell .app-header .wms-brand img {padding:0;background:transparent}
+  html.dark .enterprise-shell .app-header .wms-brand img {padding:3px;background:white;border-radius:4px}
+  .procurement-shortcut {color:var(--pilot-text)}
+  .procurement-shortcut a:not([class*=min-h-]) {color:var(--pilot-blue)}
+  .enterprise-shell .lab-portal {--wms-navy:var(--pilot-text);--wms-secondary:var(--pilot-secondary);--wms-canvas:var(--pilot-canvas);--wms-surface:var(--pilot-surface);--wms-raised:var(--pilot-raised);--wms-border:var(--pilot-border);--wms-control:var(--pilot-control)}
+  .enterprise-shell .enterprise-main .lab-portal button {min-height:44px}
+  .app-shell.pilot-shell.enterprise-shell .app-header :is(button,a[aria-label]) {min-width:44px;min-height:44px}
+  .wms-workspace-nav {display:flex;align-items:stretch;flex-shrink:0;gap:4px;padding-inline:20px;overflow-x:auto;background:var(--wms-blue);color:white;border-bottom:1px solid var(--wms-blue-hover)}
+  .wms-workspace-nav a {display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;white-space:nowrap;font-size:14px;text-decoration:none;border-bottom:3px solid transparent}
+  .wms-workspace-nav a:hover {background:var(--wms-blue-hover)}
+  .wms-workspace-nav a[aria-current=page] {background:var(--wms-blue-hover);border-bottom-color:#b3dcd3}
+  .wms-workspace-nav a:focus-visible {outline:2px solid white;outline-offset:-4px}
+  .app-shell.enterprise-shell .enterprise-main :is(.ec-card,.bi-panel,.bi-hero) {border-radius:var(--wms-radius)}
+  .app-shell.enterprise-shell .enterprise-main :is(.ec-btn,.ec-btn-primary,.ec-btn-outline,.ec-btn-ghost,.ec-btn-danger,.ec-btn-success,.ec-btn-warning) {min-height:44px;border-radius:var(--wms-radius)}
+  .app-shell.enterprise-shell .enterprise-main :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select) {min-height:44px;border-radius:var(--wms-radius)}
+  .enterprise-shell .enterprise-main .ec-table :is(th,td) {overflow-wrap:normal;word-break:normal}
+  .enterprise-login.login-option-a.gov-login {background:var(--wms-canvas);color:var(--wms-text)}
+  .gov-login-masthead {padding:24px max(24px,calc((100vw - 1248px)/2));background:var(--wms-surface);border-bottom:1px solid var(--wms-border)}
+  .gov-login .login-option-a-main {min-height:calc(100svh - 154px);padding:40px 24px;align-items:center}
+  .gov-login .login-option-a-panel {border-radius:var(--wms-radius);box-shadow:none;border-top:3px solid var(--wms-blue)}
+  .gov-login .login-option-a-panel .ec-btn-primary {background:var(--wms-blue) !important;border-radius:var(--wms-radius)}
+  .gov-login-links {display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px;font-size:14px;color:var(--wms-blue)}
+  .gov-login-links a {text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+  @media(max-width:767px) {
+    .wms-brand {gap:12px}
+    .wms-brand-name {font-size:20px}
+    .wms-brand-authority {font-size:12px}
+    .wms-brand img {height:44px !important;max-width:48px}
+    .app-shell.pilot-shell.enterprise-shell .app-header {height:80px;padding-inline:8px;gap:8px}
+    .enterprise-shell .app-header .wms-brand-authority {display:none}
+    .enterprise-shell .app-header .wms-brand-product {font-size:12px}
+    .enterprise-shell .app-header .ml-auto {gap:4px}
+    .wms-workspace-nav {padding-inline:8px}
+  }
+  @media(prefers-reduced-motion:reduce) {.app-shell .app-frame {transition:none}}
+}

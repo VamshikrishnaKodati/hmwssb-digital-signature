@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "name": "DGM Forward reports failed delivery without showing OTP Sent",
+      "status": "passed"
+    },
+    {
+      "name": "Retry enters OTP verification only after accepted delivery",
+      "status": "passed"
+    },
+    {
+      "name": "Mobile OTP modal fits without horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "No approval/signature writes or browser runtime errors",
+      "status": "passed"
+    }
+  ],
+  "unexpectedWrites": [],
+  "runtimeErrors": []
+}

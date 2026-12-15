@@ -627,8 +627,11 @@ describe('Golden Integration Test', () => {
     assert.ok(res.body.includes('Tender No') || res.body.length > 1000, 'NIT should contain tender details');
   });
 
-  it('should create the agency record (DirectorOfAdministration)', async () => {
-    const res = await request('POST', '/api/agency', {
+  it('should complete the awarded agency record (DirectorOfAdministration)', async () => {
+    const agencies = await request('GET', `/api/agency?estimateId=${estimateID}&tenderId=${tenderId}`, null, procurementToken);
+    assert.equal(agencies.status, 200, JSON.stringify(agencies.body));
+    assert.equal(agencies.body.length, 1, 'award creates one authoritative linked agency');
+    const res = await request('PUT', `/api/agency/${agencies.body[0].AgencyID}`, {
       EstimateID: estimateID,
       AgencyName: 'Golden Test Agency Pvt Ltd',
       AgencyCode: 'GTA-001',
@@ -642,7 +645,7 @@ describe('Golden Integration Test', () => {
       ContactDetails: 'contractor@golden.test',
       WorkOrderNo: 'WO-GT-001', WorkOrderDate: new Date().toISOString().slice(0, 10),
     }, procurementToken);
-    assert.equal(res.status, 201, JSON.stringify(res.body));
+    assert.equal(res.status, 200, JSON.stringify(res.body));
   });
 
   it('should select agency (DirectorOfAdministration)', async () => {

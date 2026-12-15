@@ -62,6 +62,12 @@ function getData(res) { return res.body?.data ?? res.body; }
 
 let app, server;
 before(async () => {
+  Object.assign(tokens,await require('./helpers').persistedRoleTokens(tokens));
+  // Finance reloads persisted identity; fixture role claims must match real users.
+  for(const [key,role] of [['financeClerk','FinanceClerk'],['financeMgr','FinanceManager'],['financeHead','FinanceHead']]) {
+    const user=(await db.query('SELECT "UserID","Username","Name","Designation" FROM "Users" WHERE "Designation"=$1 AND "IsActive"=TRUE ORDER BY "UserID" LIMIT 1',[role])).rows[0];
+    assert.ok(user,role+' fixture account required');tokens[key]=makeToken(user);
+  }
   app = require('../app');
   server = app.listen(SERVER_PORT);
   await new Promise(r => setTimeout(r, 500));
@@ -496,8 +502,19 @@ describe('4.8 API Contract', () => {
   });
 
   it('tender list returns array', async () => {
-    const res = await request('GET', '/api/tender', null, tokens.tender);
+    // Authorization now resolves the real account, not the role claimed by an arbitrary fixture ID.
+    const officer = (await db.query(`SELECT "UserID","Username","Designation" FROM "Users" WHERE "Designation"='TenderOfficer' AND "IsActive"=TRUE ORDER BY "UserID" LIMIT 1`)).rows[0];
+    assert.ok(officer,'An active Tender Officer fixture is required');
+    const res = await request('GET', '/api/tender', null, makeToken(officer));
     assert.equal(res.status, 200);
+    assert.ok(Array.isArray(getData(res)));
+  });
+
+  it('a forged Tender Officer claim cannot give a Billing Officer tender access', async () => {
+    const billing = (await db.query(`SELECT "UserID" FROM "Users" WHERE "Designation"='BillingOfficer' AND "IsActive"=TRUE ORDER BY "UserID" LIMIT 1`)).rows[0];
+    assert.ok(billing);
+    const res = await request('GET','/api/tender',null,makeToken({...billing,Designation:'TenderOfficer'}));
+    assert.equal(res.status,403);
   });
 
   it('finance list returns array', async () => {

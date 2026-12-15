@@ -29,21 +29,22 @@ const PasswordField = forwardRef(function PasswordField(
           spellCheck={false}
           onKeyDown={onKeyDown}
           disabled={disabled}
+          required={required}
           className={inputClasses}
           aria-invalid={!!error}
           aria-describedby={error ? `${name}-error` : undefined}
         />
         <button
           type="button"
+          disabled={disabled}
           onClick={() => setVisible(v => !v)}
           className="absolute right-4 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#475569] transition-colors p-1"
           aria-label={visible ? 'Hide password' : 'Show password'}
-          tabIndex={-1}
         >
           {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
         </button>
       </div>
-      <ValidationMessage message={error} />
+      <ValidationMessage id={`${name}-error`} message={error} />
     </div>
   )
 })

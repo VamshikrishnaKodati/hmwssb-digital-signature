@@ -1,3 +1,4 @@
+# Local development defaults. Production: use only docker-compose.production.yml.
 services:
   db:
     image: postgres:17-alpine

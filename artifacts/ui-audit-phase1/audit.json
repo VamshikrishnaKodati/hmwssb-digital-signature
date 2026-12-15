@@ -1,0 +1,2661 @@
+{
+  "screens": [
+    {
+      "name": "login-desktop",
+      "url": "/login",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Welcome Back"
+      ],
+      "text": "HYDERABAD METROPOLITAN WATER SUPPLY AND SEWERAGE BOARD\n\nGovernment of Telangana · Works Management System\n\nWelcome Back\n\nSign in to your account\n\nUsername*\nPassword*\nSign In\nDemo Accounts\n(DEV/UAT only)\nManager\nDGM\nGM\nCGM\nDOP\nED\nMD\nSoR Admin\nDirector of Administration\nFinance Clerk\nFinance Manager\nFinance Head\nTender Officer\nSite Engineer\nBilling Officer\nAdministrator\n\nPassword: password123 · fills on click\n\n© 2026 Hyderabad Metropolitan Water Supply & Sewerage Board\n\nGovernment of Telangana\n\nVersion 1.0.0",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Demo Accounts(DEV/UAT only)",
+          "size": "11px"
+        },
+        {
+          "text": "Demo Accounts(DEV/UAT only)",
+          "size": "11px"
+        },
+        {
+          "text": "(DEV/UAT only)",
+          "size": "9px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        },
+        {
+          "text": "DGM",
+          "size": "10px"
+        },
+        {
+          "text": "GM",
+          "size": "10px"
+        },
+        {
+          "text": "CGM",
+          "size": "10px"
+        },
+        {
+          "text": "DOP",
+          "size": "10px"
+        },
+        {
+          "text": "ED",
+          "size": "10px"
+        },
+        {
+          "text": "MD",
+          "size": "10px"
+        },
+        {
+          "text": "SoR Admin",
+          "size": "10px"
+        },
+        {
+          "text": "Director of Administration",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "login-mobile",
+      "url": "/login",
+      "theme": "",
+      "viewport": 375,
+      "documentWidth": 375,
+      "headings": [
+        "Welcome Back"
+      ],
+      "text": "HYDERABAD METROPOLITAN WATER SUPPLY AND SEWERAGE BOARD\n\nGovernment of Telangana · Works Management System\n\nWelcome Back\n\nSign in to your account\n\nUsername*\nPassword*\nSign In\nDemo Accounts\n(DEV/UAT only)\nManager\nDGM\nGM\nCGM\nDOP\nED\nMD\nSoR Admin\nDirector of Administration\nFinance Clerk\nFinance Manager\nFinance Head\nTender Officer\nSite Engineer\nBilling Officer\nAdministrator\n\nPassword: password123 · fills on click\n\n© 2026 Hyderabad Metropolitan Water Supply & Sewerage Board\n\nGovernment of Telangana\n\nVersion 1.0.0",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Demo Accounts(DEV/UAT only)",
+          "size": "11px"
+        },
+        {
+          "text": "Demo Accounts(DEV/UAT only)",
+          "size": "11px"
+        },
+        {
+          "text": "(DEV/UAT only)",
+          "size": "9px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        },
+        {
+          "text": "DGM",
+          "size": "10px"
+        },
+        {
+          "text": "GM",
+          "size": "10px"
+        },
+        {
+          "text": "CGM",
+          "size": "10px"
+        },
+        {
+          "text": "DOP",
+          "size": "10px"
+        },
+        {
+          "text": "ED",
+          "size": "10px"
+        },
+        {
+          "text": "MD",
+          "size": "10px"
+        },
+        {
+          "text": "SoR Admin",
+          "size": "10px"
+        },
+        {
+          "text": "Director of Administration",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "manager-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Manager Workflow Position",
+        "Operational Overview",
+        "Bills to Check"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nHome\nQUICK ACTIONS\n\nPrepare Estimate\n\nStart a new estimate draft\n\nMy Drafts\n\nEstimates ready to submit\n\nReverted Estimates\n\nReturned for rework\n\nMANAGER WORKFLOW POSITION\nView all\nCURRENT STAGE\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n1\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n2\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n3\n\nESTIMATES PREPARED\n\n0\n\nAPPROVED\n\n2\n\nWORK AWARDED\n\n0\n\nWORK IN PROGRESS\n\n0\n\nWORK COMPLETED\n\n0\n\nBILLS TO CHECK\n\nBills to Check\n\n0 bills awaiting your approval\n\nView all\n\nNo bills in your billing queue\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        },
+        {
+          "text": "Start a new estimate draft",
+          "size": "11px"
+        },
+        {
+          "text": "Estimates ready to submit",
+          "size": "11px"
+        },
+        {
+          "text": "Returned for rework",
+          "size": "11px"
+        },
+        {
+          "text": "CURRENT STAGE",
+          "size": "9px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "Verification",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "manager-dashboard-dark",
+      "url": "/dashboard",
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Manager Workflow Position",
+        "Operational Overview",
+        "Bills to Check"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nHome\nQUICK ACTIONS\n\nPrepare Estimate\n\nStart a new estimate draft\n\nMy Drafts\n\nEstimates ready to submit\n\nReverted Estimates\n\nReturned for rework\n\nMANAGER WORKFLOW POSITION\nView all\nCURRENT STAGE\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n1\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n2\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n3\n\nESTIMATES PREPARED\n\n0\n\nAPPROVED\n\n2\n\nWORK AWARDED\n\n0\n\nWORK IN PROGRESS\n\n0\n\nWORK COMPLETED\n\n0\n\nBILLS TO CHECK\n\nBills to Check\n\n0 bills awaiting your approval\n\nView all\n\nNo bills in your billing queue",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        },
+        {
+          "text": "Start a new estimate draft",
+          "size": "11px"
+        },
+        {
+          "text": "Estimates ready to submit",
+          "size": "11px"
+        },
+        {
+          "text": "Returned for rework",
+          "size": "11px"
+        },
+        {
+          "text": "CURRENT STAGE",
+          "size": "9px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "Verification",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "manager-estimates",
+      "url": "/estimates",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "My Estimates"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nEstimates\nMy Estimates\n\n3 estimates found\n\nNew Estimate\nSearch\nWork Type: All\nWater Supply\nSewerage\nEAM\nEST. ID\tWORK NAME\tWORK TYPE\tCREATED DATE\tSTATUS\tGRAND TOTAL\tACTIONS\nEST/2026-27/003/0001\nv15\n\t\nBar bending for high wall construction including cutting, bending and binding\n\tWater Supply\t23 Sept 2026\tDGM Verification\t₹1,66,717.16\t\n\nEST/2026-27/300/0001\nv1\n\t\nRising main replacement,\n\tSewerage\t23 Sept 2026\tBill Preparation\t₹39,850.96\t\n\nEST/2026-27/001/11724\nv1\n\t\nwater connection\n\tWater Supply\t22 Sept 2026\tWork Start\t₹6,276.00\t\nShowing 1–3 of 3\n← Previous\n1\nNext →",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        },
+        {
+          "text": "Est. ID",
+          "size": "10px"
+        },
+        {
+          "text": "Work Name",
+          "size": "10px"
+        },
+        {
+          "text": "Work Type",
+          "size": "10px"
+        },
+        {
+          "text": "Created Date",
+          "size": "10px"
+        },
+        {
+          "text": "Status",
+          "size": "10px"
+        },
+        {
+          "text": "Grand Total",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "search",
+          "placeholder": "Search by Estimate No, Name of Work or ID..."
+        }
+      ],
+      "links": [
+        {
+          "text": "EST/2026-27/003/0001",
+          "href": "/estimates/3406"
+        },
+        {
+          "text": "EST/2026-27/300/0001",
+          "href": "/estimates/2296"
+        },
+        {
+          "text": "EST/2026-27/001/11724",
+          "href": "/estimates/2248"
+        },
+        {
+          "text": "EST/2026-27/003/0001",
+          "href": "/estimates/3406"
+        },
+        {
+          "text": "EST/2026-27/300/0001",
+          "href": "/estimates/2296"
+        },
+        {
+          "text": "EST/2026-27/001/11724",
+          "href": "/estimates/2248"
+        }
+      ]
+    },
+    {
+      "name": "manager-estimates-detail",
+      "url": "/estimates/3406",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "EST/2026-27/003/0001",
+        "Workflow Progress"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nEstimates\nEstimate Details\nEST/2026-27/003/0001\nDGM Verification\nv15\n\nBar bending for high wall construction including cutting, bending and binding\n\nFY 2026-27\nWater Supply\nMalkajgiri → Division 1 → 1 – Keesara\nAudit Trail\nWORKFLOW PROGRESS\nESTIMATE\n\nDraft\n\nManager\n\nDGM Verification\n\nDGM\n\n● CURRENT\n\nGM Recommendation\n\nGM\n\nCGM Submission\n\nCGM\n\nDOP Approval\n\nDOP\n\nED Approval\n\nED\n\nMD Final Approval\n\nMD\n\nLegend: ✓ completed · ● current · ○ pending\n\nEstimate Successfully Approved\n\nThis estimate has been digitally signed and forwarded to the Tender Officer for the next stage of the workflow.\n\nSigned By: User #13\n\nSigned On: 23 Sept 2026, 06:39 pm\n\nCertificate No.: HMWSSB-DSC-003406\n\nCurrent Status: Awaiting DGM verification\n\nView Audit Trail\nEstimate Information\nEstimate No\nEST/2026-27/003/0001\nFinancial Year\n2026-27\nWork Category\nWater Supply\nWork Name\nBar bending for high wall construction including cutting, bending and binding\nMaterial Required\nNo\nGST\n18.00%\nVersion\n15\nCreated By\nRajesh Kumar\nCreated Date\n23 Sept 2026\nSubmitted Date\n24 Sept 2026\nFCN No\nFCN/2026-27/4791\nAS No\nAS/2026-27/0920\nAS Date\n23 Sept 2026\nTS No\nTS/2026-27/0799\nTS Date\n23 Sept 2026\nLocation\nMMC → Malkajgiri → Division 1 → 1 – Keesara → 3 - Jawahar Nagar\nFinancial Summary\nCivil Work Total\n₹1,40,862.00\nMaterial Total\n₹0.00\nCost of Estimate (Part-I)\n₹1,40,862.00\nGST @ 18.00% (Part-II)\n₹25,355.16\nAdditional Items (Part-II)\n₹500.00\nLS Provision (Part-III)\n₹0.00\nTotal Estimate Value\n₹1,66,717.16\nAmount in Words\nOne Lakh Sixty Six Thousand Seven Hundred Seventeen and Sixteen Paise Only\nCurrent Status\nCurrent Stage\nDGM Verification\nDGM Verification\nCurrent Owner\nSrinivas Reddy\nNext Stage\nGM Recommendation\nNext Role\nGM\nSLA\nOverdue\nTime Remaining\nOverdue by 73 days\nLast Updated\n24 Sept 2026, 04:47 pm\nRemarks\nsloved . adding required items\nCivil Items\nAbstract of Estimate\nDocuments\nApprovals\nHistory\nAudit Trail\nRelated Works\nCivil Items\n#\tCODE\tDESCRIPTION\tQTY\tUNIT\tRATE\tAMOUNT\n1\tBARR-HW-001\tBar bending for high wall construction including cutting, bending and binding of reinforcement steel\t3.000\tCum\t₹5,896.00\t₹17,688.00\n2\tBRICK-001\tProviding and laying brick work with first class bricks in cement mortar 1:6 including all charges\t27.000\tCum\t₹4,562.00\t₹1,23,174.00\nActions\nNo action available for your role",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        },
+        {
+          "text": "DGM Verification",
+          "size": "11px"
+        },
+        {
+          "text": "v15",
+          "size": "10px"
+        },
+        {
+          "text": "FY 2026-27",
+          "size": "10px"
+        },
+        {
+          "text": "Water Supply",
+          "size": "10px"
+        },
+        {
+          "text": "Malkajgiri → Division 1 → 1 – Keesara",
+          "size": "10px"
+        },
+        {
+          "text": "ESTIMATE",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "manager-estimates-mobile",
+      "url": "/estimates",
+      "theme": "",
+      "viewport": 375,
+      "documentWidth": 375,
+      "headings": [
+        "My Estimates"
+      ],
+      "text": "1\nR\nDashboard\nEstimates\nMy Estimates\n\n3 estimates found\n\nNew Estimate\nSearch\nWork Type: All\nWater Supply\nSewerage\nEAM\nEST/2026-27/003/0001 v15\nBar bending for high wall construction including cutting, bending and binding\nDGM Verification\nWater Supply\n23 Sept 2026\n₹1,66,717.16\nEST/2026-27/300/0001 v1\nRising main replacement,\nBill Preparation\nSewerage\n23 Sept 2026\n₹39,850.96\nEST/2026-27/001/11724 v1\nwater connection\nWork Start\nWater Supply\n22 Sept 2026\n₹6,276.00\nShowing 1–3 of 3\n← Previous\n1\nNext →",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "v15",
+          "size": "10px"
+        },
+        {
+          "text": "DGM Verification",
+          "size": "11px"
+        },
+        {
+          "text": "Water Supply",
+          "size": "10px"
+        },
+        {
+          "text": "23 Sept 2026",
+          "size": "10px"
+        },
+        {
+          "text": "₹1,66,717.16",
+          "size": "11px"
+        },
+        {
+          "text": "v1",
+          "size": "10px"
+        },
+        {
+          "text": "Bill Preparation",
+          "size": "11px"
+        },
+        {
+          "text": "Sewerage",
+          "size": "10px"
+        },
+        {
+          "text": "23 Sept 2026",
+          "size": "10px"
+        },
+        {
+          "text": "₹39,850.96",
+          "size": "11px"
+        },
+        {
+          "text": "v1",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "search",
+          "placeholder": "Search by Estimate No, Name of Work or ID..."
+        }
+      ],
+      "links": [
+        {
+          "text": "EST/2026-27/003/0001",
+          "href": "/estimates/3406"
+        },
+        {
+          "text": "EST/2026-27/300/0001",
+          "href": "/estimates/2296"
+        },
+        {
+          "text": "EST/2026-27/001/11724",
+          "href": "/estimates/2248"
+        },
+        {
+          "text": "EST/2026-27/003/0001",
+          "href": "/estimates/3406"
+        },
+        {
+          "text": "EST/2026-27/300/0001",
+          "href": "/estimates/2296"
+        },
+        {
+          "text": "EST/2026-27/001/11724",
+          "href": "/estimates/2248"
+        }
+      ]
+    },
+    {
+      "name": "manager-estimates-new",
+      "url": "/estimates/new",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Estimate Items"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nEstimates\nCreate Estimate\nLOCATION\nSelect Location\nMMC / Malkajgiri / Division 1 / 1 – Keesara\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 189 - Yapral\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 2 - Chandrapuri Colony\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 3 - Jawahar Nagar\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 300 - Shamirpet\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 4 - Dammaiguda\nWORK CATEGORY *\nSelect\nWater Supply\nSewerage\nEAM\nWORK NAME *\nEstimate Items\n0 items\n\nNo items added yet. Click '+ Add Estimate Item' below to get started.\n\nAdd Estimate Item\nPART-I : WORKING ITEMS\nCost of Material\n₹ 0.00\nCost of Civil Work\n₹ 0.00\nPart-I Total\n₹ 0.00\nPART-II : REIMBURSEMENTS\nGST (%)\n0%\n5%\n12%\n18%\nItems\n0\nTotal\n₹ 0.00\nAdd Reimbursement\nPART-III : LS PROVISIONS\nItems\n0\nTotal\n₹ 0.00\nAdd LS Provision\nGRAND TOTAL\nPart-I Total\n₹ 0.00\nPart-II Total\n₹ 0.00\nPart-III Total\n₹ 0.00\nGST Amount (18%)\n₹ 0.00\nGRAND TOTAL\n₹ 0.00\nSave\nPreview\nUpload\nReset\nMy Estimates",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        },
+        {
+          "text": "Location",
+          "size": "10px"
+        },
+        {
+          "text": "Work Category *",
+          "size": "10px"
+        },
+        {
+          "text": "*",
+          "size": "10px"
+        },
+        {
+          "text": "Work Name *",
+          "size": "10px"
+        },
+        {
+          "text": "*",
+          "size": "10px"
+        },
+        {
+          "text": "0 items",
+          "size": "11px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "manager-estimates-new-mobile",
+      "url": "/estimates/new",
+      "theme": "",
+      "viewport": 375,
+      "documentWidth": 375,
+      "headings": [
+        "Estimate Items"
+      ],
+      "text": "1\nR\nDashboard\nEstimates\nCreate Estimate\nLOCATION\nSelect Location\nMMC / Malkajgiri / Division 1 / 1 – Keesara\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 189 - Yapral\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 2 - Chandrapuri Colony\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 3 - Jawahar Nagar\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 300 - Shamirpet\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 4 - Dammaiguda\nWORK CATEGORY *\nSelect\nWater Supply\nSewerage\nEAM\nWORK NAME *\nEstimate Items\n0 items\n\nNo items added yet. Click '+ Add Estimate Item' below to get started.\n\nAdd Estimate Item\nPART-I : WORKING ITEMS\nCost of Material\n₹ 0.00\nCost of Civil Work\n₹ 0.00\nPart-I Total\n₹ 0.00\nPART-II : REIMBURSEMENTS\nGST (%)\n0%\n5%\n12%\n18%\nItems\n0\nTotal\n₹ 0.00\nAdd Reimbursement\nPART-III : LS PROVISIONS\nItems\n0\nTotal\n₹ 0.00\nAdd LS Provision\nGRAND TOTAL\nPart-I Total\n₹ 0.00\nPart-II Total\n₹ 0.00\nPart-III Total\n₹ 0.00\nGST Amount (18%)\n₹ 0.00\nGRAND TOTAL\n₹ 0.00\nSave\nPreview\nUpload\nReset\nMy Estimates",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Location",
+          "size": "10px"
+        },
+        {
+          "text": "Work Category *",
+          "size": "10px"
+        },
+        {
+          "text": "*",
+          "size": "10px"
+        },
+        {
+          "text": "Work Name *",
+          "size": "10px"
+        },
+        {
+          "text": "*",
+          "size": "10px"
+        },
+        {
+          "text": "0 items",
+          "size": "11px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "manager-reports",
+      "url": "/reports",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Reports & Exports"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nReports\nReports & Exports\n\nView reports and generate estimate documents\n\nExport Estimate Documents\nEstimate ID\nGenerate:\nDownload Complete PDF\nDownload Complete Excel\n\nEstimate Register\n\nAll estimates with filters\n\nPending Estimates\n\nSubmitted & awaiting approval\n\nApproved Estimates\n\nAll approved estimates\n\nTender Report\n\nAll tenders with estimate details\n\nAgency Report\n\nAll agencies with agreement details\n\nWork Progress Report\n\nStage-wise progress of works\n\nBilling Report\n\nRA and Final bills\n\nEstimate Movement\n\nFull workflow history",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "manager-notifications",
+      "url": "/notifications",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Notifications"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nNotifications\nNotifications\n\n1 unread notification\n\nMark All Read\n\nEstimate EST/2026-27/003/0001 was returned by SiteEngineer: Reverted to creator\n\nEST/2026-27/003/0001\n2026-09-23 18:08\nMark read\n\nEstimate EST/2026-27/003/0001 was returned by MD: Reverted to creator\n\nEST/2026-27/003/0001\n2026-09-23 13:02\n\nEstimate EST/2026-27/003/0001 was returned by GM: Reverted to creator\n\nEST/2026-27/003/0001\n2026-09-23 12:46\n\nEstimate EST/2026-27/003/0001 was returned by DGM: slow\n\nEST/2026-27/003/0001\n2026-09-23 11:48\n\nWork for EST/2026-27/300/0001 has started.\n\nEST/2026-27/300/0001\n2026-09-22 21:29",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        },
+        {
+          "text": "2026-09-23 18:08",
+          "size": "10px"
+        },
+        {
+          "text": "2026-09-23 13:02",
+          "size": "10px"
+        },
+        {
+          "text": "2026-09-23 12:46",
+          "size": "10px"
+        },
+        {
+          "text": "2026-09-23 11:48",
+          "size": "10px"
+        },
+        {
+          "text": "2026-09-22 21:29",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": [
+        {
+          "text": "EST/2026-27/003/0001",
+          "href": "/estimates/3406"
+        },
+        {
+          "text": "EST/2026-27/003/0001",
+          "href": "/estimates/3406"
+        },
+        {
+          "text": "EST/2026-27/003/0001",
+          "href": "/estimates/3406"
+        },
+        {
+          "text": "EST/2026-27/003/0001",
+          "href": "/estimates/3406"
+        },
+        {
+          "text": "EST/2026-27/300/0001",
+          "href": "/estimates/2296"
+        }
+      ]
+    },
+    {
+      "name": "manager-deleted-estimates",
+      "url": "/deleted-estimates",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Deleted Estimates"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nDeleted Estimates\nDeleted Estimates\n\n0 deleted estimates\n\nBack to My Estimates\nSearch\n\nNo deleted estimates found.",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "search",
+          "placeholder": "Search by Estimate No, Work Name..."
+        }
+      ],
+      "links": []
+    },
+    {
+      "name": "manager-navigation-open",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Manager Workflow Position",
+        "Operational Overview",
+        "Bills to Check"
+      ],
+      "text": "HMWS&SB\n\nWorks Management System\n\nMAIN\n\nDashboard\nPrepare Estimate\nMy Estimates\nDeleted Estimates\n\nWORKSPACE\n\nNotifications\nTenders\nAgencies\nWork Progress\nMeasurement Book\nBilling\nReports\nLogout\n\nHMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nHome\nQUICK ACTIONS\n\nPrepare Estimate\n\nStart a new estimate draft\n\nMy Drafts\n\nEstimates ready to submit\n\nReverted Estimates\n\nReturned for rework\n\nMANAGER WORKFLOW POSITION\nView all\nCURRENT STAGE\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n1\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n2\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n3\n\nESTIMATES PREPARED\n\n0\n\nAPPROVED\n\n2\n\nWORK AWARDED\n\n0\n\nWORK IN PROGRESS\n\n0\n\nWORK COMPLETED\n\n0\n\nBILLS TO CHECK\n\nBills to Check\n\n0 bills awaiting your approval\n\nView all\n\nNo bills in your billing queue",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Main",
+          "size": "10px"
+        },
+        {
+          "text": "Workspace",
+          "size": "10px"
+        },
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Manager",
+          "size": "10px"
+        },
+        {
+          "text": "Start a new estimate draft",
+          "size": "11px"
+        },
+        {
+          "text": "Estimates ready to submit",
+          "size": "11px"
+        },
+        {
+          "text": "Returned for rework",
+          "size": "11px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "manager-dashboard-mobile",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 375,
+      "documentWidth": 375,
+      "headings": [
+        "Quick Actions",
+        "Manager Workflow Position",
+        "Operational Overview",
+        "Bills to Check"
+      ],
+      "text": "1\nR\nDashboard\nHome\nQUICK ACTIONS\n\nPrepare Estimate\n\nStart a new estimate draft\n\nMy Drafts\n\nEstimates ready to submit\n\nReverted Estimates\n\nReturned for rework\n\nMANAGER WORKFLOW POSITION\nView all\nCURRENT STAGE\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n1\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n2\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n3\n\nESTIMATES PREPARED\n\n0\n\nAPPROVED\n\n2\n\nWORK AWARDED\n\n0\n\nWORK IN PROGRESS\n\n0\n\nWORK COMPLETED\n\n0\n\nBILLS TO CHECK\n\nBills to Check\n\n0 bills awaiting your approval\n\nView all\n\nNo bills in your billing queue",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Start a new estimate draft",
+          "size": "11px"
+        },
+        {
+          "text": "Estimates ready to submit",
+          "size": "11px"
+        },
+        {
+          "text": "Returned for rework",
+          "size": "11px"
+        },
+        {
+          "text": "CURRENT STAGE",
+          "size": "9px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "Verification",
+          "size": "10px"
+        },
+        {
+          "text": "Recommendation",
+          "size": "10px"
+        },
+        {
+          "text": "Submission",
+          "size": "10px"
+        },
+        {
+          "text": "Approval",
+          "size": "10px"
+        },
+        {
+          "text": "Approval",
+          "size": "10px"
+        },
+        {
+          "text": "Final Approval",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "manager-navigation-mobile",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 375,
+      "documentWidth": 375,
+      "headings": [
+        "Quick Actions",
+        "Manager Workflow Position",
+        "Operational Overview",
+        "Bills to Check"
+      ],
+      "text": "HMWS&SB\n\nWorks Management System\n\nMAIN\n\nDashboard\nPrepare Estimate\nMy Estimates\nDeleted Estimates\n\nWORKSPACE\n\nNotifications\nTenders\nAgencies\nWork Progress\nMeasurement Book\nBilling\nReports\nLogout\n1\nR\nDashboard\nHome\nQUICK ACTIONS\n\nPrepare Estimate\n\nStart a new estimate draft\n\nMy Drafts\n\nEstimates ready to submit\n\nReverted Estimates\n\nReturned for rework\n\nMANAGER WORKFLOW POSITION\nView all\nCURRENT STAGE\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n1\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n2\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n3\n\nESTIMATES PREPARED\n\n0\n\nAPPROVED\n\n2\n\nWORK AWARDED\n\n0\n\nWORK IN PROGRESS\n\n0\n\nWORK COMPLETED\n\n0\n\nBILLS TO CHECK\n\nBills to Check\n\n0 bills awaiting your approval\n\nView all\n\nNo bills in your billing queue",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Main",
+          "size": "10px"
+        },
+        {
+          "text": "Workspace",
+          "size": "10px"
+        },
+        {
+          "text": "1",
+          "size": "10px"
+        },
+        {
+          "text": "Start a new estimate draft",
+          "size": "11px"
+        },
+        {
+          "text": "Estimates ready to submit",
+          "size": "11px"
+        },
+        {
+          "text": "Returned for rework",
+          "size": "11px"
+        },
+        {
+          "text": "CURRENT STAGE",
+          "size": "9px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "Verification",
+          "size": "10px"
+        },
+        {
+          "text": "Recommendation",
+          "size": "10px"
+        },
+        {
+          "text": "Submission",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "dgm-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "DGM Workflow Position",
+        "Operational Overview",
+        "Bills to Check",
+        "Attention Required — Escalated"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n8\nS\n\nSrinivas Reddy\n\nDGM\n\nDashboard\nHome\nQUICK ACTIONS\n\nReview Estimates\n\nOpen your pending review queue\n\nReverted Estimates\n\nFix and resubmit returned estimates\n\nReturn to GM\n\nReturn post-approval items for GM rework\n\nApproved Estimates\n\nView estimates you have approved\n\nDGM WORKFLOW POSITION\nView all\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nCURRENT STAGE\n\nDGM\n\n1\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n0\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n1\n\nPENDING REVIEW\n\n0\n\nREVERTED\n\n0\n\nPOST-APPROVAL\n\n5\n\nAPPROVED BY ME\n\n0\n\nRETURNS SENT\n\n1\n\nIN MY SCOPE\n\n0\n\nBILLS TO CHECK\n\nBills to Check\n\n0 bills awaiting your approval\n\nView all\n\nNo bills in your billing queue\n\nATTENTION REQUIRED — ESCALATED\n\n1 estimate waiting > 3 days\n\nThese estimates exceed the review SLA and require immediate attention.\n\nEST/2026-27/003/0001\nBar bending for high wall construction including cutting, bending and binding\n₹1.67 L\n73d waiting\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "8",
+          "size": "10px"
+        },
+        {
+          "text": "DGM",
+          "size": "10px"
+        },
+        {
+          "text": "Open your pending review queue",
+          "size": "11px"
+        },
+        {
+          "text": "Fix and resubmit returned estimates",
+          "size": "11px"
+        },
+        {
+          "text": "Return post-approval items for GM rework",
+          "size": "11px"
+        },
+        {
+          "text": "View estimates you have approved",
+          "size": "11px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "CURRENT STAGE",
+          "size": "9px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": [
+        {
+          "text": "EST/2026-27/003/0001Bar bending for high wall",
+          "href": "/estimates/3406"
+        }
+      ]
+    },
+    {
+      "name": "dgm-approvals",
+      "url": "/approvals",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "My Queue"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n8\nS\n\nSrinivas Reddy\n\nDGM\n\nDashboard\nMy Queue\nMy Queue\n\nEstimates awaiting your verification\n\nDGM Verification\n\nBar bending for high wall construction including cutting, bending and binding\n\nEST/2026-27/003/0001 · v15 · Rajesh Kumar\n\nNext: Verify & Forward\n\n₹ 1,66,717.16",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "8",
+          "size": "10px"
+        },
+        {
+          "text": "DGM",
+          "size": "10px"
+        },
+        {
+          "text": "DGM Verification",
+          "size": "11px"
+        },
+        {
+          "text": "EST/2026-27/003/0001 · v15 · Rajesh Kumar",
+          "size": "10px"
+        },
+        {
+          "text": "Next: Verify & Forward",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": [
+        {
+          "text": "DGM VerificationBar bending for high wall con",
+          "href": "/estimates/3406"
+        }
+      ]
+    },
+    {
+      "name": "gm-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "GM Workflow Position",
+        "Operational Overview",
+        "Bills to Check"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nV\n\nVenkatesh Rao\n\nGM\n\nDashboard\nHome\nQUICK ACTIONS\n\nReview Estimates\n\nOpen your pending review queue\n\nPost-Sanction Review\n\nReview estimates after FCN/Sanction\n\nForward to DGM\n\nForward reviewed estimates to DGM\n\nReturn to Director\n\nReturn estimates for Director rework\n\nGM WORKFLOW POSITION\nView all\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n0\n\nVerification\n\nCURRENT STAGE\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n0\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING REVIEW\n\n2\n\nFORWARDED TO DGM\n\n0\n\nRETURNS SENT\n\n0\n\nAPPROVED TODAY\n\n0\n\nREVERTS SENT\n\n0\n\nBILLS TO CHECK\n\nBills to Check\n\n0 bills awaiting your approval\n\nView all\n\nNo bills in your billing queue\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "GM",
+          "size": "10px"
+        },
+        {
+          "text": "Open your pending review queue",
+          "size": "11px"
+        },
+        {
+          "text": "Review estimates after FCN/Sanction",
+          "size": "11px"
+        },
+        {
+          "text": "Forward reviewed estimates to DGM",
+          "size": "11px"
+        },
+        {
+          "text": "Return estimates for Director rework",
+          "size": "11px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "Verification",
+          "size": "10px"
+        },
+        {
+          "text": "CURRENT STAGE",
+          "size": "9px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "cgm-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "CGM Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n4\nC\n\nCGM Officer\n\nCGM\n\nDashboard\nHome\nQUICK ACTIONS\n\nReview Estimates\n\nOpen your pending review queue\n\nSubmit for Approval\n\nForward to DOP for approval\n\nReverted Estimates\n\nFix and resubmit returned estimates\n\nCGM WORKFLOW POSITION\nView all\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n0\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCURRENT STAGE\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n0\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING CGM REVIEW\n\n0\n\nREVERTED/RETURNED\n\n0\n\nSUBMITTED FOR APPROVAL\n\n0\n\nWAITING FOR DOP\n\n0\n\nESCALATED\n\n0\n\nIN MY SCOPE\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "4",
+          "size": "10px"
+        },
+        {
+          "text": "CGM",
+          "size": "10px"
+        },
+        {
+          "text": "Open your pending review queue",
+          "size": "11px"
+        },
+        {
+          "text": "Forward to DOP for approval",
+          "size": "11px"
+        },
+        {
+          "text": "Fix and resubmit returned estimates",
+          "size": "11px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "Verification",
+          "size": "10px"
+        },
+        {
+          "text": "Recommendation",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "dop-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "DOP Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n4\nD\n\nDOP Officer\n\nDOP\n\nDashboard\nHome\nQUICK ACTIONS\n\nApprove\n\nOpen your pending approval queue\n\nApproved Estimates\n\nReview CGM submitted estimates\n\nReverted Estimates\n\nFix and resubmit returned estimates\n\nDOP WORKFLOW POSITION\nView all\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n1\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nCURRENT STAGE\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n2\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING APPROVAL\n\n4\n\nAPPROVED BY ME\n\n0\n\nWAITING FOR ED\n\n0\n\nREVERTED/RETURNED\n\n0\n\nESCALATED\n\n0\n\nIN MY SCOPE\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "4",
+          "size": "10px"
+        },
+        {
+          "text": "DOP",
+          "size": "10px"
+        },
+        {
+          "text": "Open your pending approval queue",
+          "size": "11px"
+        },
+        {
+          "text": "Review CGM submitted estimates",
+          "size": "11px"
+        },
+        {
+          "text": "Fix and resubmit returned estimates",
+          "size": "11px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "Verification",
+          "size": "10px"
+        },
+        {
+          "text": "Recommendation",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "ed-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "ED Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n4\nE\n\nED Officer\n\nED\n\nDashboard\nHome\nQUICK ACTIONS\n\nApprove\n\nOpen your pending approval queue\n\nApproved Estimates\n\nView estimates you have approved\n\nReverted Estimates\n\nFix and resubmit returned estimates\n\nED WORKFLOW POSITION\nView all\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n1\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nCURRENT STAGE\n\nED\n\n0\n\nApproval\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n2\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING ED APPROVAL\n\n4\n\nAPPROVED BY ME\n\n0\n\nWAITING FOR MD\n\n0\n\nREVERTED/RETURNED\n\n0\n\nESCALATED\n\n0\n\nIN MY SCOPE\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "4",
+          "size": "10px"
+        },
+        {
+          "text": "ED",
+          "size": "10px"
+        },
+        {
+          "text": "Open your pending approval queue",
+          "size": "11px"
+        },
+        {
+          "text": "View estimates you have approved",
+          "size": "11px"
+        },
+        {
+          "text": "Fix and resubmit returned estimates",
+          "size": "11px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "Verification",
+          "size": "10px"
+        },
+        {
+          "text": "Recommendation",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "md-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "MD Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n4\nM\n\nMD Officer\n\nMD\n\nDashboard\nHome\nQUICK ACTIONS\n\nFinal Approvals\n\nOpen your pending approval queue\n\nApproved Estimates\n\nView estimates you have approved\n\nReverted Estimates\n\nFix and resubmit returned estimates\n\nMD WORKFLOW POSITION\nView all\n\nMANAGER\n\n0\n\nSubmit / Preparation\n\nDGM\n\n1\n\nVerification\n\nGM\n\n0\n\nRecommendation\n\nCGM\n\n0\n\nSubmission\n\nDOP\n\n0\n\nApproval\n\nED\n\n0\n\nApproval\n\nCURRENT STAGE\n\nMD\n\n0\n\nFinal Approval\n\nAPPROVED\n\n2\n\nCompleted\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING FINAL APPROVAL\n\n3\n\nAPPROVED BY ME\n\n0\n\nAPPROVED TODAY\n\n0\n\nREVERTED/RETURNED\n\n0\n\nESCALATED\n\n0\n\nIN MY SCOPE\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "4",
+          "size": "10px"
+        },
+        {
+          "text": "MD",
+          "size": "10px"
+        },
+        {
+          "text": "Open your pending approval queue",
+          "size": "11px"
+        },
+        {
+          "text": "View estimates you have approved",
+          "size": "11px"
+        },
+        {
+          "text": "Fix and resubmit returned estimates",
+          "size": "11px"
+        },
+        {
+          "text": "Submit / Preparation",
+          "size": "10px"
+        },
+        {
+          "text": "Verification",
+          "size": "10px"
+        },
+        {
+          "text": "Recommendation",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "soradmin-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Works Lifecycle Position",
+        "Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nA\n\nAnil Sharma\n\nSoR Admin\n\nDashboard\nHome\nQUICK ACTIONS\n\nItem Master\n\nManage SoR item master data\n\nEstimates\n\nView all system estimates\n\nUser Management\n\nManage users and roles\n\nWORKS LIFECYCLE POSITION\nView all\n\nDRAFT\n\n0\n\nIn prep\n\nSUBMITTED\n\n1\n\nIn review\n\nVERIFIED\n\n0\n\nDGM ok\n\nAPPROVED\n\n0\n\nSigned\n\nTENDER\n\n0\n\nPublished\n\nWORK\n\n0\n\nStarted\n\nBILLING\n\n1\n\nIn process\n\nCOMPLETED\n\n0\n\nClosed\n\nOVERVIEW\n\n3\n\nTOTAL ESTIMATES\n\n0\n\nTODAY\n\n0\n\nTHIS MONTH\n\n32\n\nITEM MASTER RECORDS\n\n3\n\nACTIVE ESTIMATES\n\n100\n\nUSERS\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "SoR Admin",
+          "size": "10px"
+        },
+        {
+          "text": "Manage SoR item master data",
+          "size": "11px"
+        },
+        {
+          "text": "View all system estimates",
+          "size": "11px"
+        },
+        {
+          "text": "Manage users and roles",
+          "size": "11px"
+        },
+        {
+          "text": "In prep",
+          "size": "10px"
+        },
+        {
+          "text": "In review",
+          "size": "10px"
+        },
+        {
+          "text": "DGM ok",
+          "size": "10px"
+        },
+        {
+          "text": "Signed",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "soradmin-items",
+      "url": "/items",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Item Master"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nA\n\nAnil Sharma\n\nSoR Admin\n\nDashboard\nAdministration\nItem Master\nItem Master\n\nManage Schedule of Rates (SoR) items\n\nAdd Item\nSearch\nCODE\tDESCRIPTION\tUNIT\tCATEGORY\tFORMULA\tRATE\tACTIVE\tACTIONS\nAIRVALVE-50MM\tAir valve 50mm dia\tNos\tMaterial\tN\t₹3,200.00\t✓\t\nEdit\nRates\n\nBARR-HW-001\tBar bending for high wall construction including cutting, bending and binding of reinforcement steel\tCum\tCivil\tL\t₹5,896.00\t✓\t\nEdit\nRates\n\nBRICK-001\tProviding and laying brick work with first class bricks in cement mortar 1:6 including all charges\tCum\tCivil\tLxBxD\t₹4,562.00\t✓\t\nEdit\nRates\n\nCC-001\tProviding and laying cement concrete 1:2:4 with 20mm size HBG metal including all charges\tCum\tCivil\tLxBxD\t₹5,236.00\t✓\t\nEdit\nRates\n\nCC-002\tProviding and laying cement concrete 1:3:6 with 40mm size HBG metal including all charges\tCum\tCivil\tLxBxD\t₹4,125.00\t✓\t\nEdit\nRates\n\nCI-HW-001\tCuring of high wall concrete works with water including all incidental charges\tNos\tCivil\tN\t₹85.00\t✓\t\nEdit\nRates\n\nDEWATER-001\tDewatering of trenches including all labour and machinery\tDay\tCivil\tN\t₹2,500.00\t✓\t\nEdit\nRates\n\nDIP-100MM\tManufacture, Supply and delivery of Centrifugally cast (spun) Ductile Iron pressure pipes for water, Gas and sewage with socket spigot ends confirming to I.S.: 8329/2000 classification K7 100mm Dia\tRmt\tMaterial\tL\t₹2,011.29\t✓\t\nEdit\nRates\n\nDIP-150MM\tManufacture, Supply and delivery of Centrifugally cast (spun) Ductile Iron pressure pipes for water, Gas and sewage with socket spigot ends confirming to I.S.: 8329/2000 classification K7 150mm Dia\tRmt\tMaterial\tL\t₹2,850.00\t✓\t\nEdit\nRates\n\nDIP-200MM\tManufacture, Supply and delivery of Centrifugally cast (spun) Ductile Iron pressure pipes for water, Gas and sewage with socket spigot ends confirming to I.S.: 8329/2000 classification K7 200mm Dia\tRmt\tMaterial\tL\t₹3,750.00\t✓\t\nEdit\nRates\n\nDIP-250MM\tManufacture, Supply and delivery of Centrifugally cast (spun) Ductile Iron pressure pipes for water, Gas and sewage with socket spigot ends confirming to I.S.: 8329/2000 classification K7 250mm Dia\tRmt\tMaterial\tL\t₹4,900.00\t✓\t\nEdit\nRates\n\nDOWEL-001\tDrilling of 25mm dia holes up to a depth of 900mm for fixing of dowel bars of 20mm dia and filling the hole with cement slurry\tRmt\tCivil\tL\t₹325.39\t✓\t\nEdit\nRates\n\nDOWEL-002\tProviding and fixing dowel bars of 20mm dia, length 900mm including drilling holes, fixing with cement slurry\tNos\tCivil\tN\t₹425.00\t✓\t\nEdit\nRates\n\nEXC-001\tEarthwork excavation and depositing on the bank in all types of soils like black cotton soil, red earth and ordinary gravel for foundation of building, GLSR, ELSR and compound walls including all incidental and operational charges etc., complete.\tCum\tCivil\tLxBxD\t₹74.30\t✓\t\nEdit\nRates\n\nEXC-002\tExcavation in Hard rock",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "SoR Admin",
+          "size": "10px"
+        },
+        {
+          "text": "Material",
+          "size": "10px"
+        },
+        {
+          "text": "N",
+          "size": "10px"
+        },
+        {
+          "text": "Civil",
+          "size": "10px"
+        },
+        {
+          "text": "L",
+          "size": "10px"
+        },
+        {
+          "text": "Civil",
+          "size": "10px"
+        },
+        {
+          "text": "LxBxD",
+          "size": "10px"
+        },
+        {
+          "text": "Civil",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "search",
+          "placeholder": "Search by code or description..."
+        }
+      ],
+      "links": []
+    },
+    {
+      "name": "soradmin-roles",
+      "url": "/roles",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Role & Permission Management"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nA\n\nAnil Sharma\n\nSoR Admin\n\nDashboard\nAdministration\nRole & Permissions\nRole & Permission Management\n\nGrant or revoke access for each role — changes take effect immediately\n\nRefresh\nRoles\nManager\nDGM\nGM\nCGM\nDOP\nED\nMD\nTender Officer\nSite Engineer\nBilling Officer\nFinance Clerk\nFinance Manager\nFinance Head\nAdministrator\nSoR Admin\nDirector of Administration\nPermissions — Manager\nSelect a role to view its permissions.\nAudit Trail\nWHEN\tBY\tROLE\tPERMISSION\tACTION\n23 Sept, 11:04 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 11:04 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 09:11 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 09:11 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 08:57 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 08:57 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 06:29 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 06:29 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 06:22 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 06:22 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 06:17 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 06:17 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 05:57 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 05:57 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 05:51 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 05:51 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 05:45 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 05:45 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 04:16 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 04:16 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 04:04 pm\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 04:04 pm\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 06:10 am\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 06:10 am\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 05:27 am\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 05:27 am\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 05:21 am\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 05:21 am\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 03:27 am\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 03:27 am\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 02:48 am\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 02:48 am\tED Officer\tMD\ttender.create\tGRANT\n23 Sept, 02:36 am\tED Officer\tMD\ttender.create\tREVOKE\n23 Sept, 02:36 am\tED Officer\tMD\ttender.create\tGRANT\n22 Sept, 12:56 pm\tED Officer\tMD\ttender.create\tREVOKE\n22 Sept, 12:56 pm\tED Officer\tMD\ttender.create\tGRANT\n22 Sept, 02:04 am\tED Officer\tMD\ttender.create\tREVOKE\n22 Sept, 02:04 am\tED Officer\tMD\ttender.create\tGRANT\n22 Sept, 01:13 am\tED Officer\tMD\ttender.create\tREVOKE\n22 Sept, 01:13 am\tED Officer\tMD\ttender.create\tGRANT\n22 Sept, 01:03 am\tED Officer\tMD\ttender.create\tREVOKE\n22 Sept, 01:03 am\tED Officer\tMD\ttender.create\tGRANT\n22 Sept, 12:57 am\tED Officer\tMD\ttender.create\tRE",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "SoR Admin",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "soradmin-users",
+      "url": "/users",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "User Management"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nA\n\nAnil Sharma\n\nSoR Admin\n\nDashboard\nAdministration\nUser Management\nUser Management\n\n100 users on record\n\nRefresh\nAdd User\nNAME\tUSERNAME\tDESIGNATION\tSCOPE\tEMAIL\tMOBILE\tSTATUS\tACTIONS\nAdministrator\tadmin_officer\tAdministrator\tMMC → Malkajgiri → Division 1 → 1 – Keesara → 1 - Keesara\tadmin@hmwssb.gov.in\t9999999985\tActive\t\n\nAnand Kumar\nMGR-004\n\tmgr-004\tManager\nManager (Engg)\n\tManager → 4 - Moula Ali\tmgr-004@hmwssb.gov.in\t9000000004\tActive\t\n\nAnil Sharma\tsoradmin\tSoR Admin\tMMC → Malkajgiri → Division 1 → 1 – Keesara → 1 - Keesara\tsoradmin@hmwssb.gov.in\t9876543213\tActive\t\n\nAnita Verma\nMGR-040\n\tmgr-040\tManager\nManager (Engg)\n\tManager → 40 - Kavadiguda\tmgr-040@hmwssb.gov.in\t9000000040\tActive\t\n\nAnitha Naik\nDGM-019\n\tdgm-019\tDGM\nDeputy General Manager (Engg)\n\tDGM → Division 19\tdgm-019@hmwssb.gov.in\t9000000019\tActive\t\n\nAnitha Varma\nMGR-026\n\tmgr-026\tManager\nManager (Engg)\n\tManager → 26 - Yakutpura\tmgr-026@hmwssb.gov.in\t9000000026\tActive\t\n\nBhaskar Chowdary\nMGR-030\n\tmgr-030\tManager\nManager (Engg)\n\tManager → 30 - Goshamahal\tmgr-030@hmwssb.gov.in\t9000000030\tActive\t\n\nBilling Officer\tbilling_officer\tBilling Officer\tMMC → Malkajgiri → Division 1 → 1 – Keesara → 1 - Keesara\tbilling@hmwssb.gov.in\t9999999984\tActive\t\n\nCGM Officer\nCGM-DEV-001\n\tcgm\tCGM\nChief General Manager (Engg)\n\tCGM → MMC\tcgm@hmwssb.gov.in\t9999999986\tActive\t\n\nChandra Achari\nMGR-029\n\tmgr-029\tManager\nManager (Engg)\n\tManager → 29 - Moosarambagh\tmgr-029@hmwssb.gov.in\t9000000029\tActive\t\n\nChandra Naik\nMGR-043\n\tmgr-043\tManager\nManager (Engg)\n\tManager → 43 - Tarnaka\tmgr-043@hmwssb.gov.in\t9000000043\tActive\t\n\nChandra Pillai\nMGR-006\n\tmgr-006\tManager\nManager (Engg)\n\tManager → 6 - Ghatkesar\tmgr-006@hmwssb.gov.in\t9000000006\tActive\t\n\nDivya Chowdary\nMGR-011\n\tmgr-011\tManager\nManager (Engg)\n\tManager → 11 – Nagole\tmgr-011@hmwssb.gov.in\t9000000011\tActive\t\n\nDOP Officer\tdop\tDOP\nDirector (Operations)\n\tDOP → MMC\tdop@hmwssb.gov.in\t9999999987\tActive\t\n\nDr. Priya Nair\tdirector_admin\tDirector of Administration\tMMC → Malkajgiri → Division 1 → 1 – Keesara → 1 - Keesara\tdirector.admin@hmwssb.gov.in\t9999999993\tActive\t\n\nED Officer\ted\tED\nExecutive Director\n\tMMC → Malkajgiri → Division 1 → 1 – Keesara → 1 - Keesara\ted@hmwssb.gov.in\t9999999988\tActive\t\n\nFinance Clerk\tfinance_clerk\tFinance Clerk\tMMC → Malkajgiri → Division 1 → 1 – Keesara → 1 - Keesara\tfinance.clerk@hmwssb.gov.in\t9999999990\tActive\t\n\nFinance Head\tfinance_head\tFinance Head\tMMC → Malkajgiri → Division 1 → 1 – Keesara → 1 - Keesara\tfinance.head@hmwssb.gov.in\t9999999992\tActive\t\n\nFinance Manager\tfinance_manager\tFinance Manager\tMMC → Malkajgiri → Division 1 → 1 – Keesara → 1 - Keesara\tfinance.manager@hmwssb.gov.in\t9999999991\tActive\t\n\nGanesh Naik\nMGR-009\n\tmgr-009\tManager\nManager (Engg)\n\tManager → 9 ",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "SoR Admin",
+          "size": "10px"
+        },
+        {
+          "text": "MGR-004",
+          "size": "10px"
+        },
+        {
+          "text": "Manager (Engg)",
+          "size": "10px"
+        },
+        {
+          "text": "MGR-040",
+          "size": "10px"
+        },
+        {
+          "text": "Manager (Engg)",
+          "size": "10px"
+        },
+        {
+          "text": "DGM-019",
+          "size": "10px"
+        },
+        {
+          "text": "Deputy General Manager (Engg)",
+          "size": "10px"
+        },
+        {
+          "text": "MGR-026",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "director_admin-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Sanction & Award Workflow Position",
+        "Operational Overview",
+        "Tender Award — Action Required"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n13\nD\n\nDr. Priya Nair\n\nDirector of Administration\n\nDashboard\nHome\nQUICK ACTIONS\n\nGenerate FCN\n\nGenerate FCN for final approved estimates\n\nGenerate Sanction\n\nGenerate Administrative Sanction after FCN\n\nApprove TS\n\nApprove Technical Sanctions assigned to you\n\nSANCTION & AWARD WORKFLOW POSITION\nView all\n\nFCN\n\n0\n\nTo generate\n\nSANCTION\n\n0\n\nTo generate\n\nFORWARD\n\n0\n\nAwaiting\n\nTS APPROVAL\n\n0\n\nTo approve\n\nAWARD\n\n0\n\nTo decide\n\nWORK ORDER\n\n0\n\nTo issue\n\nAGREEMENT\n\n0\n\nTo execute\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING FCN\n\n0\n\nPENDING SANCTION\n\n0\n\nTS APPROVAL\n\n3\n\nFCNS GENERATED\n\n0\n\nAWARDS PENDING\n\n1\n\nAGREEMENTS EXECUTED\n\nTENDER AWARD — ACTION REQUIRED\nTENDER NO\tWORK\tL1 BIDDER\tL1 AMOUNT\tSTATUS\tACTION\neTNO/2026-27/0002\t\nRising main replacement,\n\tSri Constructions Pvt Ltd\t₹38,750\tAgreement\tOpen to act\nLogin successful.\nWelcome back!",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "13",
+          "size": "10px"
+        },
+        {
+          "text": "Director of Administration",
+          "size": "10px"
+        },
+        {
+          "text": "Generate FCN for final approved estimates",
+          "size": "11px"
+        },
+        {
+          "text": "Generate Administrative Sanction after FCN",
+          "size": "11px"
+        },
+        {
+          "text": "Approve Technical Sanctions assigned to you",
+          "size": "11px"
+        },
+        {
+          "text": "To generate",
+          "size": "10px"
+        },
+        {
+          "text": "To generate",
+          "size": "10px"
+        },
+        {
+          "text": "Awaiting",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": [
+        {
+          "text": "Open to act",
+          "href": "/tenders/1176"
+        }
+      ]
+    },
+    {
+      "name": "director_admin-dashboard-dark",
+      "url": "/dashboard",
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Sanction & Award Workflow Position",
+        "Operational Overview",
+        "Tender Award — Action Required"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n13\nD\n\nDr. Priya Nair\n\nDirector of Administration\n\nDashboard\nHome\nQUICK ACTIONS\n\nGenerate FCN\n\nGenerate FCN for final approved estimates\n\nGenerate Sanction\n\nGenerate Administrative Sanction after FCN\n\nApprove TS\n\nApprove Technical Sanctions assigned to you\n\nSANCTION & AWARD WORKFLOW POSITION\nView all\n\nFCN\n\n0\n\nTo generate\n\nSANCTION\n\n0\n\nTo generate\n\nFORWARD\n\n0\n\nAwaiting\n\nTS APPROVAL\n\n0\n\nTo approve\n\nAWARD\n\n0\n\nTo decide\n\nWORK ORDER\n\n0\n\nTo issue\n\nAGREEMENT\n\n0\n\nTo execute\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING FCN\n\n0\n\nPENDING SANCTION\n\n0\n\nTS APPROVAL\n\n3\n\nFCNS GENERATED\n\n0\n\nAWARDS PENDING\n\n1\n\nAGREEMENTS EXECUTED\n\nTENDER AWARD — ACTION REQUIRED\nTENDER NO\tWORK\tL1 BIDDER\tL1 AMOUNT\tSTATUS\tACTION\neTNO/2026-27/0002\t\nRising main replacement,\n\tSri Constructions Pvt Ltd\t₹38,750\tAgreement\tOpen to act\nLogin successful.\nWelcome back!",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "13",
+          "size": "10px"
+        },
+        {
+          "text": "Director of Administration",
+          "size": "10px"
+        },
+        {
+          "text": "Generate FCN for final approved estimates",
+          "size": "11px"
+        },
+        {
+          "text": "Generate Administrative Sanction after FCN",
+          "size": "11px"
+        },
+        {
+          "text": "Approve Technical Sanctions assigned to you",
+          "size": "11px"
+        },
+        {
+          "text": "To generate",
+          "size": "10px"
+        },
+        {
+          "text": "To generate",
+          "size": "10px"
+        },
+        {
+          "text": "Awaiting",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": [
+        {
+          "text": "Open to act",
+          "href": "/tenders/1176"
+        }
+      ]
+    },
+    {
+      "name": "director_admin-agencies",
+      "url": "/agencies",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Agencies"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n13\nD\n\nDr. Priya Nair\n\nDirector of Administration\n\nDashboard\nAgencies\nAgencies\n\n1 agency on record\n\nAdd Agency\nAGENCY\tCONTRACTOR\tAGREEMENT NO\tWORK ID\tVALUE\tSTART DATE\tCOMPLETION DATE\tACTIONS\nSri Constructions Pvt Ltd\tSri Constructions Pvt Ltd\tHMWSSB/AGR/2026-27/0002\tEST/2026-27/300/0001\t₹38,750.00\t2026-09-21\t2026-10-21\t\nEdit",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "13",
+          "size": "10px"
+        },
+        {
+          "text": "Director of Administration",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "director_admin-audit-logs",
+      "url": "/audit-logs",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Audit Logs"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n13\nD\n\nDr. Priya Nair\n\nDirector of Administration\n\nDashboard\nAdministration\nAudit Logs\nAudit Logs\n\n0 actions recorded\n\nFilter\nDATE & TIME\tESTIMATE NO\tWORK NAME\tUSER\tACTION\tREMARKS\nNo audit entries\nFailed to load audit logs\nFailed to load audit logs",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "13",
+          "size": "10px"
+        },
+        {
+          "text": "Director of Administration",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "",
+          "placeholder": "Estimate ID"
+        }
+      ],
+      "links": []
+    },
+    {
+      "name": "finance_clerk-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Finance Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nF\n\nFinance Clerk\n\nFinance Clerk\n\nDashboard\nHome\nQUICK ACTIONS\n\nInward Register\n\nRecord new bill inward\n\nPending Verification\n\nVerify inwarded bills\n\nFinance Records\n\nView all finance records\n\nFINANCE WORKFLOW POSITION\nView all\n\nINWARD\n\n0\n\nTo record\n\nVERIFICATION\n\n0\n\nTo verify\n\nPROCESSED\n\n0\n\nDone\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING INWARD\n\n0\n\nINWARD TODAY\n\n0\n\nPENDING VERIFICATION\n\n0\n\nPROCESSED\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "Finance Clerk",
+          "size": "10px"
+        },
+        {
+          "text": "Record new bill inward",
+          "size": "11px"
+        },
+        {
+          "text": "Verify inwarded bills",
+          "size": "11px"
+        },
+        {
+          "text": "View all finance records",
+          "size": "11px"
+        },
+        {
+          "text": "To record",
+          "size": "10px"
+        },
+        {
+          "text": "To verify",
+          "size": "10px"
+        },
+        {
+          "text": "Done",
+          "size": "10px"
+        },
+        {
+          "text": "Pending Inward",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "finance_manager-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Finance Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nF\n\nFinance Manager\n\nFinance Manager\n\nDashboard\nHome\nQUICK ACTIONS\n\nVerification\n\nVerify submitted bills\n\nRecommend\n\nRecommend verified bills\n\nFinance Records\n\nView all records\n\nFINANCE WORKFLOW POSITION\nView all\n\nVERIFICATION\n\n0\n\nTo verify\n\nRECOMMENDATION\n\n0\n\nTo recommend\n\nRECOMMENDED\n\n0\n\nFor Head\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING VERIFICATION\n\n0\n\nPENDING RECOMMENDATION\n\n0\n\nRECOMMENDED\n\n₹0\n\nAMOUNT PENDING\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "Finance Manager",
+          "size": "10px"
+        },
+        {
+          "text": "Verify submitted bills",
+          "size": "11px"
+        },
+        {
+          "text": "Recommend verified bills",
+          "size": "11px"
+        },
+        {
+          "text": "View all records",
+          "size": "11px"
+        },
+        {
+          "text": "To verify",
+          "size": "10px"
+        },
+        {
+          "text": "To recommend",
+          "size": "10px"
+        },
+        {
+          "text": "For Head",
+          "size": "10px"
+        },
+        {
+          "text": "Pending Verification",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "finance_head-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Finance Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nF\n\nFinance Head\n\nFinance Head\n\nDashboard\nHome\nQUICK ACTIONS\n\nFinal Approval\n\nApprove recommended bills\n\nCheque Processing\n\nIssue cheques for approved bills\n\nFinance Records\n\nView all records\n\nFINANCE WORKFLOW POSITION\nView all\n\nPENDING APPROVAL\n\n0\n\nFor Head\n\nAPPROVED\n\n0\n\nCheque next\n\nCHEQUES\n\n0\n\nIssued\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING APPROVAL\n\n0\n\nAPPROVED\n\n0\n\nPENDING CHEQUE\n\n0\n\nCHEQUES ISSUED\n\n₹0\n\nTOTAL AMOUNT\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "Finance Head",
+          "size": "10px"
+        },
+        {
+          "text": "Approve recommended bills",
+          "size": "11px"
+        },
+        {
+          "text": "Issue cheques for approved bills",
+          "size": "11px"
+        },
+        {
+          "text": "View all records",
+          "size": "11px"
+        },
+        {
+          "text": "For Head",
+          "size": "10px"
+        },
+        {
+          "text": "Cheque next",
+          "size": "10px"
+        },
+        {
+          "text": "Issued",
+          "size": "10px"
+        },
+        {
+          "text": "Pending Approval",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "finance_head-dashboard-dark",
+      "url": "/dashboard",
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Finance Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nF\n\nFinance Head\n\nFinance Head\n\nDashboard\nHome\nQUICK ACTIONS\n\nFinal Approval\n\nApprove recommended bills\n\nCheque Processing\n\nIssue cheques for approved bills\n\nFinance Records\n\nView all records\n\nFINANCE WORKFLOW POSITION\nView all\n\nPENDING APPROVAL\n\n0\n\nFor Head\n\nAPPROVED\n\n0\n\nCheque next\n\nCHEQUES\n\n0\n\nIssued\n\nOPERATIONAL OVERVIEW\n\n0\n\nPENDING APPROVAL\n\n0\n\nAPPROVED\n\n0\n\nPENDING CHEQUE\n\n0\n\nCHEQUES ISSUED\n\n₹0\n\nTOTAL AMOUNT\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "Finance Head",
+          "size": "10px"
+        },
+        {
+          "text": "Approve recommended bills",
+          "size": "11px"
+        },
+        {
+          "text": "Issue cheques for approved bills",
+          "size": "11px"
+        },
+        {
+          "text": "View all records",
+          "size": "11px"
+        },
+        {
+          "text": "For Head",
+          "size": "10px"
+        },
+        {
+          "text": "Cheque next",
+          "size": "10px"
+        },
+        {
+          "text": "Issued",
+          "size": "10px"
+        },
+        {
+          "text": "Pending Approval",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "finance_head-finance",
+      "url": "/finance",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Finance Workflow"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\nF\n\nFinance Head\n\nFinance Head\n\nDashboard\nFinance\nFinance Workflow\n\nTrack bills through finance processing\n\nAwaiting Inward\nInward\nVerification\nRecommended\nApproved\nChequeIssued\nInward No.\tBill No.\tEstimate\tWork Name\tAmount\tStatus\tReceived By\tAction\nNo finance items found",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "Finance Head",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "tender_officer-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Tender Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n9\nT\n\nTender Officer\n\nTender Officer\n\nDashboard\nHome\nQUICK ACTIONS\n\nCreate Tender\n\nStart a tender draft from a TS-approved estimate\n\nTender Drafts\n\nContinue an in-progress tender draft\n\nPublished Tenders\n\nView all published tenders\n\nTENDER WORKFLOW POSITION\nView all\n\nREADY\n\n0\n\nEstimate → Tender\n\nDRAFTS\n\n0\n\nIn progress\n\nPUBLISHED\n\n0\n\nBids open\n\nBIDS CLOSED\n\n0\n\nSelection\n\nTECH EVAL\n\n0\n\nTechnical\n\nFIN EVAL\n\n0\n\nFinancial\n\nL1\n\n0\n\nIdentified\n\nAWARDED\n\n0\n\nWork order\n\nOPERATIONAL OVERVIEW\n\n0\n\nBIDS OPEN\n\n0\n\nCLOSING SOON\n\n0\n\nAWAITING TECH EVAL\n\n0\n\nWORK ORDERS\n\n0\n\nAGREEMENTS\n\n0\n\nTOTAL BIDS\n\nLogin successful.\nWelcome back!",
+      "tables": 0,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "9",
+          "size": "10px"
+        },
+        {
+          "text": "Tender Officer",
+          "size": "10px"
+        },
+        {
+          "text": "Start a tender draft from a TS-approved estimate",
+          "size": "11px"
+        },
+        {
+          "text": "Continue an in-progress tender draft",
+          "size": "11px"
+        },
+        {
+          "text": "View all published tenders",
+          "size": "11px"
+        },
+        {
+          "text": "Estimate → Tender",
+          "size": "10px"
+        },
+        {
+          "text": "In progress",
+          "size": "10px"
+        },
+        {
+          "text": "Bids open",
+          "size": "10px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": []
+    },
+    {
+      "name": "tender_officer-tenders",
+      "url": "/tenders",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Tenders"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n9\nT\n\nTender Officer\n\nTender Officer\n\nDashboard\nTenders\nTenders\n\n3 tenders on record\n\nCreate Tender\nRefresh\nTENDER NO\tWORK ID\tNAME OF WORK\tDATE\tEST. COST\tSTATUS\tACTIONS\neTNO/2026-27/0003\tEST/2026-27/003/0001\tBar bending for high wall construction including cutting, bending and binding\t2026-09-22\t₹1,66,717.16\tBidsClosed\t\nView\n\neTNO/2026-27/0002\tEST/2026-27/300/0001\tRising main replacement,\t2026-09-22\t₹39,850.96\tAgreement\t\nView\n\neTNO/2026-27/0001\tEST/2026-27/001/11724\twater connection\t2026-09-21\t₹6,276.00\tBidsClosed\t\nView",
+      "tables": 1,
+      "smallText": [
+        {
+          "text": "Works Management System",
+          "size": "10px"
+        },
+        {
+          "text": "Clean Water",
+          "size": "11px"
+        },
+        {
+          "text": "Healthy Hyderabad",
+          "size": "11px"
+        },
+        {
+          "text": "Brighter Tomorrow",
+          "size": "11px"
+        },
+        {
+          "text": "9",
+          "size": "10px"
+        },
+        {
+          "text": "Tender Officer",
+          "size": "10px"
+        },
+        {
+          "text": "BidsClosed",
+          "size": "11px"
+        },
+        {
+          "text": "Agreement",
+          "size": "11px"
+        },
+        {
+          "text": "BidsClosed",
+          "size": "11px"
+        }
+      ],
+      "unnamedControls": [],
+      "links": [
+        {
+          "text": "View",
+          "href": "/tenders/2139"
+        },
+        {
+          "text": "View",
+          "href": "/tenders/1176"
+        },
+        {
+          "text": "View",
+          "href": "/tenders/1129"
+        }
+      ]
+    },
+    {
+      "name": "tender_officer-tenders-2139",
+      "url": "/tenders/2139",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "eTNO/2026-27/0003",
+        "Workflow Progress"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n9\nT\n\nTender Officer\n\nTender Officer\n\nDashboard\neTNO/2026-27/0003\n\nBar bending for high wall construction including cutting, bending and binding\n\nConfigure Tender\nDownload NIT\n\nTENDER STATUS\n\nBidsClosed\n\nESTIMATED COST\n\n₹1,66,717.16\n\nBIDS RECEIVED\n\n2\n\nSUBMISSION WINDOW\n\n22 Sept 2026 → 24 Sept 2026\n\nWORKFLOW PROGRESS\nTENDER\nESTIMATE COMPLETE\nPROCUREMENT COMPLETE\n\nTender Preparation\n\nTender Officer\n\nTender Publication\n\nTender Officer\n\nBid Submission Open\n\nTender Officer\n\nBid Opening\n\nTender Officer\n\n● CURRENT\n\nTechnical Evaluation\n\nEvaluation Authority\n\nFinancial Evaluation\n\nEvaluation Authority\n\nCURRENT OWNER\n\nTender Officer\n\nCURRENT STAGE\n\nBid Opening\n\nSLA\n\n—\n\nLegend: ✓ completed · ● current · ○ pending\n\n BOQ — Bill of Quantities\n2 items (read-only, from approved estimate)\nS.NO\tITEM CODE\tDESCRIPTION\tIS MATERIAL\tN\tL\tB\tD\tQTY\tUNIT\tRATE\tAMOUNT\n1\tBARR-HW-001\tBar bending for high wall construction including cutting, bending and binding of reinforcement steel\tNo\t2.00\t3.00\t\t\t3.000\tCum\t₹5,896.00\t₹17,688.00\n2\tBRICK-001\tProviding and laying brick work with first class bricks in cement mortar 1:6 including all charges\tNo\t3.00\t3.00\t3.00\t3.00\t27.000\tCum\t₹4,562.00\t₹1,23,174.00\n Bids\nSubmission window closed — awaiting bid opening\nSubmission is closed. Bids received are listed below until the opening authority acts.\nCONTRACTOR\tREGISTRATION\tSUBMISSION REF\tSUBMITTED AT\tOPENING\tDOCS (T/F/E/D)\tFINANCIAL BID\nHyderabad Infra Works\tHMWSSB/REG/2026/002\tSB-2139-001358\t23 Sept, 07:09 pm\tOpened\t0\t— masked (financial)\nvamshi Builders\t1930104450\tSB-2139-001359\t23 Sept, 07:10 pm\tOpened\t0\t— masked (financial)\n Bid Opening\nStart Bid Opening",
+      "links": []
+    },
+    {
+      "name": "tender_officer-tenders-new",
+      "url": "/tenders/new",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n9\nT\n\nTender Officer\n\nTender Officer\n\nDashboard\n\nNo estimate is ready for tender creation\n\nOnly estimates with MD Final Approval, FCN, Administrative Sanction and approved Technical Sanction can be tendered.\n\nBack to Dashboard",
+      "links": []
+    },
+    {
+      "name": "site_engineer-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Work Execution Position",
+        "Operational Overview",
+        "Works Assigned to You — Action Required",
+        ""
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n3\nS\n\nSite Engineer\n\nSite Engineer\n\nDashboard\nHome\nQUICK ACTIONS\n\nAssigned Works\n\nView works assigned to you\n\nStart Work\n\nInitiate work for selected agencies\n\nAdd Progress\n\nUpdate work progress percentages\n\nMeasurements\n\nRecord and manage measurements\n\nWORK EXECUTION POSITION\nView all\n\nREADY\n\n1\n\nTo start\n\nIN PROGRESS\n\n0\n\nRunning work\n\nCOMPLETED\n\n1\n\nDone\n\nOPERATIONAL OVERVIEW\n\n1\n\nPENDING START\n\n0\n\nIN PROGRESS\n\n1\n\nCOMPLETED\n\n0\n\nMEASUREMENTS\n\nWORKS ASSIGNED TO YOU — ACTION REQUIRED\nView all\nESTIMATE\tWORK NAME\tAGENCY\tSTATUS\tPROGRESS\tACTION\nEST/2026-27/001/11724\t\nwater connection\n\t—\tWork Start\t—\tView",
+      "links": [
+        {
+          "text": "View",
+          "href": "/estimates/2248"
+        }
+      ]
+    },
+    {
+      "name": "site_engineer-progress",
+      "url": "/progress",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Work Progress"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n3\nS\n\nSite Engineer\n\nSite Engineer\n\nDashboard\nWork Progress\nWork Progress\n\n0 progress entries\n\nAdd Progress\nWORK ID\tWORK NAME\tSTAGE\t%\tDATE\tREMARKS\tINSPECTION / ENGINEER\tDELAY\tPHOTOS\tACTIONS\nNo progress entries",
+      "links": []
+    },
+    {
+      "name": "site_engineer-measurements",
+      "url": "/measurements",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Measurement Book"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n3\nS\n\nSite Engineer\n\nSite Engineer\n\nDashboard\nMeasurement Book\nMeasurement Book\n\n0 measurements on record\n\nRecord Measurement\nAll Status\nDraft\nVerified\nMB ID\tESTIMATE\tITEM\tPREV QTY\tCURRENT QTY\tCUMULATIVE\tBALANCE\tDATE\tSTATUS\tRECORDED BY\tACTIONS\nNo measurements recorded yet. Use \"Record Measurement\" to add one.",
+      "links": []
+    },
+    {
+      "name": "billing_officer-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Billing Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nB\n\nBilling Officer\n\nBilling Officer\n\nDashboard\nHome\nQUICK ACTIONS\n\nCreate RA Bill\n\nPrepare a new running-account bill\n\nDraft Bills\n\nView and edit draft bills\n\nReturned to Me\n\nFix and resubmit returned bills\n\nBILLING WORKFLOW POSITION\nView all\n\nWORKS READY\n\n0\n\nFor bill\n\nDRAFTS\n\n0\n\nNot submitted\n\nIN WORKFLOW\n\n0\n\nApproval ladder\n\nRETURNED\n\n0\n\nNeeds fix\n\nOPERATIONAL OVERVIEW\n\n0\n\nWORKS READY FOR BILL\n\n0\n\nDRAFT BILLS\n\n0\n\nIN WORKFLOW\n\n0\n\nRETURNED TO YOU\n\n0\n\nPREPARED BILLS\n\n0\n\nMY PENDING ACTION\n\n₹0\n\nAMOUNT PENDING",
+      "links": []
+    },
+    {
+      "name": "billing_officer-billing",
+      "url": "/billing",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Billing"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nB\n\nBilling Officer\n\nBilling Officer\n\nDashboard\nBilling\nBilling\n\n0 bills · all statuses\n\nAdd Bill\nBILL NO\tESTIMATE\tWORK NAME\tTYPE\tNET\tOWNER\tSLA\tSTATUS\tACTIONS\nNo bills found.",
+      "links": []
+    },
+    {
+      "name": "billing-mobile",
+      "url": "/billing",
+      "theme": "",
+      "viewport": 375,
+      "documentWidth": 375,
+      "headings": [
+        "Billing"
+      ],
+      "text": "1\nB\nDashboard\nBilling\nBilling\n\n0 bills · all statuses\n\nAdd Bill\nBILL NO\tESTIMATE\tWORK NAME\tTYPE\tNET\tOWNER\tSLA\tSTATUS\tACTIONS\nNo bills found.",
+      "links": []
+    },
+    {
+      "name": "billing_officer-dashboard-dark",
+      "url": "/dashboard",
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Billing Workflow Position",
+        "Operational Overview"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nB\n\nBilling Officer\n\nBilling Officer\n\nDashboard\nHome\nQUICK ACTIONS\n\nCreate RA Bill\n\nPrepare a new running-account bill\n\nDraft Bills\n\nView and edit draft bills\n\nReturned to Me\n\nFix and resubmit returned bills\n\nBILLING WORKFLOW POSITION\nView all\n\nWORKS READY\n\n0\n\nFor bill\n\nDRAFTS\n\n0\n\nNot submitted\n\nIN WORKFLOW\n\n0\n\nApproval ladder\n\nRETURNED\n\n0\n\nNeeds fix\n\nOPERATIONAL OVERVIEW\n\n0\n\nWORKS READY FOR BILL\n\n0\n\nDRAFT BILLS\n\n0\n\nIN WORKFLOW\n\n0\n\nRETURNED TO YOU\n\n0\n\nPREPARED BILLS\n\n0\n\nMY PENDING ACTION\n\n₹0\n\nAMOUNT PENDING",
+      "links": []
+    },
+    {
+      "name": "admin_officer-dashboard-light",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Works Lifecycle Position",
+        "System Overview",
+        "Archival — Action Required"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nA\n\nAdministrator\n\nAdministrator\n\nDashboard\nHome\nQUICK ACTIONS\n\nUser Management\n\nManage users, roles, and permissions\n\nAudit Logs\n\nView system audit trail\n\nMaster Data\n\nManage item master and SoR data\n\nWORKS LIFECYCLE POSITION\nView all\n\nDRAFT\n\n0\n\nIn prep\n\nSUBMITTED\n\n1\n\nIn review\n\nVERIFIED\n\n0\n\nDGM ok\n\nAPPROVED\n\n0\n\nSigned\n\nTENDER\n\n0\n\nPublished\n\nWORK\n\n0\n\nStarted\n\nBILLING\n\n1\n\nIn process\n\nCOMPLETED\n\n0\n\nClosed\n\nSYSTEM OVERVIEW\n\n1\n\nPENDING ARCHIVE\n\n0\n\nCOMPLETED\n\n100\n\nTOTAL USERS\n\n100\n\nACTIVE USERS\n\n0\n\nAUDIT EVENTS\n\n52\n\nNOTIFICATIONS\n\nARCHIVAL — ACTION REQUIRED\n\n1 estimate waiting to be archived.",
+      "links": []
+    },
+    {
+      "name": "admin_officer-dashboard",
+      "url": "/dashboard",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Quick Actions",
+        "Works Lifecycle Position",
+        "System Overview",
+        "Archival — Action Required"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nA\n\nAdministrator\n\nAdministrator\n\nDashboard\nHome\nQUICK ACTIONS\n\nUser Management\n\nManage users, roles, and permissions\n\nAudit Logs\n\nView system audit trail\n\nMaster Data\n\nManage item master and SoR data\n\nWORKS LIFECYCLE POSITION\nView all\n\nDRAFT\n\n0\n\nIn prep\n\nSUBMITTED\n\n1\n\nIn review\n\nVERIFIED\n\n0\n\nDGM ok\n\nAPPROVED\n\n0\n\nSigned\n\nTENDER\n\n0\n\nPublished\n\nWORK\n\n0\n\nStarted\n\nBILLING\n\n1\n\nIn process\n\nCOMPLETED\n\n0\n\nClosed\n\nSYSTEM OVERVIEW\n\n1\n\nPENDING ARCHIVE\n\n0\n\nCOMPLETED\n\n100\n\nTOTAL USERS\n\n100\n\nACTIVE USERS\n\n0\n\nAUDIT EVENTS\n\n52\n\nNOTIFICATIONS\n\nARCHIVAL — ACTION REQUIRED\n\n1 estimate waiting to be archived.",
+      "links": []
+    },
+    {
+      "name": "dgm-estimate-detail",
+      "url": "/estimates/3406",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "EST/2026-27/003/0001",
+        "Workflow Progress"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n8\nS\n\nSrinivas Reddy\n\nDGM\n\nDashboard\nEstimates\nEstimate Details\nEST/2026-27/003/0001\nDGM Verification\nv15\n\nBar bending for high wall construction including cutting, bending and binding\n\nFY 2026-27\nWater Supply\nMalkajgiri → Division 1 → 1 – Keesara\nAudit Trail\nWORKFLOW PROGRESS\nESTIMATE\n\nDraft\n\nManager\n\nDGM Verification\n\nDGM\n\n● CURRENT\n\nGM Recommendation\n\nGM\n\nCGM Submission\n\nCGM\n\nDOP Approval\n\nDOP\n\nED Approval\n\nED\n\nMD Final Approval\n\nMD\n\nLegend: ✓ completed · ● current · ○ pending\n\nEstimate Successfully Approved\n\nThis estimate has been digitally signed and forwarded to the Tender Officer for the next stage of the workflow.\n\nSigned By: User #13\n\nSigned On: 23 Sept 2026, 06:39 pm\n\nCertificate No.: HMWSSB-DSC-003406\n\nCurrent Status: Awaiting DGM verification\n\nView Audit Trail\nEstimate Information\nEstimate No\nEST/2026-27/003/0001\nFinancial Year\n2026-27\nWork Category\nWater Supply\nWork Name\nBar bending for high wall construction including cutting, bending and binding\nMaterial Required\nNo\nGST\n18.00%\nVersion\n15\nCreated By\nRajesh Kumar\nCreated Date\n23 Sept 2026\nSubmitted Date\n24 Sept 2026\nFCN No\nFCN/2026-27/4791\nAS No\nAS/2026-27/0920\nAS Date\n23 Sept 2026\nTS No\nTS/2026-27/0799\nTS Date\n23 Sept 2026\nLocation\nMMC → Malkajgiri → Division 1 → 1 – Keesara → 3 - Jawahar Nagar\nFinancial Summary\nCivil Work Total\n₹1,40,862.00\nMaterial Total\n₹0.00\nCost of Estimate (Part-I)\n₹1,40,862.00\nGST @ 18.00% (Part-II)\n₹25,355.16\nAdditional Items (Part-II)\n₹500.00\nLS Provision (Part-III)\n₹0.00\nTotal Estimate Value\n₹1,66,717.16\nAmount in Words\nOne Lakh Sixty Six Thousand Seven Hundred Seventeen and Sixteen Paise Only\nCurrent Status\nCurrent Stage\nDGM Verification\nDGM Verification\nCurrent Owner\nSrinivas Reddy (You)\nNext Stage\nGM Recommendation\nNext Role\nGM\nSLA\nOverdue\nTime Remaining\nOverdue by 73 days\nLast Updated\n24 Sept 2026, 04:47 pm\nRemarks\nsloved . adding required items\nCivil Items\nAbstract of Estimate\nDocuments\nApprovals\nHistory\nAudit Trail\nRelated Works\nCivil Items\n#\tCODE\tDESCRIPTION\tQTY\tUNIT\tRATE\tAMOUNT\n1\tBARR-HW-001\tBar bending for high wall construction including cutting, bending and binding of reinforcement steel\t3.000\tCum\t₹5,896.00\t₹17,688.00\n2\tBRICK-001\tProviding and laying brick work with first class bricks in cement mortar 1:6 including all charges\t27.000\tCum\t₹4,562.00\t₹1,23,174.00\nActions\nForward to GM\nRevert to Creator",
+      "links": []
+    },
+    {
+      "name": "dgm-approval-modal",
+      "url": "/estimates/3406",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "EST/2026-27/003/0001",
+        "Workflow Progress",
+        "Confirm DGM Approval"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n8\nS\n\nSrinivas Reddy\n\nDGM\n\nDashboard\nEstimates\nEstimate Details\nEST/2026-27/003/0001\nDGM Verification\nv15\n\nBar bending for high wall construction including cutting, bending and binding\n\nFY 2026-27\nWater Supply\nMalkajgiri → Division 1 → 1 – Keesara\nAudit Trail\nWORKFLOW PROGRESS\nESTIMATE\n\nDraft\n\nManager\n\nDGM Verification\n\nDGM\n\n● CURRENT\n\nGM Recommendation\n\nGM\n\nCGM Submission\n\nCGM\n\nDOP Approval\n\nDOP\n\nED Approval\n\nED\n\nMD Final Approval\n\nMD\n\nLegend: ✓ completed · ● current · ○ pending\n\nEstimate Successfully Approved\n\nThis estimate has been digitally signed and forwarded to the Tender Officer for the next stage of the workflow.\n\nSigned By: User #13\n\nSigned On: 23 Sept 2026, 06:39 pm\n\nCertificate No.: HMWSSB-DSC-003406\n\nCurrent Status: Awaiting DGM verification\n\nView Audit Trail\nEstimate Information\nEstimate No\nEST/2026-27/003/0001\nFinancial Year\n2026-27\nWork Category\nWater Supply\nWork Name\nBar bending for high wall construction including cutting, bending and binding\nMaterial Required\nNo\nGST\n18.00%\nVersion\n15\nCreated By\nRajesh Kumar\nCreated Date\n23 Sept 2026\nSubmitted Date\n24 Sept 2026\nFCN No\nFCN/2026-27/4791\nAS No\nAS/2026-27/0920\nAS Date\n23 Sept 2026\nTS No\nTS/2026-27/0799\nTS Date\n23 Sept 2026\nLocation\nMMC → Malkajgiri → Division 1 → 1 – Keesara → 3 - Jawahar Nagar\nFinancial Summary\nCivil Work Total\n₹1,40,862.00\nMaterial Total\n₹0.00\nCost of Estimate (Part-I)\n₹1,40,862.00\nGST @ 18.00% (Part-II)\n₹25,355.16\nAdditional Items (Part-II)\n₹500.00\nLS Provision (Part-III)\n₹0.00\nTotal Estimate Value\n₹1,66,717.16\nAmount in Words\nOne Lakh Sixty Six Thousand Seven Hundred Seventeen and Sixteen Paise Only\nCurrent Status\nCurrent Stage\nDGM Verification\nDGM Verification\nCurrent Owner\nSrinivas Reddy (You)\nNext Stage\nGM Recommendation\nNext Role\nGM\nSLA\nOverdue\nTime Remaining\nOverdue by 73 days\nLast Updated\n24 Sept 2026, 04:47 pm\nRemarks\nsloved . adding required items\nCivil Items\nAbstract of Estimate\nDocuments\nApprovals\nHistory\nAudit Trail\nRelated Works\nCivil Items\n#\tCODE\tDESCRIPTION\tQTY\tUNIT\tRATE\tAMOUNT\n1\tBARR-HW-001\tBar bending for high wall construction including cutting, bending and binding of reinforcement steel\t3.000\tCum\t₹5,896.00\t₹17,688.00\n2\tBRICK-001\tProviding and laying brick work with first class bricks in cement mortar 1:6 including all charges\t27.000\tCum\t₹4,562.00\t₹1,23,174.00\nActions\nForward to GM\nRevert to Creator\nConfirm DGM Approval\n\nVerify OTP\n\nAn OTP is being sent to your registered contact. Please wait...\n\nCancel\nSending OTP...",
+      "links": []
+    },
+    {
+      "name": "estimate-preview",
+      "url": "/estimates/3406/preview",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Estimate Preview / General Abstract",
+        "Government of Telangana",
+        "ABSTRACT OF ESTIMATE",
+        "HMWSSB - Hyderabad Metropolitan Water Supply & Sewerage Board",
+        "ESTIMATE FOR CIVIL WORK",
+        "HMWSSB - Hyderabad Metropolitan Water Supply & Sewerage Board",
+        "GENERAL ABSTRACT"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nEstimate Preview / General Abstract\n\nEST/2026-27/003/0001 — Bar bending for high wall construction including cutting, bending and binding\n\nView\nPrint\nDownload PDF\nWork Details\nDGM Verification\n\nEstimate No\n\nEST/2026-27/003/0001\n\nFinancial Year\n\n2026-27\n\nWork Category\n\nWater Supply\n\nGST (%)\n\n18.00%\n\nLocation\n\nMMC → Malkajgiri → Division 1 → 1 – Keesara → 3 - Jawahar Nagar\n\nCivil Items\n\n2\n\nMaterial Items\n\n0\n\nTotal Items\n\n2\n\nGovernment of Telangana\n\nHMWSSB - Hyderabad Metropolitan Water Supply & Sewerage Board\n\nWorks Management System\n\nABSTRACT OF ESTIMATE\n\nEST/2026-27/003/0001|Financial Year 2026-27\n\nESTIMATE ID\n\nEST/2026-27/003/0001\n\nNAME OF WORK\n\nBar bending for high wall construction including cutting, bending and binding\n\nWORK CATEGORY\n\nWater Supply\n\nLOCATION\n\nMMC → Malkajgiri → Division 1 → 1 – Keesara → 3 - Jawahar Nagar\n\nSTATUS\n\nSubmitted\n\nVERSION\n\n15\n\nPREPARED BY\n\nRajesh Kumar (Manager)\n\nPREPARED DATE\n\n23/9/2026\n\nHMWSSB - Hyderabad Metropolitan Water Supply & Sewerage Board\nESTIMATE FOR CIVIL WORK\n\nName of Work : Bar bending for high wall construction including cutting, bending and binding\n\nRegion: MMC, Zone: Malkajgiri, Division: Division 1, Circle: 1 – Keesara, Ward: 3 - Jawahar Nagar\n\nEstimate No : EST/2026-27/003/0001     Financial Year : 2026-27     Date : 23/9/2026\n\nS.No\tItem Code\tDescription of Work\tNo\tL\tB\tD\tQty\tRate\tUnit\tAmount\n1\tBARR-HW-001\tBar bending for high wall construction including cutting, bending and binding of reinforcement steel\t2.00\t3.00\t\t\t3.000\t5,896.00\tCum\t17,688.00\n2\tBRICK-001\tProviding and laying brick work with first class bricks in cement mortar 1:6 including all charges\t3.00\t3.00\t3.00\t3.00\t27.000\t4,562.00\tCum\t1,23,174.00\nPart-I : Working Items Total\t1,40,862.00\n\n(Rupees One Lakh Forty Thousand Eight Hundred Sixty Two Only)\n\nHMWSSB - Hyderabad Metropolitan Water Supply & Sewerage Board\nGENERAL ABSTRACT\n\nName of Work : Bar bending for high wall construction including cutting, bending and binding\n\nRegion: MMC, Zone: Malkajgiri, Division: Division 1, Circle: 1 – Keesara, Ward: 3 - Jawahar Nagar\n\nEstimate No : EST/2026-27/003/0001     Financial Year : 2026-27     Date : 23/9/2026\n\nSl.No\tDescription\tAmount (₹)\nPart-I : Working Items\n1\tCost of Material\t0.00\n2\tCost of Civil Work\t1,40,862.00\nCost of Estimate : Part-I\t1,40,862.00\n \nPart-II : Additional Items\n3\tGST @ 18.00%\t25,355.16\n4\tAdditional Items\t500.00\n \nPart-III : LS Provisions\n5\tLS unforeseen items and rounding off\t0.00\n \nGrand Total (Part-I + Part-II + Part-III)\t1,66,717.16\n\n(Rupees One Lakh Sixty Six Thousand Seven Hundred Seventeen and Sixteen Paise Only)\n\nPrepared by\nManager / Engineer\nChecked by\nDGM (Works)\nApproved by\nGM (Works)\nFull Abstract & Export\n\nGrand Total\n\n₹1,66,717.16",
+      "links": []
+    },
+    {
+      "name": "estimate-abstract",
+      "url": "/estimates/3406/abstract",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Abstract of Estimate",
+        "HYDERABAD METROPOLITAN WATER SUPPLY & SEWERAGE BOARD"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nEstimates\nAbstract Preview\nAbstract of Estimate\n\nEST/2026-27/003/0001 — Bar bending for high wall construction including cutting, bending and binding\n\nExport Documents\n\nGenerate professional HMWSSB estimate documents as a single file.\n\nDownload Complete PDF\nSingle printable document with all sections\nDownload Complete Excel\nWorkbook with all estimate sheets\nHYDERABAD METROPOLITAN WATER SUPPLY & SEWERAGE BOARD\n\nWorks Management System — Abstract of Estimate\n\nEstimate No: EST/2026-27/003/0001\nDate: 6/12/2026\nFY: 2026-27\nPart I — Estimate for Civil Work\n2 items\n#\tITEM CODE\tDESCRIPTION\tN\tL\tB\tD\tQTY\tUNIT\tRATE\tAMOUNT\n1\tBARR-HW-001\tBar bending for high wall construction including cutting, bending and binding of reinforcement steel\t2.00\t3.00\t-\t-\t3.000\tCum\t₹5,896.00\t₹17,688.00\n2\tBRICK-001\tProviding and laying brick work with first class bricks in cement mortar 1:6 including all charges\t3.00\t3.00\t3.00\t3.00\t27.000\tCum\t₹4,562.00\t₹1,23,174.00\nCivil Work Total\n\n₹1,40,862.00\n\nPart III — General Abstract\nPart I — Cost of Estimate\t\nCost of Material\t₹0.00\nCost of Civil Work\t₹1,40,862.00\nCost of Estimate (Civil + Material)\t₹1,40,862.00\nPart II — Additional Items\t\nGST @ 18.00%\t₹25,355.16\nAdditional Items\t₹500.00\nPart III — LS Provisions\t\nLS unforeseen items and rounding off\t₹0.00\nGrand Total (Part-I + Part-II + Part-III)\t₹1,66,717.16\n\nHMWSSB Works Management System — Generated on 6/12/2026, 8:08:43 pm",
+      "links": []
+    },
+    {
+      "name": "estimate-item-row",
+      "url": "/estimates/new",
+      "theme": "",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "headings": [
+        "Estimate Items"
+      ],
+      "text": "HMWSSB\n\nWorks Management System\n\nClean Water\nHealthy Hyderabad\nBrighter Tomorrow\nHMWSSB\n1\nR\n\nRajesh Kumar\n\nManager\n\nDashboard\nEstimates\nCreate Estimate\nLOCATION\nSelect Location\nMMC / Malkajgiri / Division 1 / 1 – Keesara\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 189 - Yapral\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 2 - Chandrapuri Colony\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 3 - Jawahar Nagar\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 300 - Shamirpet\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 4 - Dammaiguda\nWORK CATEGORY *\nSelect\nWater Supply\nSewerage\nEAM\nWORK NAME *\nEstimate Items\n0 items\nS.NO\nITEM DESCRIPTION\nTYPE\nN\nL\nB\nD\nQTY\nUNIT\nRATE (₹)\nAMOUNT (₹)\nACTIONS\n1\nType to search for an item\n-\n-\n-\n-\n-\n-\n-\n0.00\n0.00\nAdd Estimate Item\nPART-I : WORKING ITEMS\nCost of Material\n₹ 0.00\nCost of Civil Work\n₹ 0.00\nPart-I Total\n₹ 0.00\nPART-II : REIMBURSEMENTS\nGST (%)\n0%\n5%\n12%\n18%\nItems\n0\nTotal\n₹ 0.00\nAdd Reimbursement\nPART-III : LS PROVISIONS\nItems\n0\nTotal\n₹ 0.00\nAdd LS Provision\nGRAND TOTAL\nPart-I Total\n₹ 0.00\nPart-II Total\n₹ 0.00\nPart-III Total\n₹ 0.00\nGST Amount (18%)\n₹ 0.00\nGRAND TOTAL\n₹ 0.00\nSave\nPreview\nUpload\nReset\nMy Estimates",
+      "links": []
+    },
+    {
+      "name": "estimate-item-row-mobile",
+      "url": "/estimates/new",
+      "theme": "",
+      "viewport": 375,
+      "documentWidth": 375,
+      "headings": [
+        "Estimate Items"
+      ],
+      "text": "1\nR\nDashboard\nEstimates\nCreate Estimate\nLOCATION\nSelect Location\nMMC / Malkajgiri / Division 1 / 1 – Keesara\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 189 - Yapral\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 2 - Chandrapuri Colony\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 3 - Jawahar Nagar\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 300 - Shamirpet\nMMC / Malkajgiri / Division 1 / 1 – Keesara / 4 - Dammaiguda\nWORK CATEGORY *\nSelect\nWater Supply\nSewerage\nEAM\nWORK NAME *\nEstimate Items\n0 items\nS.NO\nITEM DESCRIPTION\nTYPE\nN\nL\nB\nD\nQTY\nUNIT\nRATE (₹)\nAMOUNT (₹)\nACTIONS\n1\nType to search for an item\n-\n-\n-\n-\n-\n-\n-\n0.00\n0.00\nAdd Estimate Item\nPART-I : WORKING ITEMS\nCost of Material\n₹ 0.00\nCost of Civil Work\n₹ 0.00\nPart-I Total\n₹ 0.00\nPART-II : REIMBURSEMENTS\nGST (%)\n0%\n5%\n12%\n18%\nItems\n0\nTotal\n₹ 0.00\nAdd Reimbursement\nPART-III : LS PROVISIONS\nItems\n0\nTotal\n₹ 0.00\nAdd LS Provision\nGRAND TOTAL\nPart-I Total\n₹ 0.00\nPart-II Total\n₹ 0.00\nPart-III Total\n₹ 0.00\nGST Amount (18%)\n₹ 0.00\nGRAND TOTAL\n₹ 0.00\nSave\nPreview\nUpload\nReset\nMy Estimates",
+      "links": []
+    }
+  ],
+  "errors": [
+    {
+      "url": "http://localhost:5173/api/audit-logs",
+      "status": 403
+    },
+    {
+      "url": "http://localhost:5173/api/audit-logs",
+      "status": 403
+    },
+    {
+      "url": "http://localhost:5173/api/tender/2139/bid-opening",
+      "status": 409
+    },
+    {
+      "url": "http://localhost:5173/api/tender/2139/bid-opening",
+      "status": 409
+    },
+    {
+      "url": "http://localhost:5173/api/loa/tender/2139",
+      "status": 404
+    },
+    {
+      "url": "http://localhost:5173/api/loa/tender/2139",
+      "status": 404
+    },
+    {
+      "url": "http://localhost:5173/api/tender",
+      "status": 403
+    },
+    {
+      "url": "http://localhost:5173/api/tender",
+      "status": 403
+    }
+  ],
+  "summary": {
+    "date": "2026-12-06",
+    "screenshotCount": 54,
+    "allRoleDashboardsCaptured": 16,
+    "desktopViewport": "1440x1000",
+    "mobileViewport": "375x812",
+    "darkDashboards": [
+      "manager",
+      "director_admin",
+      "finance_head",
+      "billing_officer"
+    ],
+    "existingTestRun": {
+      "file": "tests/e2e/06-dashboard-integrity.spec.js",
+      "grep": "dashboard renders real data",
+      "passed": 16,
+      "failed": 0,
+      "durationSeconds": 35.6
+    },
+    "applicationCodeEdited": false,
+    "indexCssSha256": "acdf8b4c3712dd195a623c5e4c7b7ce598211c97a392313a70d8df7bf7a18c05",
+    "auditSideEffects": "Normal logins create login audit entries. Opening DGM confirmation automatically requested an OTP; no code was entered and no approval was completed.",
+    "limitations": [
+      "Full workflow regression suite not run",
+      "No populated bill detail available in audited billing queue",
+      "No PKI/PAdES provider integration verified",
+      "DOM label heuristic is not a full accessibility audit"
+    ],
+    "knownObservations": [
+      "Historical signing banner conflicts with current DGM verification stage on estimate 3406",
+      "Director Audit Logs navigation is exposed but API is Administrator-only",
+      "Bid-opening 409 and absent LOA 404 were observed for tender 2139; not classified as server failures",
+      "One browser navigation was suspended; subsequent navigation succeeded"
+    ]
+  }
+}

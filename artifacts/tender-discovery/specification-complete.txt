@@ -1,0 +1,249 @@
+PART: word/document.xml
+01  Tender portal workflow guide
+HMWSSB Works Management System | Reverse and forward engineering | 7 December 2026
+Purpose
+Understand the current internal tender workflow before building an unofficial, independent practice portal. Design a second integration path for the official Telangana eProcurement platform when authorized API access becomes available.
+Two operating models
+Model
+Scope
+Status
+Practice portal
+Synthetic tenders, contractor accounts, simulated bids and evaluation
+Build after design review
+Official integration
+Authorized publication, official tender reference and verified results
+Future; API unavailable
+Reading map
+02 Current WMS workflow • 03 Practice portal workflow • 04 Registration and participation • 05 Evaluation and award • 06 Future official integration • 07 Architecture and data • 08 Comparison and risks • 09 Testing and implementation
+Evidence boundary
+Current-state findings are based on selected repository files inspected in the preceding discussion. Full migrations, local changes, runtime tests and departmental procurement policies remain unverified. All new portal behaviour in this guide is proposed, not existing functionality.
+02  Current WMS (AS-IS)
+Manager → DGM → GM → CGM → DOP → ED → MD → sanctions → Tender Officer. The upstream approval chain is contextual; exact routing and thresholds must be checked against the workflow implementation.
+Stage
+Current behaviour
+Eligibility
+MD final approval, FCN and administrative sanction completed, technical sanction approved.
+Draft
+Tender Officer prepares NIT (Notice Inviting Tender), BOQ (Bill of Quantities), dates, eligibility, EMD and documents.
+Publish
+Validation gate, publication timestamp, version snapshot and SLA start.
+Bid submission
+Internal authorized officer submits for a contractor; duplicate contractor/tender bids rejected.
+Opening
+Tender Officer closes and opens bids; server clock enforces deadline.
+Evaluation
+Configured authority evaluates technical criteria, ranks qualified financial bids and records L1.
+Award
+Director of Administration awards, creates/updates Agency, issues LOA and work order, records agreement.
+Execution
+Agreement reconciles estimate to AgencySelected and forwards to Site Engineer.
+Gap: inspected routes contain no public tender listing or independent contractor login. Financial amount masking exists but document confidentiality needs testing. README is less detailed than current controller code.
+03  Practice portal (TO-BE)
+End-to-end flow
+Internal WMS: approved estimate → draft → validate → publish to PRACTICE channel.External portal: browse → register → verify → select tender → prepare bid → submit → receipt.Internal WMS: close → open → technical evaluation → financial evaluation → L1 → Director award → LOA → work order → agreement → execution.
+Actor
+Responsibility
+Visitor
+View published practice notices and approved public documents only.
+Contractor
+Maintain own profile, submit own bid and view own receipts.
+Registration reviewer
+Verify synthetic contractor eligibility; approve/reject with reason. Role assignment pending.
+Tender Officer
+Prepare/publish, manage authorized opening.
+Evaluation authority
+Technical qualification and financial ranking.
+Director
+Award and downstream approvals under existing rules.
+Publication rule
+Use an explicit PRACTICE channel and isolated database/environment. Display “Unofficial training portal — not a government procurement service” on every public page. Do not publish real notices, collect real identity documents, accept payments or impersonate the official portal.
+04  Contractor registration and bids
+Registration
+Create account → verify email using test mail → enter fictional company details → upload synthetic eligibility documents → reviewer checks → Approved / Rejected / Changes requested. Account approval does not automatically qualify a contractor for every tender.
+Participation
+Search open tenders → read NIT/BOQ and corrigenda → check eligibility → prepare technical documents → enter financial bid → simulated EMD declaration → review → submit → immutable receipt. Derive ContractorID from the authenticated account, never trust a supplied ID.
+Condition
+Expected behaviour
+Unverified account
+No submission.
+Before start / at or after deadline
+Reject submission using server time.
+Duplicate submission
+One accepted bid per contractor/tender; safe retry returns existing receipt or conflict.
+Other contractor’s bid
+Deny access.
+Amendment
+Show published version; require acknowledgement if policy requires.
+Withdrawal / revision
+Not enabled until rules are agreed.
+EMD = Earnest Money Deposit. Use simulated status only; no real payment or legally valid DSC. Store receipt ID, tender version, submission time and document hashes.
+05  Evaluation and award
+Illustrative scenario: a fictional pipeline tender has an estimated value of INR 10 lakh. Three contractors submit bids before the deadline.
+Bidder
+Technical result
+Financial offer
+Outcome
+A
+Qualified
+INR 9.8 lakh
+L2
+B
+Not qualified
+INR 9.2 lakh
+Excluded from ranking
+C
+Qualified
+INR 9.5 lakh
+L1
+Amounts shown together only for teaching; actual screens must conceal financial data until authorized financial opening. L1 is the lowest qualified bidder in this example, not an automatic award.
+State sequence from tenderState.js
+TenderDraft → Published → BidSubmissionOpen → BidsClosed → BidOpeningInProgress → TechnicalEvaluationPending → UnderTechnicalEvaluation → FinancialEvaluationPending → FinancialEvaluation → L1Identified → WorkAwarded → WorkOrderIssued → AgreementExecuted.
+Controls
+Separate technical and financial documents. Opening authority and evaluation authority must be checked server-side. Award requires Director permission and persisted L1. LOA does not itself change tender status in the inspected state helper. Verify cancellation, ties, no qualified bids and re-tender policy before implementing those paths.
+06  Future official integration
+WMS prepares approved tender package → authorized official publication → Telangana eProcurement handles contractor registration and bidding → verified result returns to WMS → agency, agreement and execution.
+Before API access
+Do not call guessed endpoints or automate official website actions. A future authorized manual handoff may record official tender ID, URL, publication date, result reference and supporting evidence. Keep manual records explicitly labelled and reviewed.
+After API access
+Obtain official API documentation, credentials, sandbox, permitted operations, data-sharing agreement and security requirements. Implement only supported operations. Validate callbacks or polling, external IDs, version mapping, idempotency, retry, reconciliation and audit. Do not assume the official platform supports any specific API operation.
+Common domain
+Channel-specific behaviour
+Tender preparation
+Same approved WMS package
+Publication
+Practice local snapshot / official authorized adapter
+Participation
+Practice bidder portal / official platform
+Result
+Practice evaluation / verified official result
+Award and execution
+Existing WMS workflow, subject to confirmed authority
+Never mix practice and official records or treat a simulated result as an official award.
+07  Architecture and data design
+React/Vite public portal + separate contractor authentication → Express external API → shared tender domain services → isolated PostgreSQL and private document storage. Internal React WMS → staff API/RBAC → same domain services within the practice environment.
+Entity
+Purpose
+Tender / TenderVersion
+Existing tender and immutable published snapshot.
+Contractor
+Existing bidder business identity.
+ContractorAccount (proposed)
+External credentials and verified link to contractor.
+RegistrationReview (proposed)
+Review status, actor, reason and time.
+Bid / BidDocument
+Existing submission and document records; inspect actual schema before reuse.
+Agency
+Awarded contractor linked to work; not a login account.
+ProcurementReference (proposed)
+Channel, official ID/URL, external status and evidence.
+Proposed practice API groups
+GET /api/public/tenders and /:id; POST /api/contractor/register and /login; GET /api/contractor/me; POST /api/contractor/tenders/:id/bids; GET /api/contractor/bids. Internal review endpoints require separately approved staff permissions. These are proposed contracts, not implemented routes.
+Security
+Separate token audiences, ownership checks, allowlisted public fields, private document access, upload validation, rate limiting, protected audit logs and financial confidentiality. Masking one JSON field is insufficient; test documents, exports, logs and direct access. Keep secrets and real PII out of practice fixtures.
+08  Comparison and trade-offs
+Area
+Current WMS
+Practice portal
+Official future
+Access
+Staff
+Public + contractors
+Official platform
+Registration
+Officer managed
+Self-service + review
+Official registration
+Bid entry
+Staff on behalf
+Own account
+Official submission
+Evaluation
+WMS
+WMS simulation
+Authorized official process
+Result
+Internal
+Synthetic
+Verified external
+Cost
+Existing
+Extra development
+Integration and compliance
+Advantages
+Learn full procurement lifecycle, reduce simulated manual entry, test contractor ownership, reuse tender services, demonstrate end-to-end integration and prepare a replaceable official adapter.
+Disadvantages and mitigations
+Duplicate portal effort → isolate channel-specific features. Confidentiality risk → strict access and separate document storage. Compliance risk → training-only branding and no real procurement. Deadline races → transactional checks and concurrency tests. Future API mismatch → defer integration contracts until official documentation is available.
+Decisions still required
+Registration reviewer and eligibility fields; bid revision and withdrawal; corrigenda and cancellation; tie-breaking and no-bid rules; official handoff authority; actual DSC/EMD policies. Do not silently decide these as production rules.
+09  Implementation and verification
+Phase
+Deliverable / quality gate
+0 Discovery
+Read docs, migrations, routes, controllers, tests; trace UI → API → DB; run isolated AS-IS workflow.
+1 Design
+Approve state matrix, actor matrix, ERD, channel boundary and API contracts.
+2 Public portal
+Published practice tenders, search, details, NIT/BOQ downloads; drafts never public.
+3 Registration
+External accounts, verification, review and ownership tests.
+4 Bidding
+Synthetic technical/financial submission, deadline, duplicate and receipt tests.
+5 Integration
+Opening, evaluation, award and agreement; preserve existing WMS rules.
+6 QA
+Playwright end-to-end, negative RBAC, concurrency, confidentiality, rollback and regression.
+7 Future API
+Blocked until authorized official API documentation and access.
+Source reading checklist
+Repository: github.com/VamshikrishnaKodati/hmwssb-digital-signatureREADME.md; client/src/App.jsx; client/src/pages/TenderDetail.jsx; server/routes/tender.js; server/routes/bids.js; server/controllers/tenderController.js; server/controllers/bidController.js; server/utils/tenderState.js.
+Official reference: https://tender.telangana.gov.in/https://eprocurement.telangana.gov.in/https://eprocurement.telangana.gov.in/contractors-faqs.html
+Next action: verify current workflow in local Codex before implementation. No code or database changes were made for this document.
+10  Codex execution contract
+Mission and boundaries
+Extend the existing repository VamshikrishnaKodati/hmwssb-digital-signature, not a replacement application. Build a clearly labelled WMS Procurement Lab for training only. Official integration is a future channel, blocked by unavailable authorized API access. Do not use government branding deceptively, real identities, real payments or real procurement records. No deployment, push or official portal writes without explicit approval.
+Discovery before implementation
+Inspect git status, AGENTS.md, package scripts, documentation, migrations, seeds, route registration, frontend navigation, role grants, tests and environment configuration. Preserve uncommitted work. Trace each action UI → request → authentication → permission/scope → controller → transaction → state → audit/notification → refreshed UI. Record file:line evidence, actor, preconditions, inputs, outputs and failure paths. Run existing tests and isolated local end-to-end scenarios; if blocked, report exact command and missing prerequisite. Never claim a test passed without execution.
+Reference research
+Inspect public pages only using Playwright; study official manuals for authenticated flows. Do not bypass login, create official accounts, scrape restricted data or submit real bids. Compare official portal functions against current WMS. Verify license, maintenance, dependencies and compatibility of OpenProcurement before copying any code. Prefer reimplementing required behaviour with the existing stack.
+Skills and context
+Read actual SKILL.md files before activation. Use Ponytail for simplicity, AI Unslop for cleanup, UI UX Pro Max for design and Playwright for browser verification. Activate only relevant skills per phase; do not install or load unnecessary skills. Report missing skills. Business rules, security and client-approved requirements take priority.
+Approval gate
+First deliver discovery evidence, AS-IS and TO-BE diagrams, gap analysis, architecture, data/API contracts, permissions, risks and test plan. Stop for design approval. Do not modify application code in discovery. Later implementation proceeds in small tested increments; stop for unresolved business rules, permission expansion, destructive migrations or official integration decisions.
+11  Complete project architecture
+Business lifecycle
+Master data / organization / SoR → Manager estimate and abstract → validation and submission → DGM → GM → CGM → DOP → ED → MD → FCN → administrative sanction → technical sanction → tender preparation → publication → contractor participation → opening → technical evaluation → financial ranking → L1 → Director award → LOA → work order → agreement → Site Engineer → progress and measurements → RA/final bill → finance scrutiny and approval → payment evidence → reconciliation and closure.
+Exception paths
+At every approval stage trace permitted revert/return, remarks, Action Taken Report, resubmission and version history. Verify actual routing and thresholds rather than assuming a fixed linear chain. Trace cancellation, no bids, ties, disqualification, failed signing, expired windows, failed payments and reopen/closure rules. Unconfirmed paths are design questions, not production rules.
+Technical layers
+Internal React/Vite/Tailwind UI → staff Express API → JWT/RBAC/geographic scope → shared domain services → PostgreSQL. External React portal → public allowlisted API or separate contractor identity API → ownership and eligibility → same practice domain services. Private document storage, audit/version records, notification/SLA, PDFKit/ExcelJS, OTP/test email, Docker/CI, backup and monitoring support both surfaces.
+Channel architecture
+Approved tender package → explicit PRACTICE channel → local publication → synthetic bids → existing evaluation → simulated award → isolated downstream WMS. Future OFFICIAL channel → authorized adapter → official publication and procurement → verified result reconciliation → authorized downstream WMS. Do not invent official API endpoints or allow cross-channel IDs, tokens, data or results. Prefer separate practice environment/database and deny official operations by default.
+Conceptual relationships
+Organization units → Users → Estimate → EstimateItems / Versions / WorkflowHistory / Sanctions → Tender → TenderVersion / TenderDocument / Bid. Contractor → ContractorAccount / RegistrationReview / Bid. Bid → BidDocument / Evaluation. Tender → ProcurementReference / awarded Agency → Agreement → WorkProgress. Estimate → Measurement / Bill → FinanceRecord / Payment. Audit events link actors and records. Verify actual names, keys and cardinalities against migrations.
+12  Portal scope and reference options
+Reference strategy
+Option A: recreate public official portal workflows using manuals and public screens. Option B: adapt licensed open-source components after review. Option C (selected): extend existing WMS with independent practice UI and external APIs; use A and B for reference only. No exact official backend clone is possible with current access.
+Public pages
+Homepage, live/upcoming tenders, search/filter/pagination, details, NIT/BOQ, corrigenda, approved results, help, registration and login. Show persistent training-only notice; expose only explicitly published practice fields and documents. No internal estimates, staff identities or confidential bid data.
+Contractor workspace
+Registration, test email verification, fictional company profile, synthetic certificates, review status, dashboard, saved tenders, technical and financial bid forms, simulated EMD, receipt, own bids and notifications. Registration approval is distinct from tender qualification. Revision/withdrawal policy is unresolved; do not enable until approved.
+Internal workspace
+Registration review with explicit permission, publication readiness, immutable versions, authorized bid opening, technical qualification, financial ranking, L1, Director award, LOA, work order and agreement. Preserve existing role boundaries. Reuse domain services rather than granting contractors staff access.
+References to verify
+https://tender.telangana.gov.in/https://eprocurement.telangana.gov.in/downloads.htmlhttps://eprocurement.telangana.gov.in/contractors-faqs.htmlhttps://eprocurement.telangana.gov.in/departments-faqs.htmlhttps://github.com/openprocurementhttps://github.com/openprocurement/openprocurement.apihttps://github.com/openprocurement/robot_testsThese are reference candidates from prior discussion; availability, licenses and exact capabilities require verification.
+13  Acceptance and security gates
+End-to-end happy path
+Create isolated estimate; complete authorized approvals and sanctions; publish practice tender; register three fictional contractors; approve registration; submit bids; close at server deadline; open with authorized actor; disqualify one bidder; rank qualified bids; record L1; award by Director; generate LOA, work order and agreement; verify Site Engineer handoff. Continue through progress, measurements, billing, finance and closure where supported. Reconcile IDs, statuses, values, versions and audit events with database.
+Negative and concurrency tests
+Reject draft exposure, unauthenticated access, unverified accounts, spoofed ContractorID, cross-account access, cross-channel access, unauthorized opening/evaluation/award, invalid files, duplicate bids, before-start and at/after-deadline submissions. Test simultaneous submissions, closing races, retry idempotency, transaction rollback and refresh/session recovery.
+Confidentiality and signing
+Test financial amounts and documents in API responses, exports, logs, storage URLs and browser network traffic before authorized opening. Validate separate token audiences and ownership. Use synthetic files, upload size/type checks and protected storage. Simulated DSC and EMD must never be described as legally valid signing or actual payment.
+Regression and quality
+Run existing backend/frontend tests, production build, role dashboard smoke tests and Playwright desktop/mobile flows. Verify no regressions in existing grants, geographic scope, approval history, reports, exports and financial logic. Use real isolated database transactions for integration tests; label mocked tests separately. Record commands, pass/fail counts, screenshots, database reconciliation and remaining blockers.
+Deliverables and stop conditions
+Create docs/tender-portal/AS_IS_WORKFLOW.md, WORKFLOW_VERIFICATION.md, TELANGANA_EPROCUREMENT_REFERENCE.md, GAP_ANALYSIS.md, TO_BE_WORKFLOW.md, SYSTEM_DESIGN.md, SECURITY_AND_COMPLIANCE.md, IMPLEMENTATION_PLAN.md and TEST_PLAN.md. Include Mermaid diagrams, state and actor matrices, API contracts, ERD, decision log and test evidence. Stop after discovery/design for approval. Future official adapter remains disabled until authorized documentation and access arrive.
+PART: word/header1.xml
+WMS  /  ENGINEERING STUDY                                      DESIGN DRAFT
+PART: word/footer1.xml
+Unofficial training system • No real procurement or payments

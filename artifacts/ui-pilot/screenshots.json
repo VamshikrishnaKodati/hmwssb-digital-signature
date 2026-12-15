@@ -1,0 +1,114 @@
+[
+  {
+    "name": "after-dashboard-light-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "url": "http://localhost:5173/dashboard"
+  },
+  {
+    "name": "after-dashboard-light-mobile",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "url": "http://localhost:5173/dashboard"
+  },
+  {
+    "name": "after-dashboard-light-mobile-kpis",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "url": "http://localhost:5173/dashboard"
+  },
+  {
+    "name": "after-dashboard-dark-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "url": "http://localhost:5173/dashboard"
+  },
+  {
+    "name": "after-dashboard-dark-mobile",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "url": "http://localhost:5173/dashboard"
+  },
+  {
+    "name": "after-dashboard-dark-mobile-kpis",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "url": "http://localhost:5173/dashboard"
+  },
+  {
+    "name": "after-estimate-light-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "url": "http://localhost:5173/estimates/3406"
+  },
+  {
+    "name": "after-estimate-light-desktop-records",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "url": "http://localhost:5173/estimates/3406"
+  },
+  {
+    "name": "after-estimate-light-mobile",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "url": "http://localhost:5173/estimates/3406"
+  },
+  {
+    "name": "after-estimate-light-mobile-records",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "url": "http://localhost:5173/estimates/3406"
+  },
+  {
+    "name": "after-estimate-dark-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "url": "http://localhost:5173/estimates/3406"
+  },
+  {
+    "name": "after-estimate-dark-desktop-records",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "url": "http://localhost:5173/estimates/3406"
+  },
+  {
+    "name": "after-estimate-dark-mobile",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "url": "http://localhost:5173/estimates/3406"
+  },
+  {
+    "name": "after-estimate-dark-mobile-records",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "url": "http://localhost:5173/estimates/3406"
+  }
+]

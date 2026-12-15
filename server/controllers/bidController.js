@@ -10,6 +10,7 @@ function canManage(req) {
 }
 
 async function hasPerm(req, key) {
+  if (Array.isArray(req.user.Permissions)) return req.user.Permissions.includes(key);
   const perms = (await getPermissions())[req.user.Designation] || new Set();
   return perms.has(key);
 }
@@ -19,12 +20,15 @@ async function hasPerm(req, key) {
 // the per-tender assignment is honoured. Legacy NULL authority (pre-043) lets any
 // tender.evaluate holder through.
 async function isEvalAuthority(req, tender) {
-  const perms = (await getPermissions())[req.user.Designation] || new Set();
-  return perms.has('tender.evaluate') && tenderState.isEvalAuthority(tender, req);
+  return (await hasPerm(req, 'tender.evaluate')) && tenderState.isEvalAuthority(tender, req);
 }
 
-async function audit(estimateId, userId, action, remarks) {
-  await db.query(
+function maskBid(bid) {
+  return { ...bid, FinancialBidAmount: null, Documents: null, FinancialRemarks: null };
+}
+
+async function audit(estimateId, userId, action, remarks, connection = db) {
+  await connection.query(
     `INSERT INTO "AuditLog" ("EstimateID","UserID","Action","Remarks") VALUES ($1,$2,$3,$4)`,
     [estimateId, userId, action, remarks]
   );
@@ -100,105 +104,78 @@ exports.listBids = async (req, res, next) => {
     // Default grant: NO role. Until the financial-evaluation phase ships, the
     // amounts and financial documents stay masked even for bid.open holders.
     const financialVisible = await hasPerm(req, 'bid.financial.view');
-    res.json(rows.map(b => financialVisible ? b : { ...b, FinancialBidAmount: null }));
+    res.json(rows.map(b => financialVisible ? b : maskBid(b)));
   } catch (err) { next(err); }
 };
 
 exports.submitBid = async (req, res, next) => {
+  let client;
   try {
-    if (!canManage(req)) return res.status(403).json({ error: 'Not authorized' });
-    if (!(await hasPerm(req, 'bid.submit')))
+    if (!canManage(req) || !(await hasPerm(req, 'bid.submit')))
       return res.status(403).json({ error: 'Missing permission: bid.submit' });
-
     const tenderId = req.params.id;
-    const trow = await db.query('SELECT * FROM "Tender" WHERE "TenderID" = $1', [tenderId]);
-    if (!trow.rows.length) return res.status(404).json({ error: 'Tender not found' });
-
-    // Server-clock window: persist a time-triggered close BEFORE the status gate,
-    // so a bid landing after the closing time is always rejected.
-    const tender = await tenderState.persistExpiry(trow.rows[0], req.user);
-
     const { ContractorID, ContractorName, RegistrationNo, Email, Phone, Address,
       TechnicalBid, FinancialBidAmount, Documents, EMD, Declarations } = req.body;
-
-    if (FinancialBidAmount === undefined || FinancialBidAmount === null || Number(FinancialBidAmount) <= 0)
-      return res.status(400).json({ error: 'FinancialBidAmount is required' });
-
-    const eff = tenderState.effectiveStatus(tender);
-    if (eff === 'BidsClosed')
-      return res.status(400).json({ error: `Bid submission window has closed (closed at ${tender.BidEndDate})` });
-    if (!['Published', 'BidSubmissionOpen'].includes(eff))
-      return res.status(400).json({
-        error: `Bids can only be submitted while the submission window is open (current: ${tender.Status})`,
-      });
+    if (!Number.isFinite(Number(FinancialBidAmount)) || Number(FinancialBidAmount) <= 0)
+      return res.status(400).json({ error: 'FinancialBidAmount must be a finite positive amount' });
+    const docs = Array.isArray(Documents) ? Documents : [];
+    if (docs.some(d => !d || !['Technical','Financial','EMD','Declaration'].includes(d.Category || 'Technical') || !String(d.DocumentName || '').trim()))
+      return res.status(400).json({ error: 'Each document requires a valid category and name' });
+    const initial = (await db.query('SELECT * FROM "Tender" WHERE "TenderID"=$1', [tenderId])).rows[0];
+    if (!initial) return res.status(404).json({ error: 'Tender not found' });
+    await tenderState.persistExpiry(initial, req.user);
+    client = await db.getClient();
+    await client.query('BEGIN');
+    // Closing UPDATEs wait on the same row; recheck the window after acquiring it.
+    const tender = (await client.query('SELECT * FROM "Tender" WHERE "TenderID"=$1 FOR UPDATE', [tenderId])).rows[0];
     const now = new Date();
-    if (tender.BidStartDate && now < new Date(tender.BidStartDate))
+    const eff = tenderState.effectiveStatus(tender);
+    if (!['Published','BidSubmissionOpen'].includes(eff) || (tender.BidEndDate && now >= new Date(tender.BidEndDate))) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({ error: 'Bid submission window has closed or is not open' });
+    }
+    if (tender.BidStartDate && now < new Date(tender.BidStartDate)) {
+      await client.query('ROLLBACK');
       return res.status(400).json({ error: `Bid submission opens ${tender.BidStartDate}. Early bids are not accepted.` });
-
+    }
     let contractorId = ContractorID;
     if (!contractorId) {
-      if (!ContractorName) return res.status(400).json({ error: 'ContractorName is required' });
-      const ins = await db.query(
-        `INSERT INTO "Contractor" ("ContractorName","RegistrationNo","Email","Phone","Address")
-         VALUES ($1,$2,$3,$4,$5) RETURNING *`,
-        [ContractorName, RegistrationNo, Email, Phone, Address]
-      );
-      contractorId = ins.rows[0].ContractorID;
-    } else {
-      const exists = await db.query('SELECT 1 FROM "Contractor" WHERE "ContractorID" = $1', [contractorId]);
-      if (!exists.rows.length) return res.status(400).json({ error: 'Contractor not found' });
-    }
-
-    const dup = await db.query(
-      `SELECT "BidID","SubmissionReference" FROM "Bid" WHERE "TenderID" = $1 AND "ContractorID" = $2`,
-      [tenderId, contractorId]
-    );
-    if (dup.rows.length)
-      return res.status(409).json({
-        error: 'A bid already exists from this contractor for this tender (one submission per bidder).',
-        BidID: dup.rows[0].BidID, SubmissionReference: dup.rows[0].SubmissionReference,
-      });
-
-    const seq = (await db.query(`SELECT nextval('bid_submission_ref_seq') AS n`)).rows[0].n;
-    const ref = `SB-${tenderId}-${String(seq).padStart(6, '0')}`;
-
-    // Documents may be a legacy string blob or a segregated array of
-    // {Category, DocumentName, FilePath} rows (Technical/Financial/EMD/Declaration).
-    const docs = Array.isArray(Documents) ? Documents : [];
-
-    try {
-      const result = await db.query(
-        `INSERT INTO "Bid" ("TenderID","ContractorID","TechnicalBid","FinancialBidAmount","Documents","EMD",
-                           "SubmissionReference","SubmittedBy","Declarations")
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
-        [tenderId, contractorId, TechnicalBid, FinancialBidAmount,
-         Array.isArray(Documents) ? null : Documents, EMD, ref, req.user.UserID, Declarations]
-      );
-      for (const d of docs) {
-        await db.query(
-          `INSERT INTO "BidDocument" ("BidID","Category","DocumentName","FilePath","UploadedBy")
-           VALUES ($1,$2,$3,$4,$5)`,
-          [result.rows[0].BidID, d.Category || 'Technical', d.DocumentName, d.FilePath || null, req.user.UserID]
-        );
+      if (!String(ContractorName || '').trim()) {
+        await client.query('ROLLBACK');
+        return res.status(400).json({ error: 'ContractorName is required' });
       }
-
-      await audit(tender.EstimateID, req.user.UserID, 'BID_SUBMITTED',
-        `Bid ${ref} submitted by ${req.user.Name} (${req.user.Designation}) for tender ${tender.TenderNo} / contractor ${ContractorName || ContractorID}.`);
-
-      const saved = (await db.query(
-        `SELECT b.*, c."ContractorName" FROM "Bid" b JOIN "Contractor" c ON c."ContractorID" = b."ContractorID"
-         WHERE b."BidID" = $1`, [result.rows[0].BidID]
-      )).rows[0];
-      return res.status(201).json({ ...saved, documents: docs });
-    } catch (err) {
-      // Unique (TenderID, ContractorID) race → same contract as the pre-check.
-      if (err.code === '23505')
-        return res.status(409).json({ error: 'A bid already exists from this contractor for this tender.' });
-      throw err;
+      contractorId = (await client.query(
+        'INSERT INTO "Contractor" ("ContractorName","RegistrationNo","Email","Phone","Address") VALUES ($1,$2,$3,$4,$5) RETURNING "ContractorID"',
+        [ContractorName,RegistrationNo,Email,Phone,Address])).rows[0].ContractorID;
+    } else if (!(await client.query('SELECT 1 FROM "Contractor" WHERE "ContractorID"=$1', [contractorId])).rows.length) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({ error: 'Contractor not found' });
     }
-  } catch (err) { next(err); }
+    const duplicate = (await client.query('SELECT "BidID","SubmissionReference" FROM "Bid" WHERE "TenderID"=$1 AND "ContractorID"=$2', [tenderId,contractorId])).rows[0];
+    if (duplicate) {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: 'A bid already exists from this contractor for this tender.', ...duplicate });
+    }
+    const sequence = (await client.query("SELECT nextval('bid_submission_ref_seq') AS n")).rows[0].n;
+    const reference = `SB-${tenderId}-${String(sequence).padStart(6, '0')}`;
+    const saved = (await client.query(
+      `INSERT INTO "Bid" ("TenderID","ContractorID","TechnicalBid","FinancialBidAmount","Documents","EMD","SubmissionReference","SubmittedBy","Declarations")
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
+      [tenderId,contractorId,TechnicalBid,FinancialBidAmount,Array.isArray(Documents) ? null : Documents,EMD,reference,req.user.UserID,Declarations])).rows[0];
+    for (const document of docs) await client.query(
+      'INSERT INTO "BidDocument" ("BidID","Category","DocumentName","FilePath","UploadedBy") VALUES ($1,$2,$3,$4,$5)',
+      [saved.BidID,document.Category || 'Technical',document.DocumentName,document.FilePath || null,req.user.UserID]);
+    await audit(tender.EstimateID, req.user.UserID, 'BID_SUBMITTED', `Bid ${reference} submitted for tender ${tender.TenderNo}.`, client);
+    const contractor = (await client.query('SELECT "ContractorName" FROM "Contractor" WHERE "ContractorID"=$1', [contractorId])).rows[0];
+    await client.query('COMMIT');
+    res.status(201).json({ ...maskBid(saved), ContractorName: contractor.ContractorName,
+      documents: docs.filter(d => d.Category !== 'Financial').map(d => ({ Category:d.Category || 'Technical',DocumentName:d.DocumentName })) });
+  } catch (error) {
+    if (client) try { await client.query('ROLLBACK'); } catch (_) {}
+    if (error.code === '23505') return res.status(409).json({ error: 'A bid already exists from this contractor for this tender.' });
+    next(error);
+  } finally { if (client) client.release(); }
 };
-
 /* ------------------------------------------------------------------ */
 /* Evaluation — TenderOfficer (tender.evaluate), canonical evaluation  */
 /* authority, serialized through the Tender.Status machine:            */
@@ -270,7 +247,7 @@ exports.evaluateTechnical = async (req, res, next) => {
         `Technical evaluation completed for tender ${tender.TenderNo}: ${updated.length} bid(s) evaluated, ${remaining.n} pending. Moved to FinancialEvaluationPending.`);
     }
 
-    res.json({ updated, tenderStatus: done ? 'FinancialEvaluationPending' : 'UnderTechnicalEvaluation', pending: remaining.n });
+    res.json({ updated: updated.map(maskBid), tenderStatus: done ? 'FinancialEvaluationPending' : 'UnderTechnicalEvaluation', pending: remaining.n });
   } catch (err) { next(err); }
 };
 
@@ -632,7 +609,7 @@ exports.getBidOpening = async (req, res, next) => {
         opened: bids.filter(b => b.OpeningStatus === 'Opened').length,
         notOpened: bids.filter(b => b.OpeningStatus !== 'Opened').length,
       },
-      bids: bids.map(b => financialVisible ? b : { ...b, FinancialBidAmount: null }),
+      bids: bids.map(b => financialVisible ? b : maskBid(b)),
     });
   } catch (err) { next(err); }
 };
@@ -670,16 +647,17 @@ exports.openBid = async (req, res, next) => {
     if (!(await hasPerm(req, 'bid.open'))) return res.status(403).json({ error: 'Missing permission: bid.open' });
 
     const bid = (await db.query(
-      `SELECT b.*, t."EstimateID", t."TenderNo" FROM "Bid" b JOIN "Tender" t ON t."TenderID" = b."TenderID"
+      `SELECT b.*, t."EstimateID", t."TenderNo",to_jsonb(t)->>'ProcurementChannel' AS "ProcurementChannel" FROM "Bid" b JOIN "Tender" t ON t."TenderID" = b."TenderID"
        WHERE b."BidID" = $1`, [req.params.bidId]
     )).rows[0];
     if (!bid) return res.status(404).json({ error: 'Bid not found' });
+    if (bid.ProcurementChannel === 'PRACTICE') return res.status(409).json({ error: 'Use the protected Procurement Lab workflow for practice bids' });
 
     const trow = await db.query('SELECT "Status" FROM "Tender" WHERE "TenderID" = $1', [bid.TenderID]);
     if (!trow.rows.length || trow.rows[0].Status !== 'BidOpeningInProgress')
       return res.status(409).json({ error: 'Bids can only be opened after bid opening has started' });
     if (bid.OpeningStatus === 'Opened')
-      return res.json({ message: 'Bid already opened (idempotent)', bid, alreadyOpened: true });
+      return res.json({ message: 'Bid already opened (idempotent)', bid: maskBid(bid), alreadyOpened: true });
 
     const opened = (await db.query(
       `UPDATE "Bid" SET "OpeningStatus" = 'Opened', "OpenedAt" = now(), "OpenedBy" = $1
@@ -691,7 +669,7 @@ exports.openBid = async (req, res, next) => {
 
     await audit(bid.EstimateID, req.user.UserID, 'BID_OPENED',
       `Bid ${bid.SubmissionReference || bid.BidID} opened by ${req.user.Name} (${req.user.Designation}) for tender ${bid.TenderNo}.`);
-    res.json({ ...opened, message: 'Bid opened' });
+    res.json({ ...maskBid(opened), message: 'Bid opened' });
   } catch (err) { next(err); }
 };
 

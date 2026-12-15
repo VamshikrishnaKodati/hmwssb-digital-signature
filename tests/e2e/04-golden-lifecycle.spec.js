@@ -186,7 +186,9 @@ test.describe('GOLDEN LIFECYCLE: full canonical officer chain (browser E2E)', ()
     const workName = 'Golden Lifecycle E2E ' + Date.now();
     await page.locator('#name-of-work').fill(workName);
 
-    // Item row: the new-estimate form seeds one draft row with a search box.
+    // Item row: the form starts with no rows; add one, then use its search box.
+    await page.locator('button:has-text("Add Estimate Item")').first().click();
+    await page.waitForSelector('input.ec-search-row-input', { timeout: 10000 });
     const searchInput = page.locator('input.ec-search-row-input').first();
     await searchInput.fill('water');
     await page.waitForTimeout(1200);

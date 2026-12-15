@@ -1,0 +1,219 @@
+{
+  "checks": [
+    {
+      "name": "Manager: 3 quick actions, 6 KPI links, 8 workflow stages",
+      "status": "passed"
+    },
+    {
+      "name": "Manager: KPI matches live API and draft drilldown works",
+      "status": "passed"
+    },
+    {
+      "name": "Skip link moves keyboard focus to main content",
+      "status": "passed"
+    },
+    {
+      "name": "Estimate: live amount, officer, signature and actions retained",
+      "status": "passed"
+    },
+    {
+      "name": "Estimate: tab keyboard navigation and document actions",
+      "status": "passed"
+    },
+    {
+      "name": "Audit dialog: accessible name, focus trap, Escape, focus return",
+      "status": "passed"
+    },
+    {
+      "name": "Timeline: stage details retain canonical label and keyboard dismissal",
+      "status": "passed"
+    },
+    {
+      "name": "dashboard-light-desktop: no page or main horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "dashboard-light-desktop: rendered text contrast",
+      "status": "passed"
+    },
+    {
+      "name": "dashboard-light-mobile: no page or main horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "dashboard-light-mobile: rendered text contrast",
+      "status": "passed"
+    },
+    {
+      "name": "dashboard-dark-desktop: no page or main horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "dashboard-dark-desktop: rendered text contrast",
+      "status": "passed"
+    },
+    {
+      "name": "dashboard-dark-mobile: no page or main horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "dashboard-dark-mobile: rendered text contrast",
+      "status": "passed"
+    },
+    {
+      "name": "estimate-light-desktop: no page or main horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "estimate-light-desktop: rendered text contrast",
+      "status": "passed"
+    },
+    {
+      "name": "estimate-light-mobile: no page or main horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "estimate-light-mobile: rendered text contrast",
+      "status": "passed"
+    },
+    {
+      "name": "estimate-dark-desktop: no page or main horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "estimate-dark-desktop: rendered text contrast",
+      "status": "passed"
+    },
+    {
+      "name": "estimate-dark-mobile: no page or main horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "estimate-dark-mobile: rendered text contrast",
+      "status": "passed"
+    },
+    {
+      "name": "Mobile navigation: search, keyboard focus and dismissal",
+      "status": "passed"
+    },
+    {
+      "name": "Reduced motion disables pilot transitions",
+      "status": "passed"
+    },
+    {
+      "name": "Existing record unchanged after read-only checks",
+      "status": "passed"
+    },
+    {
+      "name": "dgm: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "gm: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "cgm: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "dop: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "ed: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "md: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "soradmin: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "director_admin: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "finance_clerk: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "finance_manager: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "finance_head: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "tender_officer: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "site_engineer: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "billing_officer: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "admin_officer: non-pilot styles unchanged in both themes",
+      "status": "passed"
+    },
+    {
+      "name": "No browser runtime errors or HTTP 5xx during pilot checks",
+      "status": "passed"
+    }
+  ],
+  "screenshots": [],
+  "pageErrors": [],
+  "serverErrors": [],
+  "contrast": [
+    {
+      "label": "dashboard-light-desktop",
+      "measured": 83,
+      "failures": []
+    },
+    {
+      "label": "dashboard-light-mobile",
+      "measured": 76,
+      "failures": []
+    },
+    {
+      "label": "dashboard-dark-desktop",
+      "measured": 83,
+      "failures": []
+    },
+    {
+      "label": "dashboard-dark-mobile",
+      "measured": 76,
+      "failures": []
+    },
+    {
+      "label": "estimate-light-desktop",
+      "measured": 160,
+      "failures": []
+    },
+    {
+      "label": "estimate-light-mobile",
+      "measured": 153,
+      "failures": []
+    },
+    {
+      "label": "estimate-dark-desktop",
+      "measured": 160,
+      "failures": []
+    },
+    {
+      "label": "estimate-dark-mobile",
+      "measured": 153,
+      "failures": []
+    }
+  ],
+  "passed": 42,
+  "failed": 0
+}

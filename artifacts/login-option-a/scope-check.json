@@ -1,0 +1,12 @@
+{
+  "changed": [
+    "client/src/components/login/DemoAccounts.jsx",
+    "client/src/components/login/PasswordField.jsx",
+    "client/src/pages/Login.jsx"
+  ],
+  "newSourceFiles": [
+    "client/src/styles/login-option-a.css"
+  ],
+  "artworkUnchanged": true,
+  "indexCssUnchanged": true
+}

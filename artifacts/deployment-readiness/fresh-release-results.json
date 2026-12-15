@@ -1,0 +1,29 @@
+{
+  "isolated": true,
+  "tests": [
+    {
+      "name": "fresh schema and checksum tracking",
+      "migrations": 59,
+      "passed": true
+    },
+    {
+      "name": "applied migration checksum mismatch rejected",
+      "passed": true
+    },
+    {
+      "name": "one initial administrator; repeated bootstrap rejected",
+      "accounts": 1,
+      "passed": true
+    },
+    {
+      "name": "no demonstration business data seeded",
+      "counts": {
+        "estimates": 0,
+        "tenders": 0,
+        "bills": 0
+      },
+      "passed": true
+    }
+  ],
+  "cleanedUp": true
+}

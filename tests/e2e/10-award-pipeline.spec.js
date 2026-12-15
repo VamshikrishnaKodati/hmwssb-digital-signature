@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
-const TENDER_FILE = path.join(__dirname, 't3-tender.json');
+const TENDER_FILE = path.join(process.env.HMWSSB_E2E_FIXTURE_DIR || __dirname, 't3-tender.json');
 
 function getTender() {
   try { return JSON.parse(fs.readFileSync(TENDER_FILE, 'utf8')); } catch { return null; }
@@ -102,7 +102,7 @@ test.describe('T3: Director award → work order → agreement (canonical pipeli
     await loginAs(page, 'director_admin');
     await page.waitForTimeout(2000);
     const body = await page.locator('body').textContent();
-    expect(body).toContain('Tender Award Pipeline');
+    expect(body).toContain('Operational Overview');
     expect(body).toContain('Awards Pending');
     expect(body).toContain('Agreements Executed');
   });

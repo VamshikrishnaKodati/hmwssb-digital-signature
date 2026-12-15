@@ -950,7 +950,12 @@ export default function EstimateForm() {
   if (loading) return <div className="ec-loader"><div className="ec-spinner" /></div>
 
   return (
-    <div className="min-w-0 h-full min-h-0 flex flex-col">
+    <div className="estimate-form-pilot min-w-0 h-full min-h-0 flex flex-col">
+            <header className="estimate-form-heading">
+              <p>Estimate preparation</p>
+              <h1>{readOnly ? 'Estimate workspace' : isEdit ? 'Edit estimate' : 'Create estimate'}</h1>
+              <p>Define the work, add measured items and review the cost before saving</p>
+            </header>
           {isEdit && header.Status === 'Reverted' && (() => {
             const lastRevert = workflow.filter(w => w.Action === 'Revert').pop()
             return (
@@ -981,7 +986,7 @@ export default function EstimateForm() {
           })()}
 
           {readOnly && (
-            <div className="mb-2 p-3 bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg shrink-0">
+            <div className="estimate-readonly-notice mb-2 p-3 bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg shrink-0">
               <div className="flex items-center gap-2 text-sm font-medium text-[#166534]">
                 <Lock className="w-4 h-4" /> This estimate is {header.Status} and locked for editing
               </div>
@@ -1015,7 +1020,7 @@ export default function EstimateForm() {
             <fieldset disabled={readOnly} className="min-w-0">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-1.5 items-start">
                 <div className="md:col-span-3">
-                  <label className="ew-loc-label block text-[10px] font-semibold uppercase tracking-wide text-slate-700 mb-0.5" htmlFor="loc-ward">Location</label>
+                  <label className="ew-loc-label block text-[10px] font-semibold uppercase tracking-wide text-slate-700 mb-0.5" htmlFor="loc-ward">Location <span className="text-[#DC2626]">*</span></label>
                   <select id="loc-ward" name="WardID" value={header.WardID} onChange={handleLocationChange('WardID')}
                     className={`ew-loc-input w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#2563EB] ${errors.WardID ? 'border-red-500' : ''}`}>
                     <option value="">Select Location</option>
@@ -1081,6 +1086,7 @@ export default function EstimateForm() {
               </div>
 
               {errors.items && <p className="ec-error-text px-5 pt-2">{errors.items}</p>}
+              <p className="estimate-table-hint">Scroll across the item table to view dimensions and actions</p>
 
               <div className="ew-item-scroll">
                 {items.length === 0 ? (
@@ -1142,7 +1148,7 @@ export default function EstimateForm() {
                 <div className="ew-sum-card bg-[#F0F7FF] border border-[#DBEAFE] rounded-xl p-2 shadow-xs flex flex-col justify-between">
                   <div>
                     <h4 className="text-xs font-bold text-[#1D4ED8] uppercase tracking-wide">
-                      PART-I : WORKING ITEMS
+                      Part I · Working items
                     </h4>
                     <div className="space-y-1.5 mt-2 text-xs">
                       <div className="flex items-center justify-between text-slate-600">
@@ -1165,11 +1171,11 @@ export default function EstimateForm() {
                 <div className="ew-sum-card bg-[#EDFAF3] border border-[#A7F3D0] rounded-xl p-2 shadow-xs flex flex-col justify-between">
                   <div>
                     <h4 className="text-xs font-bold text-[#059669] uppercase tracking-wide">
-                      PART-II : REIMBURSEMENTS
+                      Part II · Reimbursements &amp; tax
                     </h4>
                     <div className="space-y-1.5 mt-2 text-xs">
                       <div className="flex items-center justify-between text-slate-600">
-                        <label htmlFor="gst" className="text-slate-600">GST (%)</label>
+                        <label htmlFor="gst" className="text-slate-600">GST rate</label>
                         <select
                           id="gst"
                           name="GSTPercent"
@@ -1182,11 +1188,15 @@ export default function EstimateForm() {
                         </select>
                       </div>
                       <div className="flex items-center justify-between text-slate-600">
+                        <span>GST on working items</span>
+                        <span className="font-semibold text-slate-900 tabular-nums">₹ {fmt(totals.gst)}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-slate-600">
                         <span>Items</span>
                         <span className="font-medium text-slate-900">{additionalItems.length}</span>
                       </div>
                       <div className="flex items-center justify-between text-slate-600">
-                        <span>Total</span>
+                        <span>Reimbursements total</span>
                         <span className="font-semibold text-slate-900 tabular-nums">₹ {fmt(totals.additional)}</span>
                       </div>
                     </div>
@@ -1208,7 +1218,7 @@ export default function EstimateForm() {
                 <div className="ew-sum-card bg-[#F5F0FF] border border-[#E9D5FF] rounded-xl p-2 shadow-xs flex flex-col justify-between">
                   <div>
                     <h4 className="text-xs font-bold text-[#7C3AED] uppercase tracking-wide">
-                      PART-III : LS PROVISIONS
+                      Part III · LS provisions
                     </h4>
                     <div className="space-y-1.5 mt-2 text-xs">
                       <div className="flex items-center justify-between text-slate-600">
@@ -1238,19 +1248,19 @@ export default function EstimateForm() {
                 <div className="ew-sum-card ew-sum-grand bg-[#FFFBEA] border border-[#FEF08A] rounded-xl p-2 shadow-xs flex flex-col justify-between">
                   <div>
                     <h4 className="text-xs font-bold text-[#0F172A] uppercase tracking-wide">
-                      GRAND TOTAL
+                      Estimate total
                     </h4>
                     <div className="space-y-1 mt-1.5 text-xs">
                       <div className="flex items-center justify-between text-slate-600">
-                        <span>Part-I Total</span>
+                        <span>Working items · Part I</span>
                         <span className="font-medium text-slate-900 tabular-nums">₹ {fmt(totals.costOfEst)}</span>
                       </div>
                       <div className="flex items-center justify-between text-slate-600">
-                        <span>Part-II Total</span>
+                        <span>Reimbursements · Part II</span>
                         <span className="font-medium text-slate-900 tabular-nums">₹ {fmt(totals.additional)}</span>
                       </div>
                       <div className="flex items-center justify-between text-slate-600">
-                        <span>Part-III Total</span>
+                        <span>LS provisions · Part III</span>
                         <span className="font-medium text-slate-900 tabular-nums">₹ {fmt(totals.lsProv)}</span>
                       </div>
                       <div className="flex items-center justify-between text-slate-600">
@@ -1260,7 +1270,7 @@ export default function EstimateForm() {
                     </div>
                   </div>
                   <div className="border-t border-[#FEF08A] pt-1.5 mt-2 flex items-baseline justify-between">
-                    <span className="text-xs font-bold text-[#0F172A] uppercase tracking-wide">GRAND TOTAL</span>
+                    <span className="text-xs font-bold text-[#0F172A] uppercase tracking-wide">Grand total</span>
                     <span className="text-base font-extrabold text-[#0F172A] tabular-nums">₹ {fmt(totals.grandTotal)}</span>
                   </div>
                 </div>
@@ -1319,7 +1329,7 @@ export default function EstimateForm() {
                       <Upload className="w-4 h-4" /> Upload
                     </button>
                     {!isEdit && (
-                      <button type="button" onClick={handleReset} className="ew-action-btn">
+                      <button type="button" onClick={handleReset} className="ew-action-reset ew-action-btn">
                         <RotateCcw className="w-4 h-4" /> Reset
                       </button>
                     )}

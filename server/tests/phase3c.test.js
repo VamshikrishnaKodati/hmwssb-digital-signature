@@ -31,6 +31,8 @@ const tokens = {
   invalid: makeToken({ UserID: 999, Username: 'nobody', Name: 'Nobody', Designation: 'Nobody' }),
 };
 
+before(async()=>{Object.assign(tokens,await require('./helpers').persistedRoleTokens(tokens));});
+
 function request(method, urlPath, body, token) {
   return new Promise((resolve, reject) => {
     const url = new URL(urlPath, BASE);
@@ -152,7 +154,7 @@ describe('Phase 3C: RBAC', () => {
   });
 
   it('SoRAdmin can create items', async () => {
-    const token = makeToken({ UserID: 12, Username: 'soradmin', Name: 'SoRAdmin', Designation: 'SoRAdmin' });
+    const {token}=await require('./helpers').persistedRoleTokens({token:makeToken({UserID:12,Designation:'SoRAdmin'})});
     const res = await request('POST', '/api/items', { ItemNo: 'RBAC-TEST-001', Description: 'RBAC test item', Unit: 'Nos' }, token);
     // 201 = created, 409 = duplicate, 400 = validation error — all acceptable
     assert.ok([201, 200, 400, 409].includes(res.status), 'SoRAdmin create items returned ' + res.status + ': ' + JSON.stringify(res.body));
@@ -322,7 +324,9 @@ describe('Phase 3C: Regression', () => {
   });
 
   it('finance queue works for FinanceClerk', async () => {
-    const res = await request('GET', '/api/finance/queue', null, tokens.finance);
+    const login=await request('POST','/api/auth/login',{username:'finance_clerk',password:'password123'});
+    assert.equal(login.status,200);
+    const res = await request('GET', '/api/finance/queue', null, login.body?.data?.token||login.body?.token);
     assert.equal(res.status, 200);
   });
 

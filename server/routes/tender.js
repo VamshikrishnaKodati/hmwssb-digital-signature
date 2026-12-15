@@ -3,30 +3,36 @@ const router = express.Router();
 const tenderController = require('../controllers/tenderController');
 const bidController = require('../controllers/bidController');
 const { authenticate } = require('../middleware/auth');
-const { requirePermission } = require('../middleware/rbac');
+const { requireCurrentPermission: requirePermission, requireCurrentIdentity } = require('../middleware/reportAccess');
+const { requireTenderScope } = require('../middleware/tenderAccess');
 
-router.get('/', authenticate, requirePermission('tender.view'), tenderController.listTenders);
-router.get('/ready', authenticate, requirePermission('tender.view'), tenderController.getReadyList);
-router.get('/config', authenticate, requirePermission('tender.view'), tenderController.getConfig);
-router.get('/:id', authenticate, requirePermission('tender.view'), tenderController.getTender);
-router.post('/', authenticate, requirePermission('tender.create'), tenderController.createTender);
-router.put('/:id', authenticate, requirePermission('tender.update'), tenderController.updateTender);
-router.delete('/:id', authenticate, requirePermission('tender.update'), tenderController.deleteTender);
-router.get('/:id/boq', authenticate, tenderController.getBOQ);
-router.get('/:id/nit', authenticate, tenderController.generateNIT);
-router.get('/:id/preview', authenticate, tenderController.getTenderPreview);
-router.get('/:id/documents', authenticate, tenderController.getTenderDocuments);
-router.post('/:id/documents', authenticate, requirePermission('tender.update'), tenderController.addTenderDocument);
-router.delete('/:id/documents/:docId', authenticate, requirePermission('tender.update'), tenderController.deleteTenderDocument);
-router.get('/:id/versions', authenticate, tenderController.getTenderVersions);
+router.use(authenticate, (req,res,next) => req.method==='GET'
+  ? requirePermission('tender.view')(req,res,next)
+  : requireCurrentIdentity(req,res,next));
+router.param('id', requireTenderScope);
+
+router.get('/', requirePermission('tender.view'), tenderController.listTenders);
+router.get('/ready', requirePermission('tender.view'), tenderController.getReadyList);
+router.get('/config', requirePermission('tender.view'), tenderController.getConfig);
+router.get('/:id', requirePermission('tender.view'), tenderController.getTender);
+router.post('/', requirePermission('tender.create'), tenderController.createTender);
+router.put('/:id', requirePermission('tender.update'), tenderController.updateTender);
+router.delete('/:id', requirePermission('tender.update'), tenderController.deleteTender);
+router.get('/:id/boq', tenderController.getBOQ);
+router.get('/:id/nit', tenderController.generateNIT);
+router.get('/:id/preview', tenderController.getTenderPreview);
+router.get('/:id/documents', tenderController.getTenderDocuments);
+router.post('/:id/documents', requirePermission('tender.update'), tenderController.addTenderDocument);
+router.delete('/:id/documents/:docId', requirePermission('tender.update'), tenderController.deleteTenderDocument);
+router.get('/:id/versions', tenderController.getTenderVersions);
 
 // T3: publication gate + bid submission window control (TenderOfficer)
-router.post('/:id/publish', authenticate, requirePermission('tender.publish'), tenderController.publishTender);
-router.post('/:id/close', authenticate, requirePermission('tender.publish'), tenderController.closeTender);
+router.post('/:id/publish', requirePermission('tender.publish'), tenderController.publishTender);
+router.post('/:id/close', requirePermission('tender.publish'), tenderController.closeTender);
 
 // T3: bid opening (TenderOfficer — bid.open, canonical ownership)
-router.get('/:id/bid-opening', authenticate, requirePermission('bid.view'), bidController.getBidOpening);
-router.post('/:id/bid-opening/start', authenticate, requirePermission('bid.open'), bidController.startBidOpening);
-router.post('/:id/bid-opening/complete', authenticate, requirePermission('bid.open'), bidController.completeBidOpening);
+router.get('/:id/bid-opening', requirePermission('bid.view'), bidController.getBidOpening);
+router.post('/:id/bid-opening/start', requirePermission('bid.open'), bidController.startBidOpening);
+router.post('/:id/bid-opening/complete', requirePermission('bid.open'), bidController.completeBidOpening);
 
 module.exports = router;

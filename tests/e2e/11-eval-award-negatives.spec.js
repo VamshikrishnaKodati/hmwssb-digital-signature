@@ -5,12 +5,13 @@ const path = require('path');
 // Negative-conditions spec (brief §16): every forbidden/short-circuited action
 // across the Evaluation → L1 → Award chain is asserted at the API with its exact
 // status code. UI hiding is already enforced by server `capabilities`, which the
-// same endpoints back. Suite order: setup-t2 + setup-t3 → 03 → 10 → 11 (each
-// consumes one fresh tender from t3-tender.json).
+// same endpoints back. The isolated runner creates a separate fresh draft for
+// this negative journey, so the earlier award journey cannot consume its fixture.
 
-const TENDER_FILE = path.join(__dirname, 't3-tender.json');
-const T = JSON.parse(fs.readFileSync(TENDER_FILE, 'utf8'));
-const TENDER_ID = T.tenderId;
+const TENDER_FILE = process.env.HMWSSB_E2E_FIXTURE_DIR
+  ? path.join(process.env.HMWSSB_E2E_FIXTURE_DIR, 't4-tender.json')
+  : path.join(__dirname, 't3-tender.json');
+let TENDER_ID;
 
 async function loginAs(page, username) {
   await page.evaluate(() => { localStorage.clear(); }).catch(() => {});
@@ -47,6 +48,7 @@ test.setTimeout(120000);
 
 test.describe('T4: Evaluation → L1 → Award — negative conditions (§16)', () => {
   test.beforeAll(() => {
+    TENDER_ID = JSON.parse(fs.readFileSync(TENDER_FILE, 'utf8')).tenderId;
     if (!TENDER_ID) throw new Error('Run setup-t3.cjs first (needs t3-tender.json)');
   });
 

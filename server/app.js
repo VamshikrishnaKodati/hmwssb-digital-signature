@@ -25,13 +25,23 @@ const estimateDocumentRoutes = require('./routes/estimateDocuments');
 const roleRoutes = require('./routes/roles');
 const progressPhotoRoutes = require('./routes/progressPhotos');
 const loaRoutes = require('./routes/loa');
+const procurementLab = require('./routes/procurementLab');
 
 const app = express();
+app.disable('x-powered-by');
+if (/^\d+$/.test(process.env.TRUST_PROXY || '')) app.set('trust proxy', Number(process.env.TRUST_PROXY));
+app.use((req,res,next)=>{
+  res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('X-Frame-Options','DENY');
+  res.setHeader('Referrer-Policy','same-origin');
+  next();
+});
 
 const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',').map(s => s.trim());
-app.use(cors({ origin: (origin, cb) => { if (!origin || allowedOrigins.includes(origin)) cb(null, true); else cb(new Error('Not allowed by CORS')); }, credentials: true }));
-app.use(express.json({ limit: '50mb' }));
-app.use(morgan('dev'));
+// Vite uses the next port when another local frontend already occupies 5173.
+if (process.env.NODE_ENV !== 'production') {
+  allowedOrigins.push('http://localhost:5174', 'http://127.0.0.1:5174');
+}
 
 // Single response convention enforced at the API boundary:
 //   success -> { success: true, data }
@@ -54,7 +64,13 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(cors({ origin: (origin, cb) => { if (!origin || allowedOrigins.includes(origin)) cb(null, true); else cb(Object.assign(new Error('Origin is not permitted'),{status:403})); }, credentials: true }));
+app.use(express.json({ limit: '50mb' }));
+app.use(morgan('dev'));
 app.use('/api/auth', authRoutes);
+app.use('/api/public', procurementLab.publicRouter);
+app.use('/api/contractor', procurementLab.contractor);
+app.use('/api/lab', procurementLab.staff);
 app.use('/api/items', itemRoutes);
 app.use('/api/estimates', estimateRoutes);
 app.use('/api/workflow', workflowRoutes);
@@ -81,10 +97,20 @@ app.use('/api/loa', loaRoutes);
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+app.get('/api/health/live',(req,res)=>res.json({status:'ok'}));
+app.get('/api/health/ready',async(req,res)=>{
+  if(app.locals.draining)return res.status(503).json({error:'Service is draining'});
+  try{await require('./config/db').query('SELECT 1');res.json({status:'ready'});}
+  catch{res.status(503).json({error:'Database is unavailable'});}
+});
+app.get('/api/procurement/capabilities',(req,res)=>res.json({mode:'independent',officialIntegration:false,contractorRegistration:false,contractorReview:false,externalBidding:false}));
+app.use('/api',(req,res)=>res.status(404).json({error:'API route not found'}));
 
 // SLA checker started from server.js, not here (app.js is imported by tests)
 
 app.use((err, req, res, next) => {
+  if(Number.isInteger(err.status)&&err.status>=400&&err.status<500)
+    return res.status(err.status).json({error:err.status===413?'Request exceeds the permitted size':err.status===400?'Invalid request body':err.message});
   // Full stack in the server log for debugging; keep the client payload simple
   // and free of internal details outside development.
   console.error('Unhandled error:', err && err.stack ? err.stack : err);

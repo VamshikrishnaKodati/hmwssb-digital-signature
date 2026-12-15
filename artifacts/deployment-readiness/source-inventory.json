@@ -1,0 +1,9 @@
+{
+  "readOnly": true,
+  "counts": {
+    "EstimateHeader": 5,
+    "Tender": 3,
+    "Billing": 0,
+    "RolePermission": 128
+  }
+}

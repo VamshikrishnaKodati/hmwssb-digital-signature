@@ -424,9 +424,9 @@ describe('Regression: tender status advances with the workflow (6.2)', () => {
   it('marks the tender Awarded when an agency is selected (no bid-award step)', async () => {
     const est = await createEstimate(managerToken, '6.2 Tender Status');
     await driveToFinalApproved(est.EstimateID);
-    await createAgency(est.EstimateID);
     const published = await request('POST', `/api/workflow/${est.EstimateID}/publish-tender`, {}, tenderOfficerToken);
     assert.equal(published.status, 200, `publish: ${JSON.stringify(published.body)}`);
+    await createAgency(est.EstimateID);
     const afterPublish = await db.query('SELECT "Status" FROM "Tender" WHERE "EstimateID" = $1', [est.EstimateID]);
     assert.equal(afterPublish.rows[0].Status, 'Published', 'tender must be Published after publish');
 
@@ -457,8 +457,13 @@ describe('Regression: Start Work agency validation (AgencySelected consistency)'
   it('returns a data-consistency error when AgencySelected but the agency record is missing', async () => {
     const est = await createEstimate(managerToken, 'AGY Inconsistent');
     await toTenderPublished(est.EstimateID);
+    const absent = await request('POST', `/api/workflow/${est.EstimateID}/select-agency`, {}, directorAdminToken);
+    assert.equal(absent.status, 400, 'finalization must reject a missing agency');
+    await createAgency(est.EstimateID);
     const select = await request('POST', `/api/workflow/${est.EstimateID}/select-agency`, {}, directorAdminToken);
     assert.equal(select.status, 200, JSON.stringify(select.body));
+    // Simulate a damaged historical record after a valid transition.
+    await db.query('DELETE FROM "Agency" WHERE "EstimateID" = $1', [est.EstimateID]);
     const start = await request('POST', `/api/workflow/${est.EstimateID}/start-work`, {}, siteEngineerToken);
     assert.equal(start.status, 400, JSON.stringify(start.body));
     assert.match(start.body.error, /incomplete/i, 'must name the inconsistent agency record');

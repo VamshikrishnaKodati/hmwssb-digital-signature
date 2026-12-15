@@ -4,6 +4,14 @@ const workflowController = require('../controllers/workflowController');
 const deletedEstimateController = require('../controllers/deletedEstimateController');
 const { authenticate } = require('../middleware/auth');
 const { requireRole } = require('../middleware/rbac');
+const { internalWorkflowOnly } = require('../middleware/practiceWorkflow');
+
+router.use('/:id', (req, res, next) => {
+  const action = req.path.split('/').filter(Boolean)[0];
+  if (req.method === 'POST' && ['publish-tender','select-agency','start-work','close-tender','technical-eval','financial-eval','identify-l1','create-award','issue-work-order','record-agreement','return-to-fcn','return-to-director'].includes(action))
+    return authenticate(req, res, () => internalWorkflowOnly(req, res, next));
+  next();
+});
 
 router.post('/:id/submit/request-otp', authenticate, workflowController.requestSubmitOtp);
 router.post('/:id/submit', authenticate, workflowController.submitEstimate);

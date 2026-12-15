@@ -1,0 +1,67 @@
+{
+  "verifiedAt": "2026-12-08T03:22:53.424Z",
+  "url": "http://localhost:5176/procurement-lab/contracts",
+  "passed": 15,
+  "checks": [
+    {
+      "name": "Frontend and backend health",
+      "passed": true
+    },
+    {
+      "name": "Sign-in director_admin",
+      "passed": true
+    },
+    {
+      "name": "Sign-in tender_officer",
+      "passed": true
+    },
+    {
+      "name": "Sign-in site_engineer",
+      "passed": true
+    },
+    {
+      "name": "Sign-in soradmin",
+      "passed": true
+    },
+    {
+      "name": "Timeline uses the approved seven stages",
+      "passed": true
+    },
+    {
+      "name": "Anonymous staff API access denied",
+      "passed": true
+    },
+    {
+      "name": "SoR Admin cannot bypass tender.view",
+      "passed": true
+    },
+    {
+      "name": "Tender Officer cannot award",
+      "passed": true
+    },
+    {
+      "name": "Out-of-order contract action rejected",
+      "passed": true
+    },
+    {
+      "name": "Legacy tender endpoint cannot bypass practice controls",
+      "passed": true
+    },
+    {
+      "name": "Unassigned Site Engineer cannot inspect the contract",
+      "passed": true
+    },
+    {
+      "name": "Browser login and stage controls",
+      "passed": true
+    },
+    {
+      "name": "Mobile layout has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Walkthrough records were not advanced or rewritten",
+      "passed": true
+    }
+  ]
+}

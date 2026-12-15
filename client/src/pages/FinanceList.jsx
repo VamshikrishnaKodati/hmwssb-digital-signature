@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback, useRef, useId } from 'react'
 import { Inbox, FileText, ClipboardCheck, Send, ShieldCheck, Banknote, X, Plus } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import api from '../utils/api'
 import toast from 'react-hot-toast'
 
 const STATUS_OPTIONS = ['Inward', 'Verification', 'Recommended', 'Approved', 'ChequeIssued']
+const STATUS_LABELS = {SubmittedToFinance:'Awaiting inward',Inward:'Inward',Verification:'Verified',Recommended:'Recommended',Approved:'Approved',ChequeIssued:'Cheque issued'}
 const STATUS_STYLES = {
   Inward: 'bg-indigo-100 text-indigo-700',
   Verification: 'bg-amber-100 text-amber-700',
@@ -12,6 +13,14 @@ const STATUS_STYLES = {
   Approved: 'bg-green-100 text-green-700',
   ChequeIssued: 'bg-purple-100 text-purple-700',
   SubmittedToFinance: 'bg-orange-100 text-orange-700',
+}
+
+function FinanceDialog({ title, onClose, busy, children }) {
+  const ref=useRef(null),id=useId()
+  useEffect(()=>{const dialog=ref.current;dialog.showModal();return()=>dialog.close()},[])
+  return <dialog ref={ref} className="finance-dialog" aria-labelledby={id} onCancel={e=>{e.preventDefault();if(!busy)onClose()}} onClick={e=>{if(e.target===e.currentTarget&&!busy)onClose()}}>
+    <div className="flex items-center justify-between mb-4"><h2 id={id}>{title}</h2><button type="button" aria-label={`Close ${title}`} disabled={busy} onClick={onClose}><X className="w-5 h-5"/></button></div>{children}
+  </dialog>
 }
 
 export default function FinanceList() {
@@ -23,25 +32,27 @@ export default function FinanceList() {
   const [showCheque, setShowCheque] = useState(false)
   const user = JSON.parse(localStorage.getItem('user') || '{}')
   const role = user.Designation
-  const [params] = useSearchParams()
+  const [params,setParams] = useSearchParams()
   const statusFilter = params.get('status')
+  const billFilter=params.get('billId'),estimateFilter=params.get('estimateId')
+  const [loading,setLoading]=useState(true),[error,setError]=useState('')
+  const loadVersion=useRef(0)
 
-  useEffect(() => { load() }, [statusFilter])
-
-  const load = async () => {
+  const load = useCallback(async () => {
+    const version=++loadVersion.current;setLoading(true);setError('')
     try {
-      if (statusFilter === 'SubmittedToFinance') {
-        const res = await api.get('/finance/awaiting-inward')
-        setItems(res.data || [])
-        return
-      }
       const sp = new URLSearchParams()
       if (statusFilter) sp.set('status', statusFilter)
+      if (billFilter) sp.set('billId',billFilter)
+      if (estimateFilter) sp.set('estimateId',estimateFilter)
       const qs = sp.toString()
-      const res = await api.get(`/finance${qs ? `?${qs}` : ''}`)
-      setItems(res.data || [])
-    } catch (err) { console.error(err) }
-  }
+      const res = await api.get(statusFilter==='SubmittedToFinance' ? '/finance/awaiting-inward' : `/finance${qs ? `?${qs}` : ''}`)
+      if(version===loadVersion.current)setItems((res.data||[]).filter(item=>(!billFilter||String(item.BillID)===billFilter)&&(!estimateFilter||String(item.EstimateID)===estimateFilter)).map(item=>({...item,Status:item.Status??item.BillingStatus,Amount:item.Amount??item.BillNetAmount??item.NetAmount})))
+    } catch (err) {if(version===loadVersion.current){setItems([]);setError(err.response?.data?.error||'Finance records could not be loaded')}}
+    finally {if(version===loadVersion.current)setLoading(false)}
+  },[statusFilter,billFilter,estimateFilter])
+  useEffect(()=>{load();return()=>{loadVersion.current++}},[load])
+  const filterStatus=status=>{const next=new URLSearchParams(params);if(statusFilter===status)next.delete('status');else next.set('status',status);setParams(next)}
 
   const createInward = async (e) => {
     e.preventDefault()
@@ -129,16 +140,17 @@ export default function FinanceList() {
         <div>
           <h1 className="text-2xl font-bold text-[#2563EB]">Finance Workflow</h1>
           <p className="text-sm text-[#475569] mt-1">Track bills through finance processing</p>
+          <p className="text-sm text-[#475569] mt-2">Clerk: record inward and verify → Manager: recommend → Head: approve and record cheque issuance.</p>
         </div>
         <div className="flex items-center gap-3 flex-wrap">
-          <button onClick={() => { const sp = new URLSearchParams(params); if (params.get('status') === 'SubmittedToFinance') sp.delete('status'); else sp.set('status', 'SubmittedToFinance'); window.history.pushState({}, '', `${window.location.pathname}?${sp}`); load() }}
+          <button aria-pressed={statusFilter==='SubmittedToFinance'} onClick={() => filterStatus('SubmittedToFinance')}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${params.get('status') === 'SubmittedToFinance' ? STATUS_STYLES.SubmittedToFinance + ' ring-2 ring-offset-1 ring-current' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}>
             Awaiting Inward
           </button>
           {STATUS_OPTIONS.map(s => (
-            <button key={s} onClick={() => { const sp = new URLSearchParams(params); if (params.get('status') === s) sp.delete('status'); else sp.set('status', s); window.history.pushState({}, '', `${window.location.pathname}?${sp}`); load() }}
+            <button key={s} aria-pressed={statusFilter===s} onClick={() => filterStatus(s)}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${params.get('status') === s ? STATUS_STYLES[s] + ' ring-2 ring-offset-1 ring-current' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}>
-              {s}
+              {STATUS_LABELS[s]}
             </button>
           ))}
           {role === 'FinanceClerk' && (
@@ -148,6 +160,8 @@ export default function FinanceList() {
           )}
         </div>
       </div>
+
+      {error&&<div role="alert" className="ec-card p-4"><p>{error}</p><button onClick={load} className="ec-btn ec-btn-outline mt-3">Retry</button></div>}
 
       <div className="bg-white rounded-xl border border-[#CBD5E1] overflow-hidden">
         <div className="overflow-x-auto">
@@ -165,7 +179,7 @@ export default function FinanceList() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#F1F5F9]">
-              {items.length === 0 ? (
+              {loading ? <tr><td colSpan={8} className="p-6"><span role="status">Loading finance records…</span></td></tr> : error ? <tr><td colSpan={8} className="p-6">Finance records are unavailable. Retry above.</td></tr> : items.length === 0 ? (
                 <tr><td colSpan={8} className="text-center py-12 text-[#475569]">No finance items found</td></tr>
               ) : items.map(item => {
                 const action = item.Status === 'SubmittedToFinance' && role === 'FinanceClerk' ? 'inward' : canAction(item)
@@ -178,7 +192,7 @@ export default function FinanceList() {
                     <td className="px-4 py-3 text-right font-semibold text-[#2563EB]">₹{Number(item.Amount || 0).toLocaleString('en-IN')}</td>
                     <td className="px-4 py-3 text-center">
                       <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_STYLES[item.Status] || 'bg-gray-100 text-gray-500'}`}>
-                        {statusIcon(item.Status)} {item.Status}
+                        {statusIcon(item.Status)} {STATUS_LABELS[item.Status]||item.Status}
                       </span>
                     </td>
                     <td className="px-4 py-3 hidden lg:table-cell text-xs text-[#475569]">{item.ReceivedByName || '—'}</td>
@@ -213,7 +227,7 @@ export default function FinanceList() {
                           Issue Cheque
                         </button>
                       )}
-                      {!action && <span className="text-xs text-[#94A3B8]">—</span>}
+                      {!action && <span className="text-xs text-[#475569]">{item.Status==='ChequeIssued' ? `Cheque ${item.ChequeNumber||'recorded'}` : 'Awaiting the responsible desk'}</span>}
                     </td>
                   </tr>
                 )
@@ -224,31 +238,27 @@ export default function FinanceList() {
       </div>
 
       {showInward && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setShowInward(false)}>
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-[#2563EB]">Record Inward</h3>
-              <button onClick={() => setShowInward(false)} className="p-1 hover:bg-gray-100 rounded"><X className="w-5 h-5" /></button>
-            </div>
+        <FinanceDialog title="Record Inward" busy={busy==='inward'} onClose={()=>setShowInward(false)}>
             <form onSubmit={createInward} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Bill ID</label>
-                <input type="number" required value={inwardForm.BillID} onChange={e => setInwardForm({ ...inwardForm, BillID: e.target.value })}
+                <label htmlFor="finance-bill-id" className="block text-sm font-medium text-gray-700 mb-1">Bill ID</label>
+                <input id="finance-bill-id" type="number" required value={inwardForm.BillID} onChange={e => setInwardForm({ ...inwardForm, BillID: e.target.value, Amount:'' })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Amount</label>
-                <input type="number" step="0.01" required value={inwardForm.Amount} onChange={e => setInwardForm({ ...inwardForm, Amount: e.target.value })}
+                <label htmlFor="finance-inward-amount" className="block text-sm font-medium text-gray-700 mb-1">Checked bill amount</label>
+                <input id="finance-inward-amount" type="number" step="0.01" readOnly value={inwardForm.Amount} placeholder="Taken from the checked bill" aria-describedby="finance-amount-help"
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+                <p id="finance-amount-help" className="text-xs mt-1">The server uses the checked bill amount; it cannot be changed here.</p>
+              </div>
+              <div>
+                <label htmlFor="finance-inward-number" className="block text-sm font-medium text-gray-700 mb-1">Inward Number</label>
+                <input id="finance-inward-number" type="text" required value={inwardForm.InwardNumber} onChange={e => setInwardForm({ ...inwardForm, InwardNumber: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Inward Number</label>
-                <input type="text" required value={inwardForm.InwardNumber} onChange={e => setInwardForm({ ...inwardForm, InwardNumber: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Remarks</label>
-                <textarea value={inwardForm.Remarks} onChange={e => setInwardForm({ ...inwardForm, Remarks: e.target.value })}
+                <label htmlFor="finance-inward-remarks" className="block text-sm font-medium text-gray-700 mb-1">Remarks</label>
+                <textarea id="finance-inward-remarks" value={inwardForm.Remarks} onChange={e => setInwardForm({ ...inwardForm, Remarks: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" rows={2} />
               </div>
               <div className="flex justify-end gap-3">
@@ -259,31 +269,25 @@ export default function FinanceList() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </FinanceDialog>
       )}
 
       {showCheque && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setShowCheque(false)}>
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-[#2563EB]">Issue Cheque</h3>
-              <button onClick={() => setShowCheque(false)} className="p-1 hover:bg-gray-100 rounded"><X className="w-5 h-5" /></button>
-            </div>
+        <FinanceDialog title="Issue Cheque" busy={busy==='cheque'} onClose={()=>setShowCheque(false)}>
             <form onSubmit={issueCheque} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Cheque Number</label>
-                <input type="text" required value={chequeForm.ChequeNumber} onChange={e => setChequeForm({ ...chequeForm, ChequeNumber: e.target.value })}
+                <label htmlFor="finance-cheque-number" className="block text-sm font-medium text-gray-700 mb-1">Cheque Number</label>
+                <input id="finance-cheque-number" type="text" maxLength={100} required value={chequeForm.ChequeNumber} onChange={e => setChequeForm({ ...chequeForm, ChequeNumber: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Cheque Date</label>
-                <input type="date" required value={chequeForm.ChequeDate} onChange={e => setChequeForm({ ...chequeForm, ChequeDate: e.target.value })}
+                <label htmlFor="finance-cheque-date" className="block text-sm font-medium text-gray-700 mb-1">Cheque Date</label>
+                <input id="finance-cheque-date" type="date" required value={chequeForm.ChequeDate} onChange={e => setChequeForm({ ...chequeForm, ChequeDate: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Remarks</label>
-                <textarea value={chequeForm.Remarks} onChange={e => setChequeForm({ ...chequeForm, Remarks: e.target.value })}
+                <label htmlFor="finance-cheque-remarks" className="block text-sm font-medium text-gray-700 mb-1">Remarks</label>
+                <textarea id="finance-cheque-remarks" value={chequeForm.Remarks} onChange={e => setChequeForm({ ...chequeForm, Remarks: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500" rows={2} />
               </div>
               <div className="flex justify-end gap-3">
@@ -294,8 +298,7 @@ export default function FinanceList() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </FinanceDialog>
       )}
     </div>
   )

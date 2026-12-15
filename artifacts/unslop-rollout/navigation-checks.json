@@ -1,0 +1,14 @@
+[
+  {
+    "name": "All 19 existing dashboard links retain their destinations",
+    "status": "passed"
+  },
+  {
+    "name": "Eight ordered stages retain baseline counts; role and pending state are distinct",
+    "status": "passed"
+  },
+  {
+    "name": "Sidebar pinning, favourites and search survive refresh",
+    "status": "passed"
+  }
+]

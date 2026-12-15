@@ -1,0 +1,57 @@
+{
+  "scope": "Manager Dashboard second visual refinement",
+  "branch": "ui/hmwssb-premium-pilot",
+  "filesChangedThisPass": [
+    "client/src/pages/dashboards/ManagerDashboard.jsx",
+    "client/src/components/dashboard/ManagerApprovalPipeline.jsx",
+    "client/src/styles/manager-dashboard.css",
+    "client/src/styles/pilot.css",
+    "client/src/components/Layout.jsx",
+    "client/src/main.jsx"
+  ],
+  "preserved": {
+    "indexCss": true,
+    "estimateDetails": true
+  },
+  "results": {
+    "build": "passed",
+    "dashboardTests": {
+      "passed": 16,
+      "failed": 0
+    },
+    "pilotChecks": {
+      "passed": 42,
+      "failed": 0
+    },
+    "refinementChecks": {
+      "passed": 12,
+      "failed": 0
+    }
+  },
+  "approvedCountFinding": {
+    "pipeline": {
+      "count": 2,
+      "meaning": "Post-approval grouping includes subsequent work stages",
+      "records": [
+        {
+          "id": 2296,
+          "status": "Billing"
+        },
+        {
+          "id": 2248,
+          "status": "AgencySelected"
+        }
+      ]
+    },
+    "operational": {
+      "count": 0,
+      "meaning": "Exact status counts: Signed + Approved"
+    },
+    "sameScope": "CreatedBy current Manager",
+    "logicChanged": false
+  },
+  "limitations": [
+    "No live approval, OTP, signing, or payment transitions executed",
+    "Focused accessibility checks, not a full WCAG certification"
+  ]
+}

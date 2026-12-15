@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
-const TENDER_FILE = path.join(__dirname, 't3-tender.json');
+const TENDER_FILE = path.join(process.env.HMWSSB_E2E_FIXTURE_DIR || __dirname, 't3-tender.json');
 
 function getTender() {
   try { return JSON.parse(fs.readFileSync(TENDER_FILE, 'utf8')); } catch { return null; }
@@ -328,7 +328,7 @@ test('STEP 7: Duplicate contractor bid is rejected', async ({ page }) => {
     const body = await page.locator('body').textContent();
     expect(body).toContain('Closing Soon');
     expect(body).toContain('Bids Closed');
-    expect(body).toContain('Bid Opening');
+    expect(body).toContain('Awaiting Tech Eval');
   });
 
   // ── STEP 15: No console errors across key pages ──────────────────
@@ -337,6 +337,8 @@ test('STEP 7: Duplicate contractor bid is rejected', async ({ page }) => {
     page.on('console', msg => {
       if (msg.type() === 'error') {
         const t = msg.text();
+        // A tender without a generated Letter of Award returns the documented 404.
+        if (t.includes('404') && new URL(msg.location().url || 'http://localhost').pathname === `/api/loa/tender/${TENDER_ID}`) return;
         if (!t.includes('favicon') && !t.includes('401') && !t.includes('net::') && !t.includes('ERR_'))
           errors.push(t);
       }

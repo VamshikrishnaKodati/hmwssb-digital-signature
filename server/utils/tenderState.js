@@ -27,6 +27,7 @@ const CLOSED_AT = (eff) => [
 
 // Effective status given the stored status + submission window dates. Pure.
 exports.effectiveStatus = function effectiveStatus(tender) {
+  if(tender.ProcurementChannel==='PRACTICE')return tender.Status;
   const status = tender.Status;
   if (CLOSED_AT(status) || status === 'TenderDraft') return status;
   const now = new Date();
@@ -49,6 +50,7 @@ exports.effectiveStatusForDisplay = function (tender) {
 // Persist a time-triggered close (window passed). No-op if already closed.
 // Used ONLY by write actions; audits + notifies the bid-opening authority.
 exports.persistExpiry = async function persistExpiry(tender, actor) {
+  if(tender.ProcurementChannel==='PRACTICE')return tender;
   if (tender.Status !== 'Published' && tender.Status !== 'BidSubmissionOpen') return tender;
   const eff = exports.effectiveStatus(tender);
   if (eff !== 'BidsClosed') return tender;
@@ -56,7 +58,7 @@ exports.persistExpiry = async function persistExpiry(tender, actor) {
   const upt = await db.query(
     `UPDATE "Tender"
      SET "Status" = 'BidsClosed', "BidsClosedAt" = now(), "BidsClosedBy" = $1
-     WHERE "TenderID" = $2 AND "Status" IN ('Published','BidSubmissionOpen') RETURNING *`,
+     WHERE "TenderID" = $2 AND "Status" IN ('Published','BidSubmissionOpen') AND COALESCE(to_jsonb("Tender")->>'ProcurementChannel','INTERNAL')='INTERNAL' RETURNING *`,
     [actor.UserID, tender.TenderID]
   );
   if (!upt.rows.length) return tender;
@@ -114,7 +116,7 @@ exports.capabilities = async function capabilities(tender, req) {
   // meaning until publish (see effectiveStatusForDisplay).
   const eff = exports.effectiveStatusForDisplay(tender);
   if (!req || !req.user) return { effectiveStatus: eff };
-  const perms = (await getPermissions())[req.user.Designation] || new Set();
+  const perms = Array.isArray(req.user.Permissions) ? new Set(req.user.Permissions) : (await getPermissions())[req.user.Designation] || new Set();
   const isTO = req.user.Designation === 'TenderOfficer';
   const isDirector = req.user.Designation === 'DirectorOfAdministration';
   const isEvalAuth = exports.isEvalAuthority(tender, req);

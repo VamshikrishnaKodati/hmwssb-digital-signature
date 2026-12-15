@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "setup:lab": "node server/scripts/setup-procurement-lab.cjs",
+    "demo:lab": "node server/scripts/create-practice-demo.cjs",
+    "dev:lab": "node server/scripts/start-procurement-lab.cjs",
+    "verify:lab-workflow": "node server/scripts/run-practice-workflow.cjs",
+    "open-tender:lab": "node server/scripts/run-practice-workflow.cjs --open",
+    "mailbox:lab": "node server/scripts/practice-mailbox.cjs",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "cd server && npm run dev",
     "dev:client": "cd client && npm run dev",

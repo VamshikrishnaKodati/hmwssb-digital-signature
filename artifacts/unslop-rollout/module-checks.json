@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "name": "Login required-field validation and password visibility",
+      "status": "passed"
+    },
+    {
+      "name": "Login light/dark desktop/mobile overflow and sampled text contrast",
+      "status": "passed"
+    },
+    {
+      "name": "Keyboard skip link moves focus to main content",
+      "status": "passed"
+    },
+    {
+      "name": "Estimate search filters and clearing restores existing rows",
+      "status": "passed"
+    },
+    {
+      "name": "Issued estimate preview document is unaffected by enterprise stylesheet",
+      "status": "passed"
+    },
+    {
+      "name": "Civil print media is unaffected by enterprise stylesheet",
+      "status": "passed"
+    },
+    {
+      "name": "Existing pdf export returns valid file signature",
+      "status": "passed"
+    },
+    {
+      "name": "Existing excel export returns valid file signature",
+      "status": "passed"
+    },
+    {
+      "name": "Finance status filters and inward form open/cancel preserve controls",
+      "status": "passed"
+    },
+    {
+      "name": "Measurement entry opens with original fields and cancels without saving",
+      "status": "passed"
+    },
+    {
+      "name": "User edit opens and cancels without updating permissions or user data",
+      "status": "passed"
+    },
+    {
+      "name": "No browser runtime errors or attempted business mutations",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "blockedMutations": [],
+  "pdfExport": {
+    "status": 200,
+    "length": 319985,
+    "magic": "%PDF"
+  },
+  "excelExport": {
+    "status": 200,
+    "length": 366394,
+    "magic": "PK\u0003\u0004"
+  }
+}

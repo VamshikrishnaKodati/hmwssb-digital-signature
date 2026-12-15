@@ -1,0 +1,66 @@
+{
+  "branch": "ui/hmwssb-premium-pilot",
+  "applicationFiles": [
+    "client/src/pages/dashboards/ManagerDashboard.jsx",
+    "client/src/pages/EstimateDetail.jsx",
+    "client/src/components/Layout.jsx",
+    "client/src/components/shared/WorkflowProgress.jsx",
+    "client/src/main.jsx",
+    "client/src/styles/pilot.css"
+  ],
+  "existingIndexCssPreserved": true,
+  "pilot": {
+    "passed": 42,
+    "failed": 0
+  },
+  "existingTests": {
+    "passed": 16,
+    "failed": 4
+  },
+  "fixtureFailures": {
+    "estimateIds": [
+      2429,
+      2430,
+      2748
+    ],
+    "apiStatus": 404
+  },
+  "ownership": [
+    {
+      "role": "manager",
+      "check": "Existing ownership-gated actions",
+      "status": "passed"
+    },
+    {
+      "role": "dgm",
+      "check": "Existing ownership-gated actions",
+      "status": "passed"
+    }
+  ],
+  "exportsAndPrint": [
+    {
+      "name": "pdf export",
+      "status": "passed",
+      "http": 200,
+      "bytes": 320022
+    },
+    {
+      "name": "excel export",
+      "status": "passed",
+      "http": 200,
+      "bytes": 366394
+    },
+    {
+      "name": "Print style isolation",
+      "status": "passed",
+      "elements": 39
+    }
+  ],
+  "unverified": [
+    "Live OTP delivery and end-to-end signing/approval transitions were not executed",
+    "Full application/backend regression suites were not run",
+    "Accessibility checks are targeted, not full WCAG certification",
+    "Populated manager billing queue was unavailable in local data"
+  ],
+  "limits": "No backend, API contracts, permission logic, calculations, database schema, or remaining dashboard implementations changed."
+}

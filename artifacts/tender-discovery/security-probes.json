@@ -1,0 +1,35 @@
+{
+  "isolated": true,
+  "syntheticFixtureSetup": true,
+  "evidence": [
+    {
+      "finding": "AUTH-01",
+      "detailStatus": 403,
+      "previewStatus": 200,
+      "description": "Staff role without tender.view can read tender preview"
+    },
+    {
+      "finding": "CONF-01",
+      "listAmountMasked": true,
+      "legacyDocumentsReturned": true,
+      "openingAmountReturned": true,
+      "description": "Opening response reveals financial amount before financial evaluation; legacy document field is not masked"
+    },
+    {
+      "finding": "CONF-02",
+      "technicalAmountReturned": true,
+      "description": "Technical evaluation returns full Bid rows including financial amount"
+    },
+    {
+      "finding": "IMM-01",
+      "publishedDocumentDeletionStatus": 200,
+      "description": "Published tender document metadata can be deleted"
+    },
+    {
+      "finding": "TX-01",
+      "responseStatus": 500,
+      "persistedBidCount": 1,
+      "description": "Failed document insert leaves a persisted bid despite failed submission response"
+    }
+  ]
+}

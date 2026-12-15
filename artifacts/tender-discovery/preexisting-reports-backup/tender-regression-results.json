@@ -1,0 +1,14 @@
+{
+  "database": "hmwssb_reports_test_13868_1796647791792",
+  "isolated": true,
+  "externalEmail": false,
+  "results": {
+    "browser": {
+      "exitCode": 0,
+      "summary": [
+        "  40 passed (5.0m)"
+      ]
+    }
+  },
+  "cleanedUp": true
+}

@@ -44,13 +44,11 @@ function requireRole(...roles) {
 }
 
 // ── requirePermission ─────────────────────────────────────────────────────────
-// Checks the RBAC permission table. Falls back to allow if cache is empty
-// (graceful degradation — existing inline checks still apply).
+// Use the persisted identity loaded for this request; deny authorization outages.
 function requirePermission(...permissionKeys) {
   return async (req, res, next) => {
     try {
-      const perms = await getPermissions();
-      const userPerms = perms[req.user.Designation];
+      const userPerms = req.currentStaffIdentity ? new Set(req.user.Permissions || []) : (await loadPermissions())[req.user.Designation];
       if (!userPerms) {
         return res.status(403).json({
           success: false,
@@ -66,8 +64,7 @@ function requirePermission(...permissionKeys) {
       }
       next();
     } catch (err) {
-      // If RBAC tables don't exist yet, fall through (existing inline checks enforce security)
-      next();
+      res.status(503).json({success:false,error:{code:'AUTHORIZATION_UNAVAILABLE',message:'Authorization service is temporarily unavailable'}});
     }
   };
 }
@@ -101,8 +98,10 @@ async function canPerform(user, resource, action, entity) {
 async function checkPermission(designation, permissionKey) {
   if (!permissionKey) return false;
   try {
-    const perms = await getPermissions();
-    return !!(perms[designation] && perms[designation].has(permissionKey));
+    const {rows}=await db.query(`SELECT 1 FROM "Role" r JOIN "RolePermission" rp ON rp."RoleID"=r."RoleID"
+      JOIN "Permission" p ON p."PermissionID"=rp."PermissionID"
+      WHERE r."RoleName"=$1 AND r."IsActive"=TRUE AND p."PermissionKey"=$2 LIMIT 1`,[designation,permissionKey]);
+    return rows.length>0;
   } catch {
     return false;
   }
@@ -113,8 +112,7 @@ async function checkPermission(designation, permissionKey) {
 function requireAnyPermission(...permissionKeys) {
   return async (req, res, next) => {
     try {
-      const perms = await getPermissions();
-      const userPerms = perms[req.user.Designation];
+      const userPerms = req.currentStaffIdentity ? new Set(req.user.Permissions || []) : (await loadPermissions())[req.user.Designation];
       if (!userPerms) {
         return res.status(403).json({
           success: false,
@@ -129,7 +127,7 @@ function requireAnyPermission(...permissionKeys) {
       }
       next();
     } catch (err) {
-      next();
+      res.status(503).json({success:false,error:{code:'AUTHORIZATION_UNAVAILABLE',message:'Authorization service is temporarily unavailable'}});
     }
   };
 }

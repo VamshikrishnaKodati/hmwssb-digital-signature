@@ -1,0 +1,55 @@
+{
+  "final": true,
+  "summary": "Full isolated suite: 509 backend tests passed, zero failed or skipped; 9 browser tests passed. Final targeted finance/security retest: 8 passed, zero failed or skipped. Production build passed.",
+  "preservation": "Original WMS: 5 estimates, 3 tenders, 0 bills; demonstration schema on source: false. Disposable test databases removed.",
+  "full": {
+    "database": "hmwssb_procurement_lab_test_1796710976253",
+    "isolated": true,
+    "externalEmail": false,
+    "results": {
+      "backend": {
+        "exitCode": 0,
+        "summary": [
+          "ℹ tests 509",
+          "ℹ pass 509",
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ duration_ms 402234.3588"
+        ]
+      },
+      "browser": {
+        "exitCode": 0,
+        "summary": [
+          "  9 passed (2.3m)"
+        ]
+      }
+    },
+    "cleanedUp": true
+  },
+  "targeted": {
+    "database": "hmwssb_procurement_lab_test_1796722796282",
+    "isolated": true,
+    "externalEmail": false,
+    "results": {
+      "backend": {
+        "exitCode": 0,
+        "summary": [
+          "ℹ tests 8",
+          "ℹ pass 8",
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ duration_ms 17639.029"
+        ]
+      }
+    },
+    "cleanedUp": true
+  },
+  "source": {
+    "estimates": 5,
+    "tenders": 3,
+    "bills": 0,
+    "practice_schema": false
+  }
+}

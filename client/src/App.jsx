@@ -5,6 +5,8 @@ import { getRouteRoles } from './config/navConfig'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import Logo from './components/Logo'
+import ReportPermissionGate from './components/ReportPermissionGate'
+import { practiceUI } from './utils/deployment'
 
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const AdminItems = lazy(() => import('./pages/AdminItems'))
@@ -18,6 +20,9 @@ const PendingApprovals = lazy(() => import('./pages/PendingApprovals'))
 const Notifications = lazy(() => import('./pages/Notifications'))
 const TenderList = lazy(() => import('./pages/TenderList'))
 const TenderDetail = lazy(() => import('./pages/TenderDetail'))
+const PracticeContracts = lazy(() => import('./pages/PracticeContracts'))
+const ProcurementPortal = lazy(() => import('./pages/procurement/ProcurementPortal'))
+const PracticeOperations = lazy(() => import('./pages/procurement/PracticeOperations'))
 const TenderForm = lazy(() => import('./pages/TenderForm'))
 const TenderPreview = lazy(() => import('./pages/TenderPreview'))
 const LoaDetail = lazy(() => import('./pages/LoaDetail'))
@@ -71,6 +76,11 @@ function EditEstimatePage() {
   return <EstimateForm key={`edit-${id || 'none'}`} />
 }
 
+function PracticeContractsPage() {
+  const { id } = useParams()
+  return <PracticeContracts key={id || 'list'} />
+}
+
 function LoginRoute() {
   const { user } = useAuth()
   return user ? <Navigate to="/dashboard" replace /> : <Login />
@@ -80,6 +90,8 @@ const router = createBrowserRouter(
   createRoutesFromElements(
     <>
       <Route path="/login" element={<LoginRoute />} />
+      {practiceUI && <Route path="/procurement-lab/*" element={<LazyPage><ProcurementPortal /></LazyPage>} />}
+      {practiceUI && <Route path="/procurement-lab/operations" element={<ProtectedRoute roles={['TenderOfficer']}><LazyPage><PracticeOperations /></LazyPage></ProtectedRoute>} />}
       <Route path="/dashboard" element={<ProtectedRoute><LazyPage><Dashboard /></LazyPage></ProtectedRoute>} />
       <Route path="/items" element={<ProtectedRoute roles={getRouteRoles('/items')}><LazyPage><AdminItems /></LazyPage></ProtectedRoute>} />
       <Route path="/estimates/new" element={<ProtectedRoute><LazyPage><NewEstimatePage /></LazyPage></ProtectedRoute>} />
@@ -95,6 +107,9 @@ const router = createBrowserRouter(
       <Route path="/approvals" element={<ProtectedRoute roles={getRouteRoles('/approvals')}><LazyPage><PendingApprovals /></LazyPage></ProtectedRoute>} />
       <Route path="/notifications" element={<ProtectedRoute><LazyPage><Notifications /></LazyPage></ProtectedRoute>} />
       <Route path="/tenders" element={<ProtectedRoute><LazyPage><TenderList /></LazyPage></ProtectedRoute>} />
+      {practiceUI && <Route path="/procurement-lab/contracts" element={<ProtectedRoute><LazyPage><PracticeContractsPage /></LazyPage></ProtectedRoute>} />}
+      {practiceUI && <Route path="/procurement-lab/contracts/:id" element={<ProtectedRoute><LazyPage><PracticeContractsPage /></LazyPage></ProtectedRoute>} />}
+      <Route path="/procurement" element={<ProtectedRoute><LazyPage><TenderList /></LazyPage></ProtectedRoute>} />
       <Route path="/tenders/new" element={<ProtectedRoute roles={['TenderOfficer']}><LazyPage><TenderForm /></LazyPage></ProtectedRoute>} />
       <Route path="/tenders/:id/edit" element={<ProtectedRoute roles={['TenderOfficer']}><LazyPage><TenderForm /></LazyPage></ProtectedRoute>} />
       <Route path="/tenders/:id/preview" element={<ProtectedRoute roles={['TenderOfficer']}><LazyPage><TenderPreview /></LazyPage></ProtectedRoute>} />
@@ -106,13 +121,13 @@ const router = createBrowserRouter(
       <Route path="/measurements" element={<ProtectedRoute><LazyPage><MeasurementList /></LazyPage></ProtectedRoute>} />
       <Route path="/billing" element={<ProtectedRoute><LazyPage><BillingList /></LazyPage></ProtectedRoute>} />
       <Route path="/billing/:id" element={<ProtectedRoute><LazyPage><BillDetail /></LazyPage></ProtectedRoute>} />
-      <Route path="/finance" element={<ProtectedRoute><LazyPage><FinanceList /></LazyPage></ProtectedRoute>} />
-      <Route path="/reports" element={<ProtectedRoute><LazyPage><Reports /></LazyPage></ProtectedRoute>} />
+      <Route path="/finance" element={<ProtectedRoute roles={['FinanceClerk','FinanceManager','FinanceHead']}><LazyPage><FinanceList /></LazyPage></ProtectedRoute>} />
+      <Route path="/reports" element={<ProtectedRoute><ReportPermissionGate><LazyPage><Reports /></LazyPage></ReportPermissionGate></ProtectedRoute>} />
       <Route path="/users" element={<ProtectedRoute roles={getRouteRoles('/users')}><LazyPage><UserManagement /></LazyPage></ProtectedRoute>} />
       <Route path="/roles" element={<ProtectedRoute roles={getRouteRoles('/roles')}><LazyPage><RolePermissions /></LazyPage></ProtectedRoute>} />
       <Route path="/users/:id" element={<ProtectedRoute roles={getRouteRoles('/users')}><LazyPage><UserDetail /></LazyPage></ProtectedRoute>} />
       <Route path="/audit-logs" element={<ProtectedRoute roles={getRouteRoles('/audit-logs')}><LazyPage><AuditLogs /></LazyPage></ProtectedRoute>} />
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/" element={<Navigate to={practiceUI ? '/procurement-lab' : '/dashboard'} replace />} />
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </>
   )
