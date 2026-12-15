@@ -423,7 +423,7 @@ exports.updateEstimate = async (req, res, next) => {
     if (ActionTakenReport !== undefined) { fields.push(`"ActionTakenReport" = $${idx++}`); params.push(ActionTakenReport || null); }
 
     if (siteLocation.value !== undefined) {
-      fields.push(`"SiteLocation" = ${idx++}`);
+      fields.push(`"SiteLocation" = $${idx++}`);
       params.push(siteLocation.value);
     }
 
