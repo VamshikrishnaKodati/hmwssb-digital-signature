@@ -1,4 +1,5 @@
 const db = require('../config/db');
+const { parseSiteLocation } = require('../utils/siteLocation');
 const { canPerform } = require('../middleware/rbac');
 const { buildEstimateScope, orderClause, PIPELINE_STAGES } = require('../utils/estimateScope');
 const { calcAbstract } = require('../utils/calc');
@@ -148,6 +149,10 @@ function computeChanges(oldHeader, oldItems, newHeader, newItems) {
   numDiff(changes, 'GST', oldHeader.GSTPercent, newHeader.GSTPercent);
   numDiff(changes, 'LS Provision', oldHeader.LSProvision, newHeader.LSProvision);
 
+  numDiff(changes, 'Site latitude', oldHeader.SiteLocation?.latitude, newHeader.SiteLocation?.latitude);
+  numDiff(changes, 'Site longitude', oldHeader.SiteLocation?.longitude, newHeader.SiteLocation?.longitude);
+  fieldDiff(changes, 'Landmark note', oldHeader.SiteLocation?.landmark || null, newHeader.SiteLocation?.landmark || null);
+
   const loc = (h) => [h.RegionID, h.ZoneID, h.DivisionID, h.CircleID, h.WardID].map(String).join('/');
   if (loc(oldHeader) !== loc(newHeader)) {
     changes.push({
@@ -198,6 +203,8 @@ exports.createEstimate = async (req, res, next) => {
   try {
     const { NameOfWork, RegionID, ZoneID, DivisionID, CircleID, WardID,
             FinancialYear, WorkCategory, GSTPercent, LSProvision, LSProvisions, AdditionalItems, Items } = req.body;
+    const siteLocation = parseSiteLocation(req.body.SiteLocation);
+    if (siteLocation.error) return res.status(400).json({ error: siteLocation.error });
 
     if (!NameOfWork) {
       return res.status(400).json({ error: 'NameOfWork is required' });
@@ -246,14 +253,14 @@ exports.createEstimate = async (req, res, next) => {
              ("WorkID","EstimateNo","NameOfWork","FinancialYear","WardCode","Sequence",
               "RegionID","ZoneID","DivisionID","CircleID","WardID",
               "WorkCategory","GSTPercent","LSProvision",
-              "Status","Version","CreatedBy","CurrentOwner","LastModifiedBy","LastModifiedDate")
+              "Status","Version","CreatedBy","CurrentOwner","LastModifiedBy","LastModifiedDate","SiteLocation")
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,
-                     'Draft',1,$15,$15,$16,now())
+                     'Draft',1,$15,$15,$16,now(),$17)
              RETURNING *`,
             [estimateNo, estimateNo, NameOfWork, financialYear, wardCode, sequence,
              chain.RegionID, chain.ZoneID, chain.DivisionID, chain.CircleID, WardID,
              WorkCategory, GSTPercent || 18, lsProvisionTotal,
-             req.user.UserID, req.user.UserID]
+             req.user.UserID, req.user.UserID, siteLocation.value ?? null]
           );
 
           estimateId = headerResult.rows[0].EstimateID;
@@ -347,6 +354,8 @@ exports.updateEstimate = async (req, res, next) => {
     const { NameOfWork, RegionID: reqRegionID, ZoneID: reqZoneID, DivisionID: reqDivisionID, CircleID: reqCircleID, WardID,
             WorkCategory, GSTPercent, LSProvision, LSProvisions, AdditionalItems, Items,
             ActionTakenReport } = req.body;
+    const siteLocation = parseSiteLocation(req.body.SiteLocation);
+    if (siteLocation.error) return res.status(400).json({ error: siteLocation.error });
     let RegionID = reqRegionID, ZoneID = reqZoneID, DivisionID = reqDivisionID, CircleID = reqCircleID;
 
     if (WorkCategory !== undefined && !WORK_CATEGORIES.includes(WorkCategory)) {
@@ -412,6 +421,11 @@ exports.updateEstimate = async (req, res, next) => {
     }
     if (GSTPercent !== undefined) { fields.push(`"GSTPercent" = $${idx++}`); params.push(GSTPercent); }
     if (ActionTakenReport !== undefined) { fields.push(`"ActionTakenReport" = $${idx++}`); params.push(ActionTakenReport || null); }
+
+    if (siteLocation.value !== undefined) {
+      fields.push(`"SiteLocation" = $${idx++}`);
+      params.push(siteLocation.value);
+    }
 
     // Every edit save advances the version and is recorded in the Versions table.
     fields.push(`"Version" = $${idx++}`);
