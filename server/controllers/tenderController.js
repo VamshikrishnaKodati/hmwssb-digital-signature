@@ -5,6 +5,7 @@ const { fetchLocationNames } = require('../utils/locations');
 const { getReadyForTender } = require('../utils/tenderReady');
 const tenderState = require('../utils/tenderState');
 const { startSla, stopSla } = require('../utils/sla');
+const { estimateScopeConds } = require('../services/locationScope');
 
 // Statuses that mean "tender already developed / moving" — an estimate with one
 // of these is NOT eligible for a new draft (the officer must open the existing).
@@ -40,6 +41,12 @@ exports.listTenders = async (req, res, next) => {
     if (createdBy === 'me') {
       params.push(req.user.UserID);
       where += where ? ` AND eh."CreatedBy" = $${params.length}` : ` WHERE eh."CreatedBy" = $${params.length}`;
+    }
+    const scope = await estimateScopeConds(req.user, 'eh', params.length + 1);
+    where += (where ? ' AND ' : ' WHERE ') + "COALESCE(to_jsonb(t)->>'ProcurementChannel','INTERNAL')='INTERNAL'";
+    if (scope.conds.length) {
+      where += (where ? ' AND ' : ' WHERE ') + scope.conds.join(' AND ');
+      params.push(...scope.params);
     }
     const result = await db.query(
       `SELECT t.*, eh."WorkID", eh."NameOfWork", eh."EstimateNo", eh."Status" as "EstimateStatus"
@@ -481,10 +488,13 @@ exports.addTenderDocument = async (req, res, next) => {
 exports.deleteTenderDocument = async (req, res, next) => {
   try {
     const result = await db.query(
-      `DELETE FROM "TenderDocuments" WHERE "DocumentID" = $1 AND "TenderID" = $2 RETURNING *`,
-      [req.params.docId, req.params.id]
+      `DELETE FROM "TenderDocuments" d USING "Tender" t
+       WHERE d."DocumentID"=$1 AND d."TenderID"=$2 AND t."TenderID"=d."TenderID"
+         AND t."Status"='TenderDraft' AND t."PublishedDate" IS NULL AND t."CurrentOwner"=$3
+       RETURNING d.*`,
+      [req.params.docId, req.params.id, req.user.UserID]
     );
-    if (!result.rows.length) return res.status(404).json({ error: 'Document not found' });
+    if (!result.rows.length) return res.status(409).json({ error: 'Document cannot be deleted: it is missing, published or not owned by you' });
     res.json({ message: 'Deleted' });
   } catch (err) { next(err); }
 };

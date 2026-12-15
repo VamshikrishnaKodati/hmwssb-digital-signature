@@ -77,8 +77,8 @@ function OTPVerifyModal({
             <p className="text-xs font-semibold text-[#059669] mb-1">Verify OTP</p>
             <p className="text-xs text-[#475569] mb-4">
               {sending
-                ? 'An OTP is being sent to your registered contact. Please wait...'
-                : 'Enter the 6-digit OTP sent to your registered contact.'}
+                ? 'An OTP is being sent to your registered email. Please wait...'
+                : 'Enter the 6-digit OTP sent to your registered email.'}
             </p>
             <div className="flex items-center gap-2">
               <button onClick={onClose} disabled={sending} className="ec-btn-secondary flex-1">Cancel</button>
@@ -94,7 +94,7 @@ function OTPVerifyModal({
             <p className="text-xs text-[#475569] mb-1">
               Enter the 6-digit OTP sent to {sentTo ? (
                 <span className="font-medium text-[#0F172A]">{sentTo}</span>
-              ) : 'your registered contact'}.
+              ) : 'your registered email'}.
             </p>
             <p className="text-xs text-[#475569] mb-3">
               {secondsLeft > 0 ? (

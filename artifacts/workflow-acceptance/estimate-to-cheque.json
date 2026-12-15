@@ -1,0 +1,253 @@
+{
+  "syntheticOnly": true,
+  "actualApiTransitions": true,
+  "stages": [
+    {
+      "actor": "finance_clerk",
+      "route": "/finance/inward",
+      "status": "Inward",
+      "financeId": 42
+    },
+    {
+      "actor": "finance_clerk",
+      "route": "/finance/42/verify",
+      "status": "Verification",
+      "financeId": 42
+    },
+    {
+      "actor": "finance_manager",
+      "route": "/finance/42/recommend",
+      "status": "Recommended",
+      "financeId": 42
+    },
+    {
+      "actor": "finance_head",
+      "route": "/finance/42/approve",
+      "status": "Approved",
+      "financeId": 42
+    },
+    {
+      "actor": "finance_head",
+      "route": "/finance/42/cheque",
+      "status": "ChequeIssued",
+      "financeId": 42
+    }
+  ],
+  "checks": [
+    {
+      "name": "concurrent inward",
+      "statuses": [
+        409,
+        201
+      ],
+      "records": 1
+    },
+    {
+      "name": "concurrent cheque",
+      "statuses": [
+        200,
+        409
+      ],
+      "payments": 1
+    },
+    {
+      "name": "payment failure rollback",
+      "httpStatus": 500,
+      "financeStatus": "Approved"
+    },
+    {
+      "name": "cheque validation",
+      "body": {
+        "ChequeNumber": "   "
+      },
+      "httpStatus": 400
+    },
+    {
+      "name": "cheque validation",
+      "body": {
+        "ChequeNumber": "LAB-INVALID-DATE",
+        "ChequeDate": "2026-02-30"
+      },
+      "httpStatus": 400
+    },
+    {
+      "name": "current role perimeter",
+      "staffRoles": 16,
+      "unauthenticated": 401,
+      "otpClaim": false
+    },
+    {
+      "name": "revocation and inactive role",
+      "revokedAction": 403,
+      "inactiveRoleRead": 403,
+      "forgedRole": 403
+    }
+  ],
+  "estimateId": 4956,
+  "estimateNumber": "EST/2026-27/001/14212",
+  "publicationId": "ce7a514a-af18-45c6-a2cb-53e444749b6e",
+  "bill": {
+    "billId": 96,
+    "billAmount": 30516,
+    "items": 3,
+    "pdfBytes": 2383,
+    "status": "SubmittedToFinance"
+  },
+  "estimateHistory": [
+    {
+      "Action": "Submit",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "Manager"
+    },
+    {
+      "Action": "Approve",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "DGM"
+    },
+    {
+      "Action": "Recommend",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "GM"
+    },
+    {
+      "Action": "SubmitForApproval",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "CGM"
+    },
+    {
+      "Action": "Approve",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "DOP"
+    },
+    {
+      "Action": "Approve",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "ED"
+    },
+    {
+      "Action": "FinalApprove",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "MD"
+    },
+    {
+      "Action": "GenerateFCN",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "DirectorOfAdministration"
+    },
+    {
+      "Action": "GenerateSanction",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "DirectorOfAdministration"
+    },
+    {
+      "Action": "AssignTSAuthority",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "DirectorOfAdministration"
+    },
+    {
+      "Action": "ApproveTS",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "GM"
+    },
+    {
+      "Action": "CompleteWork",
+      "Version": 1,
+      "OTPVerified": true,
+      "actorrole": "SiteEngineer"
+    }
+  ],
+  "contractEvents": [
+    {
+      "Stage": "AWARD",
+      "ActorID": 17,
+      "OccurredAt": "2026-12-08T11:13:26.112Z"
+    },
+    {
+      "Stage": "LOA",
+      "ActorID": 17,
+      "OccurredAt": "2026-12-08T11:13:26.129Z"
+    },
+    {
+      "Stage": "WORK_ORDER",
+      "ActorID": 17,
+      "OccurredAt": "2026-12-08T11:13:26.138Z"
+    },
+    {
+      "Stage": "AGREEMENT",
+      "ActorID": 17,
+      "OccurredAt": "2026-12-08T11:13:26.159Z"
+    },
+    {
+      "Stage": "ASSIGN_ENGINEER",
+      "ActorID": 17,
+      "OccurredAt": "2026-12-08T11:13:26.191Z"
+    },
+    {
+      "Stage": "COMMENCE",
+      "ActorID": 7,
+      "OccurredAt": "2026-12-08T11:13:26.224Z"
+    }
+  ],
+  "financeId": 42,
+  "finalFinanceStatus": "ChequeIssued",
+  "billing": {
+    "Status": "Paid",
+    "NetAmount": "30516.00",
+    "ApprovedAmount": "30516.00"
+  },
+  "payments": [
+    {
+      "PaymentAmount": "30516.00",
+      "PaymentMode": "Cheque",
+      "TransactionRef": "LAB-NONPAYABLE-42"
+    }
+  ],
+  "financeAudit": [
+    {
+      "Action": "FinanceInward",
+      "Remarks": "Finance inward created for bill LAB-BILL-4956. Inward: LAB-INWARD-96.",
+      "UserID": 14,
+      "CreatedDate": "2026-12-08T11:13:26.913Z",
+      "actorRole": "FinanceClerk"
+    },
+    {
+      "Action": "FinanceVerified",
+      "Remarks": "Bill verified by FinanceClerk (Finance Clerk). Status: Inward to Verification.",
+      "UserID": 14,
+      "CreatedDate": "2026-12-08T11:13:26.956Z",
+      "actorRole": "FinanceClerk"
+    },
+    {
+      "Action": "FinanceRecommended",
+      "Remarks": "Bill recommended by FinanceManager (Finance Manager). Forwarded to FinanceHead.",
+      "UserID": 15,
+      "CreatedDate": "2026-12-08T11:13:26.977Z",
+      "actorRole": "FinanceManager"
+    },
+    {
+      "Action": "FinanceApproved",
+      "Remarks": "Bill approved by FinanceHead (Finance Head). Ready for cheque issuance.",
+      "UserID": 16,
+      "CreatedDate": "2026-12-08T11:13:26.995Z",
+      "actorRole": "FinanceHead"
+    },
+    {
+      "Action": "ChequeIssued",
+      "Remarks": "Cheque LAB-NONPAYABLE-42 issued by FinanceHead (Finance Head). Amount: 30516.00. Bill marked as Paid.",
+      "UserID": 16,
+      "CreatedDate": "2026-12-08T11:13:27.021Z",
+      "actorRole": "FinanceHead"
+    }
+  ]
+}

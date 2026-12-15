@@ -1,0 +1,19 @@
+{
+  "database": "hmwssb_procurement_lab_test_1796728386959",
+  "isolated": true,
+  "externalEmail": false,
+  "results": {
+    "backend": {
+      "exitCode": 0,
+      "summary": [
+        "ℹ tests 8",
+        "ℹ pass 8",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 13092.4119"
+      ]
+    }
+  },
+  "cleanedUp": true
+}

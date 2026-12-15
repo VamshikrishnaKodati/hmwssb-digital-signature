@@ -1,0 +1,11 @@
+{
+  "before": "No finance items found",
+  "after": "No finance items found",
+  "reloaded": "—\tLAB-BILL-2\tEST/2026-27/001/0002\tFictional verified estimate-to-bill walkthrough\t₹0\t\n\t—\t—",
+  "amount": [
+    {
+      "billId": 1,
+      "netAmount": "30516.00"
+    }
+  ]
+}

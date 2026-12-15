@@ -1,0 +1,216 @@
+/* HMWSSB application-wide Unslop pass. Guidance by Damir Sokolovsky:
+   https://github.com/heydamir/unslop. Screen presentation only; document
+   previews and print media are deliberately outside the working-page rules. */
+@media screen {
+  :is(.enterprise-shell, .enterprise-login) {
+    --pilot-canvas: #f6f8fb; --pilot-surface: #fff; --pilot-raised: #f0f3f8;
+    --pilot-text: #17243a; --pilot-secondary: #4b5c73; --pilot-muted: #637287;
+    --pilot-border: #d5dde7; --pilot-control: #7a8798;
+    --pilot-blue: #1d4ed8; --pilot-blue-soft: #edf3ff; --pilot-primary: #1d4ed8;
+    --pilot-positive: #17603d; --pilot-positive-bg: #edf8f1;
+    --pilot-danger: #b42332; --pilot-danger-bg: #fff0f1;
+    --pilot-warning: #805400; --pilot-warning-bg: #fff7e0;
+    --enterprise-navy: #122b49;
+  }
+  html.dark :is(.enterprise-shell, .enterprise-login) {
+    --pilot-canvas: #111318; --pilot-surface: #191c23; --pilot-raised: #22262f;
+    --pilot-text: #f1f5f9; --pilot-secondary: #b4bcc8; --pilot-muted: #929cab;
+    --pilot-border: #414958; --pilot-control: #748195;
+    --pilot-blue: #8bb9ff; --pilot-blue-soft: #202e48;
+    --pilot-positive: #8ad4ae; --pilot-positive-bg: #193329;
+    --pilot-danger: #ffabb3; --pilot-danger-bg: #39232a;
+    --pilot-warning: #f2ce7a; --pilot-warning-bg: #352d1e;
+    --enterprise-navy: #0c1d32;
+  }
+  .app-shell.pilot-shell.enterprise-shell, .enterprise-login { --pilot-muted: #5e6c80; }
+  html.dark .app-shell.pilot-shell.enterprise-shell, html.dark .enterprise-login { --pilot-muted: #929cab; }
+
+  /* Official masthead and navigation, shared across authenticated workspaces. */
+  .app-shell.pilot-shell.enterprise-shell .app-header { height: 64px; background: var(--enterprise-navy) !important; border-color: #3d5573 !important; }
+  .app-shell.pilot-shell.enterprise-shell .app-header :is(p, a, button, svg, .text-sky-500, .text-sky-600, .text-sky-700) { color: #e7eef9 !important; }
+  .app-shell.pilot-shell.enterprise-shell .app-header :is(button, a[aria-label]):hover { background: #2c4668 !important; }
+  .enterprise-shell .app-header > a img { background: white; border-radius: 4px; padding: 3px; }
+  .enterprise-shell .app-header > a p:first-child { font-size: 16px; letter-spacing: .01em; }
+  .enterprise-shell .app-header > a p + p { font-size: 12px; }
+  .enterprise-shell .app-header button[aria-haspopup="menu"] p:first-child { font-size: 13px; }
+  .enterprise-shell .app-header button[aria-haspopup="menu"] p + p { font-size: 12px; }
+  .app-shell.pilot-shell.enterprise-shell .app-header [role="menu"] :is(p, a, button, svg) { color: var(--pilot-text) !important; }
+  .app-shell.pilot-shell.enterprise-shell .app-header [role="menu"] :is(a, button):hover { background: var(--pilot-raised) !important; }
+  .app-shell.pilot-shell.enterprise-shell .app-header [role="menu"] button[role="menuitem"] { color: var(--pilot-danger) !important; }
+  .enterprise-shell .app-header :is(button, a):focus-visible { outline-color: #c3daff !important; }
+  .enterprise-shell #app-navigation .uppercase { font-size: 12px; letter-spacing: 0; text-transform: none; }
+  .app-shell.enterprise-shell #app-navigation > div:last-child button { color: var(--pilot-danger) !important; }
+  .app-shell.enterprise-shell #app-navigation > div:last-child button:hover { background: var(--pilot-danger-bg) !important; }
+  .enterprise-shell .enterprise-main { padding: 28px; color: var(--pilot-text); font-size: 14px; line-height: 1.5; }
+  .enterprise-main > :not([class*="max-w-"]) { max-width: 1560px; min-width: 0; margin-inline: auto; }
+  .enterprise-shell .enterprise-main :is(h1, .ec-page-title) { color: var(--pilot-text) !important; font-size: 26px; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
+  .enterprise-shell .enterprise-main h2 { color: var(--pilot-text) !important; font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .enterprise-shell .enterprise-main :is(.ec-page-subtitle, .bi-title-sub) { color: var(--pilot-secondary) !important; font-size: 14px; margin-top: 8px; }
+  .enterprise-dashboard-heading { padding-left: 16px; border-left: 3px solid var(--pilot-blue); margin-bottom: 24px; }
+  .enterprise-dashboard-heading p { font-size: 13px; color: var(--pilot-secondary); }
+  .enterprise-dashboard-heading p:first-child { font-size: 12px; margin-bottom: 6px; }
+  .enterprise-dashboard-heading p:last-child { margin-top: 6px; }
+
+  /* Bridge legacy colour utilities to semantic theme roles, without changing
+     action/status predicates or the API payloads that render them. */
+  .enterprise-shell .enterprise-main :is([class~="text-[#0F172A]"], [class~="text-[#1E293B]"], [class~="text-[#334155]"], .text-slate-900, .text-slate-800, .text-slate-700, .text-gray-900, .text-gray-800) { color: var(--pilot-text) !important; }
+  .enterprise-shell .enterprise-main :is([class~="text-[#475569]"], [class~="text-[#64748B]"], .text-slate-600, .text-gray-700, .text-gray-600) { color: var(--pilot-secondary) !important; }
+  .enterprise-shell .enterprise-main :is([class~="text-[#94A3B8]"], [class~="text-[#CBD5E1]"], .text-slate-400, .text-slate-500, .text-gray-400, .text-gray-500) { color: var(--pilot-muted) !important; }
+  .enterprise-shell .enterprise-main :is(.text-blue-500, .text-blue-600, .text-blue-700, .text-indigo-600, .text-indigo-700, .text-violet-600, .text-violet-700, .text-purple-600, .text-purple-700, .text-cyan-600, .text-cyan-700, .text-pink-600, .text-pink-700, .text-fuchsia-700) { color: var(--pilot-blue) !important; }
+  .enterprise-shell .enterprise-main :is(.bg-white, .ec-card, .bi-panel, .bi-hero, .bi-metric) { background: var(--pilot-surface) !important; border-color: var(--pilot-border) !important; box-shadow: none; }
+  .enterprise-shell .enterprise-main :is(.bg-slate-50, .bg-slate-100, .bg-gray-50, .bg-gray-100, .bg-gray-200) { background: var(--pilot-raised) !important; }
+  .enterprise-shell .enterprise-main [class~="bg-[#FAFBFC]"] { background: var(--pilot-raised) !important; }
+  .enterprise-shell .enterprise-main :is(.bg-blue-50, .bg-blue-100, .bg-indigo-50, .bg-indigo-100, .bg-violet-50, .bg-violet-100, .bg-purple-50, .bg-purple-100, .bg-cyan-50, .bg-cyan-100, .bg-pink-50, .bg-pink-100, .bg-fuchsia-50, .bg-fuchsia-100) { background: var(--pilot-blue-soft) !important; }
+  .enterprise-shell .enterprise-main :is(.bg-green-50, .bg-green-100, .bg-emerald-50, .bg-emerald-100, .bg-teal-50, .bg-teal-100) { background: var(--pilot-positive-bg) !important; }
+  .enterprise-shell .enterprise-main :is([class~="text-[#059669]"], [class~="text-[#16A34A]"], .text-green-500, .text-green-600, .text-green-700, .text-green-800, .text-emerald-500, .text-emerald-600, .text-emerald-700, .text-emerald-800, .text-teal-600, .text-teal-700) { color: var(--pilot-positive) !important; }
+  .enterprise-shell .enterprise-main :is(.ec-badge-success, .ec-badge-approved) { background: var(--pilot-positive-bg) !important; color: var(--pilot-positive) !important; border-color: var(--pilot-border); }
+  .enterprise-shell .enterprise-main :is(.ec-badge-draft, .ec-badge-submitted) { background: var(--pilot-blue-soft) !important; color: var(--pilot-blue) !important; border-color: var(--pilot-border); }
+  .enterprise-shell .enterprise-main :is(.ec-badge-pending, .ec-badge-warning) { background: var(--pilot-warning-bg) !important; color: var(--pilot-warning) !important; border-color: var(--pilot-border); }
+  .enterprise-shell .enterprise-main :is(.ec-badge-reverted, .ec-badge-danger) { background: var(--pilot-danger-bg) !important; color: var(--pilot-danger) !important; border-color: var(--pilot-border); }
+  .enterprise-shell .enterprise-main :is(.bg-orange-50, .bg-orange-100, .bg-amber-50, .bg-amber-100, .bg-yellow-50, .bg-yellow-100) { background: var(--pilot-warning-bg) !important; }
+  .enterprise-shell .enterprise-main :is(.text-orange-600, .text-orange-700, .text-orange-800, .text-amber-500, .text-amber-600, .text-amber-700, .text-amber-800, .text-yellow-700) { color: var(--pilot-warning) !important; }
+  .enterprise-shell .enterprise-main :is(.bg-red-50, .bg-red-100) { background: var(--pilot-danger-bg) !important; }
+  .enterprise-shell .enterprise-main :is(.text-red-500, .text-red-600, .text-red-700, .text-red-800, .ec-error-text, [class~="text-[#EF4444]"], [class~="text-[#DC2626]"]) { color: var(--pilot-danger) !important; }
+  .enterprise-shell .enterprise-main :is(button, a, span):is(.bg-green-600, .bg-emerald-600, .bg-teal-600) { background: #17603d !important; }
+  .enterprise-shell .enterprise-main :is(button, a, span):is(.bg-amber-500, .bg-orange-500, .bg-amber-600, .bg-orange-600) { background: #805400 !important; }
+  .enterprise-shell .enterprise-main :is(button, a, span):is(.bg-purple-600, .bg-violet-600, .bg-pink-600, .bg-indigo-600) { background: var(--pilot-primary) !important; }
+  .enterprise-shell .enterprise-main :is(.border-slate-200, .border-slate-300, .border-gray-200, .border-gray-300, .border-blue-200, .border-indigo-200, .border-purple-200, .border-emerald-200, .border-amber-200) { border-color: var(--pilot-border) !important; }
+  .enterprise-shell .enterprise-main :is(.ec-card, .bi-panel, .bi-hero) { border-radius: 10px; }
+  .enterprise-shell .enterprise-main .ec-card-header { padding: 16px 20px; border-color: var(--pilot-border); gap: 12px; }
+  .enterprise-shell .enterprise-main :is(.ec-card-title, .bi-title, .bi-section-label) { color: var(--pilot-text) !important; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .enterprise-shell .enterprise-main .ec-card-body { padding: 20px; }
+  .enterprise-shell .enterprise-main :is(.ec-label, label) { color: var(--pilot-secondary); font-size: 13px; line-height: 1.5; }
+  .enterprise-shell .enterprise-main :is(.ec-badge, .rounded-full.text-xs) { font-size: 12px; font-weight: 500; line-height: 1.5; }
+  .enterprise-shell .enterprise-main :is(.text-xs, [class~="text-[10px]"], [class~="text-[11px]"]) { font-size: 12px; }
+
+  /* Predictable controls and compact, readable tables. */
+  .enterprise-shell .enterprise-main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { min-height: 40px; max-width: 100%; font-size: 14px; color: var(--pilot-text) !important; background-color: var(--pilot-surface) !important; border-color: var(--pilot-control); border-radius: 8px; }
+  .enterprise-shell .enterprise-main textarea { min-height: 96px; }
+  .enterprise-shell .enterprise-main :is(input, textarea)::placeholder { color: var(--pilot-muted); opacity: 1; }
+  .enterprise-shell .enterprise-main :is(input, select, textarea):disabled { color: var(--pilot-muted) !important; background: var(--pilot-raised) !important; }
+  .enterprise-shell .enterprise-main button { min-height: 36px; font-size: 13px; font-weight: 500; transition-property: color, background-color, border-color, opacity; }
+  .enterprise-shell .enterprise-main button:has(> svg:only-child) { min-width: 36px; }
+  .enterprise-shell .enterprise-main :is(.ec-btn, .ec-btn-primary, .ec-btn-outline, .ec-btn-ghost, .ec-btn-danger, .ec-btn-success, .ec-btn-warning) { border-radius: 8px; min-height: 40px; }
+  .enterprise-shell .enterprise-main .ec-btn-primary { background: var(--pilot-primary) !important; color: white !important; }
+  .enterprise-shell .enterprise-main :is(.ec-btn-outline, .ec-btn-ghost) { background: var(--pilot-surface) !important; color: var(--pilot-secondary) !important; border-color: var(--pilot-control); }
+  .enterprise-shell .enterprise-main :is(.ec-btn-outline, .ec-btn-ghost):hover { background: var(--pilot-raised) !important; color: var(--pilot-text) !important; }
+  .enterprise-shell .enterprise-main .ec-btn-danger { color: white !important; background: #b42332 !important; }
+  .enterprise-shell .enterprise-main .ec-btn-success { color: white !important; background: #17603d !important; }
+  .enterprise-shell .enterprise-main .ec-btn-warning { color: white !important; background: #805400 !important; }
+  .enterprise-shell .enterprise-main table { width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .enterprise-shell .enterprise-main table th { padding: 12px 16px; background: var(--pilot-raised) !important; color: var(--pilot-secondary) !important; font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; border-color: var(--pilot-border); }
+  .enterprise-shell .enterprise-main table td { padding: 12px 16px; border-color: var(--pilot-border); }
+  .enterprise-shell .enterprise-main table tbody tr { border-color: var(--pilot-border); }
+  .enterprise-shell .enterprise-main table tbody tr:hover { background: var(--pilot-raised) !important; }
+  .enterprise-shell .enterprise-main :is(.bi-hero-title, .bi-metric-value) { color: var(--pilot-text) !important; }
+  .enterprise-shell .enterprise-main :is(.bi-hero-role, .bi-pipe-label-current) { color: var(--pilot-blue) !important; }
+  .enterprise-shell .enterprise-main :is(.bi-metric-label, .bi-pipe-label, .bi-pipe-sub) { color: var(--pilot-secondary) !important; }
+
+  /* Role dashboards: compact actions, one KPI ledger and connected stages. */
+  .enterprise-main [data-testid="quick-actions"] > div { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .enterprise-shell .enterprise-main .quick-action-card { min-height: 64px; padding: 12px 16px; border: 1px solid var(--pilot-border); background: var(--pilot-surface) !important; box-shadow: none; transform: none; }
+  .enterprise-shell .enterprise-main .quick-action-card > div:first-child { background: none; width: 28px; height: 28px; }
+  .enterprise-shell .enterprise-main .quick-action-card > div:first-child svg { color: var(--pilot-blue); stroke-width: 1.75; }
+  .enterprise-shell .enterprise-main .quick-action-card > div:last-child { color: var(--pilot-muted); background: none; width: 20px; height: 20px; }
+  .enterprise-shell .enterprise-main .quick-action-card .quick-action-title { color: var(--pilot-text) !important; font-size: 14px; font-weight: 500; white-space: normal; }
+  .enterprise-shell .enterprise-main .quick-action-card .quick-action-desc { color: var(--pilot-secondary) !important; font-size: 12px; white-space: normal; }
+  .enterprise-shell .enterprise-main .quick-action-card:first-child { background: var(--pilot-primary) !important; border-color: var(--pilot-primary); }
+  .enterprise-shell .enterprise-main .quick-action-card:first-child :is(p, svg) { color: white !important; }
+  .enterprise-main [data-testid="operational-overview"] > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; background: var(--pilot-surface); border-radius: 10px; padding: 16px 0; }
+  .enterprise-shell .enterprise-main [data-testid="dashboard-shell"] [data-testid="dashboard-metric-card"] { align-items: flex-start; justify-content: flex-end; min-height: 96px; padding: 16px 20px; text-align: left; background: transparent !important; border: 0; border-radius: 0; box-shadow: none !important; filter: none !important; transform: none; }
+  .enterprise-main [data-testid="dashboard-metric-card"] + [data-testid="dashboard-metric-card"] { border-left: 1px solid var(--pilot-border); }
+  .enterprise-main [data-testid="dashboard-metric-card"] > span { display: none; }
+  .enterprise-main [data-testid="dashboard-metric-card"] > div { position: absolute; right: 12px; top: 8px; width: 18px; height: 18px; background: none; }
+  .enterprise-main [data-testid="dashboard-metric-card"] svg { color: var(--pilot-muted); height: 16px; width: 16px; stroke-width: 1.75; }
+  .enterprise-shell .enterprise-main [data-testid="dashboard-metric-card"] p:first-of-type { color: var(--pilot-text) !important; font-size: 28px; font-weight: 500; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+  .enterprise-shell .enterprise-main [data-testid="dashboard-metric-card"] p:last-of-type { color: var(--pilot-secondary) !important; font-size: 12px; font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: 8px; }
+  .enterprise-shell .enterprise-main .bi-panel > div.text-center { display: flex; justify-content: flex-start; align-items: center; gap: 12px; text-align: left; padding: 20px; }
+  .enterprise-main .bi-panel > div.text-center svg { margin: 0; color: var(--pilot-positive); }
+  .enterprise-main .enterprise-approval { padding: 4px 0 16px; border-bottom: 1px solid var(--pilot-border); }
+  .enterprise-approval-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .enterprise-view-link { color: var(--pilot-blue); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .enterprise-view-link:hover { text-decoration: underline; }
+  .enterprise-pipeline-scroll { overflow-x: auto; padding: 4px; margin-inline: -4px; }
+  .enterprise-pipeline { display: grid; grid-template-columns: repeat(var(--pipeline-stages), minmax(100px, 1fr)); padding: 0; margin: 0; list-style: none; }
+  .enterprise-pipeline li { position: relative; min-width: 0; }
+  .enterprise-pipeline li:not(:last-child)::after { content: ''; position: absolute; top: 28px; left: 50%; width: 100%; height: 1px; background: var(--pilot-control); opacity: .6; }
+  .enterprise-shell .enterprise-main .enterprise-stage { display: flex; position: relative; z-index: 1; flex-direction: column; align-items: center; text-align: center; gap: 0; min-height: 148px; padding: 12px 4px 8px; border: 0; border-radius: 8px; box-shadow: none; transform: none; background: none; }
+  .enterprise-stage:hover { background: var(--pilot-raised) !important; }
+  .enterprise-stage-node { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; border: 1px solid var(--pilot-control); border-radius: 50%; color: var(--pilot-muted); background: var(--pilot-canvas); }
+  .enterprise-shell .enterprise-main .enterprise-stage .workflow-stage-label { font-size: 13px; font-weight: 500; color: var(--pilot-text) !important; letter-spacing: 0; text-transform: none; }
+  .enterprise-shell .enterprise-main .enterprise-stage .workflow-stage-subtitle { font-size: 12px; color: var(--pilot-secondary) !important; min-height: 36px; max-width: 128px; padding-top: 4px; }
+  .enterprise-shell .enterprise-main .enterprise-stage .workflow-stage-count { font-size: 24px; font-weight: 500; color: var(--pilot-text) !important; font-variant-numeric: tabular-nums; }
+  .enterprise-stage-state { font-size: 12px; color: var(--pilot-secondary); margin-top: 8px; min-height: 18px; }
+  .enterprise-pipeline [data-occupied] .enterprise-stage-node { color: var(--pilot-warning); background: var(--pilot-warning-bg); border-color: var(--pilot-warning); }
+  .enterprise-pipeline [data-own-role] .enterprise-stage-node { color: white; background: var(--pilot-primary); border-color: var(--pilot-primary); box-shadow: 0 0 0 4px var(--pilot-blue-soft); }
+  .enterprise-pipeline [data-own-role] .enterprise-stage-state { color: var(--pilot-blue); font-weight: 500; }
+
+  .enterprise-shell .enterprise-main [data-testid="workflow-progress"] { background: var(--pilot-surface) !important; border-color: var(--pilot-border) !important; border-radius: 10px; padding: 20px; }
+  .enterprise-shell .enterprise-main [data-testid="workflow-progress"] h3 { color: var(--pilot-text) !important; font-size: 15px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+  .enterprise-shell .enterprise-main [data-testid^="phase-active-"] { background: var(--pilot-surface) !important; border-color: var(--pilot-border) !important; }
+  .enterprise-shell .enterprise-main [data-testid^="phase-active-"] button { min-width: 112px; padding-bottom: 12px; }
+  .enterprise-shell .enterprise-main [data-testid^="phase-active-"] button > p { font-size: 12px; line-height: 1.4; max-width: 128px; margin-top: 8px; }
+  .enterprise-shell .enterprise-main [data-testid^="phase-active-"] button > p + p { color: var(--pilot-secondary) !important; margin-top: 4px; }
+  .enterprise-shell .enterprise-main [data-testid^="phase-active-"] button > span { font-size: 12px; text-transform: none; letter-spacing: 0; }
+  .enterprise-shell .enterprise-main [data-testid^="phase-active-"] button > div.rounded-full { box-shadow: none; background: var(--pilot-surface); border-color: var(--pilot-control); }
+  .enterprise-shell .enterprise-main [data-testid^="phase-active-"] button[data-current="true"] > div.rounded-full,
+  .enterprise-shell .enterprise-main [data-testid^="phase-active-"] button > div.rounded-full:has(svg) { background: var(--pilot-primary); border-color: var(--pilot-primary); color: white; }
+  .enterprise-shell .enterprise-main [data-testid="workflow-progress"] > p:last-child { font-size: 12px; color: var(--pilot-secondary); }
+
+  /* Login belongs to the same civic identity; keep existing authentication and
+     DEV/UAT account controls, with no decorative artwork or gradient layers. */
+  .enterprise-login { color-scheme: light; background: var(--pilot-canvas); color: var(--pilot-text); }
+  html.dark .enterprise-login { color-scheme: dark; }
+  .enterprise-login-header { background: #122b49; color: #e7eef9; border-bottom: 1px solid #3d5573; }
+  .enterprise-login .enterprise-login-header :is(p, span) { color: #e7eef9 !important; }
+  .enterprise-login-header img { padding: 3px; background: white; border-radius: 4px; }
+  .enterprise-login-card { background: var(--pilot-surface); border-color: var(--pilot-border); box-shadow: 0 4px 16px rgb(15 23 42 / .04); }
+  .enterprise-login-rule { height: 4px; background: var(--pilot-primary); }
+  .enterprise-login-card > div.text-center { padding-top: 24px; padding-bottom: 20px; }
+  .enterprise-login-card > div.text-center img { margin-inline: auto; background: white; border-radius: 8px; padding: 6px; }
+  .enterprise-login h2 { font-size: 22px; font-weight: 600; color: var(--pilot-text) !important; }
+  .enterprise-login :is(.ec-label, [class~="text-[#475569]"], [class~="text-[#94A3B8]"], [class~="text-[#CBD5E1]"]) { color: var(--pilot-secondary) !important; font-size: 12px; }
+  .enterprise-login :is([class~="text-[#0F172A]"], [class~="text-[#1E293B]"]) { color: var(--pilot-text) !important; }
+  .enterprise-login :is(.ec-error-text, [class~="text-[#DC2626]"], [class~="text-[#EF4444]"]) { color: var(--pilot-danger) !important; }
+  .enterprise-login input { background: var(--pilot-surface); color: var(--pilot-text); border-color: var(--pilot-control); font-size: 16px; border-radius: 8px; }
+  .enterprise-login input::placeholder { color: var(--pilot-muted); }
+  .enterprise-login .ec-btn-primary { background: var(--pilot-primary) !important; color: white !important; box-shadow: none; transform: none; font-weight: 500; }
+  .enterprise-login .ec-btn-primary:hover { background: #1e40af !important; }
+  .enterprise-login .max-w-\[440px\] > div:last-child:not(.enterprise-login-card) { border-color: var(--pilot-border); background: var(--pilot-surface); }
+  .enterprise-login .max-w-\[440px\] > div:last-child:not(.enterprise-login-card) button { font-size: 12px; min-height: 32px; color: var(--pilot-blue); }
+  .enterprise-login [class~="border-[#CBD5E1]"] { border-color: var(--pilot-border); }
+  .enterprise-login [class~="border-[#CBD5E1]"].overflow-hidden { background: var(--pilot-surface); }
+  .enterprise-login [class~="bg-[#F1F5F9]"] { background: var(--pilot-raised); }
+  .enterprise-login :is(button, input):focus-visible { outline: 2px solid var(--pilot-blue); outline-offset: 3px; }
+  @media (max-width: 1100px) {
+    .enterprise-pipeline { grid-template-columns: 1fr; }
+    .enterprise-pipeline li:not(:last-child)::after { left: 16px; top: 28px; width: 1px; height: 100%; }
+    .enterprise-shell .enterprise-main .enterprise-stage { display: grid; grid-template-columns: 32px minmax(0, 1fr) 64px; column-gap: 16px; padding: 12px 0; min-height: 64px; text-align: left; }
+    .enterprise-stage-node { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+    .enterprise-stage .workflow-stage-label { grid-column: 2; grid-row: 1; }
+    .enterprise-shell .enterprise-main .enterprise-stage .workflow-stage-subtitle { grid-column: 2; grid-row: 2; padding-top: 2px; min-height: 0; max-width: none; }
+    .enterprise-stage .workflow-stage-count { grid-column: 3; grid-row: 1 / span 3; text-align: right; padding-right: 8px; }
+    .enterprise-stage-state { grid-column: 2; grid-row: 3; margin-top: 4px; }
+    .enterprise-stage-state:empty { display: none; }
+  }
+  @media (max-width: 767px) {
+    .app-shell.pilot-shell.enterprise-shell .app-header { height: 60px; padding-inline: 12px; }
+    .enterprise-shell .enterprise-main { padding: 20px 16px; }
+    .enterprise-shell .enterprise-main :is(h1, .ec-page-title) { font-size: 22px; }
+    .enterprise-main > div > .flex { flex-wrap: wrap; gap: 12px; }
+    .enterprise-main [data-testid="quick-actions"] > div { grid-template-columns: 1fr; gap: 8px; }
+    .enterprise-main [data-testid="operational-overview"] > div { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+    .enterprise-main [data-testid="dashboard-metric-card"]:nth-child(odd) { border-left: 0; }
+    .enterprise-shell .enterprise-main [data-testid="dashboard-metric-card"] { padding: 16px; }
+    .enterprise-shell .enterprise-main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { min-height: 44px; font-size: 16px; }
+    .enterprise-shell .enterprise-main :is(.ec-btn, .ec-btn-primary, .ec-btn-outline, .ec-btn-danger, .ec-btn-success, .ec-btn-warning) { min-height: 44px; }
+    .enterprise-shell .enterprise-main .ec-card-body { padding: 16px; }
+    .enterprise-shell .enterprise-main .ec-card-header { padding: 16px; }
+    .enterprise-login-header { gap: 12px; padding-inline: 16px; }
+    .enterprise-login-header img { flex-shrink: 0; }
+    .enterprise-login-header p { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.enterprise-shell, .enterprise-login) *, :is(.enterprise-shell, .enterprise-login) *::before, :is(.enterprise-shell, .enterprise-login) *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "key": "telangana-tender",
+    "requested": "https://tender.telangana.gov.in/",
+    "url": "https://tender.telangana.gov.in/login.html",
+    "status": 200,
+    "title": "Telangana State eProcurement Portal",
+    "textLength": 4618
+  },
+  {
+    "key": "telangana-home",
+    "requested": "https://eprocurement.telangana.gov.in/",
+    "url": "https://eprocurement.telangana.gov.in/",
+    "status": 200,
+    "title": ":: Telangana eProcurement Portal ::",
+    "textLength": 2550
+  },
+  {
+    "key": "telangana-downloads",
+    "requested": "https://eprocurement.telangana.gov.in/downloads.html",
+    "url": "https://eprocurement.telangana.gov.in/downloads.html",
+    "status": 200,
+    "title": ":: Telangana eProcurement Portal ::",
+    "textLength": 1331
+  },
+  {
+    "key": "telangana-contractors-faq",
+    "requested": "https://eprocurement.telangana.gov.in/contractors-faqs.html",
+    "url": "https://eprocurement.telangana.gov.in/contractors-faqs.html",
+    "status": 200,
+    "title": ":: Telangana eProcurement Portal ::",
+    "textLength": 9853
+  },
+  {
+    "key": "telangana-departments-faq",
+    "requested": "https://eprocurement.telangana.gov.in/departments-faqs.html",
+    "url": "https://eprocurement.telangana.gov.in/departments-faqs.html",
+    "status": 200,
+    "title": ":: Telangana eProcurement Portal ::",
+    "textLength": 6808
+  },
+  {
+    "key": "openprocurement-org",
+    "requested": "https://github.com/openprocurement",
+    "url": "https://github.com/openprocurement",
+    "status": 200,
+    "title": "Open Procurement · GitHub",
+    "textLength": 1979
+  },
+  {
+    "key": "openprocurement-api",
+    "requested": "https://github.com/openprocurement/openprocurement.api",
+    "url": "https://github.com/openprocurement/openprocurement.api",
+    "status": 200,
+    "title": "GitHub - openprocurement/openprocurement.api: API interface to OpenProcurement database · GitHub",
+    "textLength": 2461
+  },
+  {
+    "key": "openprocurement-robot",
+    "requested": "https://github.com/openprocurement/robot_tests",
+    "url": "https://github.com/openprocurement/robot_tests",
+    "status": 200,
+    "title": "GitHub - openprocurement/robot_tests: Automated testing solution for OpenProcurement-based systems · GitHub",
+    "textLength": 1778
+  }
+]

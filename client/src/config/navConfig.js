@@ -1,14 +1,17 @@
+import { practiceUI } from '../utils/deployment'
 import {
   LayoutDashboard, FileEdit, FileText, Bell, Briefcase, Building2,
   Hammer, DollarSign, BarChart3, CheckSquare, FileSpreadsheet, LogOut,
   Users, ScrollText, Ruler, Trash2, ShieldCheck
 } from 'lucide-react'
+import { hasPermission } from '../utils/permissions'
 
 export const DRAWER_WIDTH = 260
 export const DRAWER_RAIL_WIDTH = 72
 export const DRAWER_TRANSITION = 280
 
 export const navItems = [
+  ...(practiceUI ? [{ label: 'Procurement', path: '/procurement-lab/contracts', icon: Briefcase, group: 'workflow', roles: ['TenderOfficer', 'DirectorOfAdministration', 'SiteEngineer'] }] : []),
   { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard, group: 'main', roles: ['SoRAdmin', 'Manager', 'DGM', 'GM', 'CGM', 'TenderOfficer', 'SiteEngineer', 'BillingOfficer', 'Administrator', 'DOP', 'ED', 'MD', 'FinanceClerk', 'FinanceManager', 'FinanceHead', 'DirectorOfAdministration'] },
   { label: 'Estimates', path: '/estimates', icon: FileText, group: 'main', roles: ['SoRAdmin', 'DGM', 'GM', 'Administrator'] },
   { label: 'Prepare Estimate', path: '/estimates/new', icon: FileEdit, group: 'main', roles: ['Manager'] },
@@ -22,7 +25,7 @@ export const navItems = [
   { label: 'Measurement Book', path: '/measurements', icon: Ruler, group: 'workflow', roles: ['SiteEngineer', 'BillingOfficer', 'Manager', 'DGM', 'GM'] },
   { label: 'Billing', path: '/billing', icon: DollarSign, group: 'workflow', roles: ['BillingOfficer', 'Manager', 'DGM', 'GM'] },
   { label: 'Finance', path: '/finance', icon: DollarSign, group: 'workflow', roles: ['FinanceClerk', 'FinanceManager', 'FinanceHead'] },
-  { label: 'Reports', path: '/reports', icon: BarChart3, group: 'workflow', roles: ['SoRAdmin', 'Manager', 'DGM', 'GM', 'Administrator'] },
+  { label: 'Reports', path: '/reports', icon: BarChart3, group: 'workflow', permission: 'reports.view' },
   { label: 'Item Master', path: '/items', icon: FileSpreadsheet, group: 'admin', roles: ['SoRAdmin'] },
   { label: 'Role & Permissions', path: '/roles', icon: ShieldCheck, group: 'admin', roles: ['SoRAdmin'] },
   { label: 'User Management', path: '/users', icon: Users, group: 'admin', roles: ['Administrator', 'SoRAdmin'] },
@@ -58,8 +61,8 @@ export const roleLabel = (d) => {
   }
 }
 
-export const getVisibleNavItems = (designation) =>
-  navItems.filter(item => item.roles.includes(designation))
+export const getVisibleNavItems = (designation, permissionUser) =>
+  navItems.filter(item => item.permission ? hasPermission(permissionUser, item.permission) : item.roles.includes(designation))
 
 export const getRouteRoles = (path) =>
   navItems.find(i => i.path === path)?.roles

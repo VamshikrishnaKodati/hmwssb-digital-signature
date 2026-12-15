@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
-const EID_FILE = path.join(__dirname, 't2-eid.json');
+const EID_FILE = path.join(process.env.HMWSSB_E2E_FIXTURE_DIR || __dirname, 't2-eid.json');
 
 function getEid() {
   try {

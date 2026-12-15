@@ -333,7 +333,8 @@ exports.getBilling = async (req, res, next) => {
     const sla = await getSlaStatus('Billing', billId);
     const financialSummary = await getFinancialSummary(billId);
 
-    res.json({ bill, items, documents, history, audit, sla, financialSummary });
+    const practice=(await db.query(`SELECT 1 FROM "Tender" t WHERE t."EstimateID"=$1 AND to_jsonb(t)->>'ProcurementChannel'='PRACTICE'`,[bill.EstimateID])).rows.length>0;
+    res.json({ bill:{...bill,IsPractice:practice}, items, documents, history, audit, sla, financialSummary });
   } catch (err) { next(err); }
 };
 

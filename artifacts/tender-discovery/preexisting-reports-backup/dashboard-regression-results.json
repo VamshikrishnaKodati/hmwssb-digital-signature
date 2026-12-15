@@ -1,0 +1,15 @@
+{
+  "database": "hmwssb_reports_test_18608_1796645637778",
+  "isolated": true,
+  "externalEmail": false,
+  "results": {
+    "browser": {
+      "exitCode": 0,
+      "summary": [
+        "  ok 23 tests\\e2e\\13-reports-access.spec.js:69:1 › failed profile verification never trusts stored report grants (1.4s)",
+        "  31 passed (1.5m)"
+      ]
+    }
+  },
+  "cleanedUp": true
+}

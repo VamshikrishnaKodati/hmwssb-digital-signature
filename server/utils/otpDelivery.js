@@ -2,13 +2,10 @@ const db = require('../config/db');
 const { sendMail } = require('./mailer');
 const { hashOtp } = require('./otp');
 
-// Production always uses the registered address. In development, individual
-// accounts may opt out of the shared testing inbox without rerouting others.
-function resolveOtpRecipient(registeredEmail, userId) {
-  const useRegistered = (process.env.OTP_REGISTERED_EMAIL_USER_IDS || '')
-    .split(',').map(id => id.trim()).includes(String(userId));
-  if (process.env.NODE_ENV === 'production' || useRegistered) return registeredEmail;
-  return process.env.MAIL_DEV_RECIPIENT || registeredEmail;
+// Verification must follow the current account address in every environment.
+// Legacy development inbox overrides must never reroute a user's OTP.
+function resolveOtpRecipient(registeredEmail) {
+  return typeof registeredEmail === 'string' ? registeredEmail.trim() || null : null;
 }
 
 // A generated challenge is not a delivered challenge. Failed delivery must not

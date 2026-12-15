@@ -1,0 +1,4302 @@
+[
+  {
+    "path": "client/src/components/ReportPermissionGate.jsx",
+    "lines": 10,
+    "sha256": "cef85dc3f5922eda02141131628152d19963e65cd9ee379e06d51bfe0f7a4e9a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/reports/AnalyticsChart.jsx",
+    "lines": 42,
+    "sha256": "c8a7d2f631e94d4daf3de7b6aab7f55e32405216251b1c6895d57e9fb7f02e6b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/styles/reports-analytics.css",
+    "lines": 176,
+    "sha256": "4b8f27f69959cc509d14d38ed05122cb8a5e11f1bca4820f1e82170b545f4e88",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/ANALYTICS_API.md",
+    "lines": 54,
+    "sha256": "955a9ae2586537160557f9e6718965796e5c70ad056a8799a79b9f4740f82052",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/ANALYTICS_IMPLEMENTATION_CHECKLIST.md",
+    "lines": 15,
+    "sha256": "2447169ce3411b3f427c79ce9d79c0cee8204391dc6f3950c23c11bab857cc37",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/ANALYTICS_METRIC_DEFINITIONS.md",
+    "lines": 54,
+    "sha256": "47b19799547599d39565f612361e2d68ff84d4f02f954ac04c06c3209a38ec57",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/ANALYTICS_PRODUCTION_READINESS.md",
+    "lines": 41,
+    "sha256": "6f3209ed196c444a895380b6e0818f1b5dec3317ea94058eab60a89c7070b778",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/ANALYTICS_RECONCILIATION.md",
+    "lines": 33,
+    "sha256": "596e9394c734186ba0570d07c256ad4a7371fa71fe356f155bdfc3a17b32d979",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/ANALYTICS_SECURITY_MATRIX.md",
+    "lines": 39,
+    "sha256": "44276816f8f556c743021b21d336d2aa9de08e83d3a8e97970b74666050a1858",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/ANALYTICS_VISUAL_AUDIT.md",
+    "lines": 46,
+    "sha256": "c087360e65c03d0fb62fad013005c56e286a1363bfe8bf9f4e5ef085b73b47da",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/analyticsController.js",
+    "lines": 195,
+    "sha256": "ed700b5ba3af037c8d7132542f6ac35bdb4de802e1ae72316ee0e3aad88d4690",
+    "exports": [
+      "summary",
+      "records",
+      "options",
+      "recordsFor"
+    ],
+    "tables": [
+      "Abstract",
+      "Agency",
+      "BillWorkflow",
+      "Billing",
+      "BillingPayments",
+      "Circles",
+      "Divisions",
+      "EstimateHeader",
+      "FinanceWorkflow",
+      "MeasurementBook",
+      "Regions",
+      "SlaDefinition",
+      "Tender",
+      "Users",
+      "Versions",
+      "Wards",
+      "WorkProgress",
+      "Workflow",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/middleware/reportAccess.js",
+    "lines": 39,
+    "sha256": "c7d5f41d9a67a2edaf4a8ec8bd6803b559263f56fa661d8bd4667353cf174247",
+    "exports": [],
+    "tables": [
+      "Permission",
+      "Role",
+      "RolePermission",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/analytics-metrics.test.js",
+    "lines": 51,
+    "sha256": "fcb33da69416d0ccec4738eef11c02ff6a62d4d4cc117950c1226c41e42fd9fe",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/browser-fixtures.cjs",
+    "lines": 63,
+    "sha256": "598e0f68dae81e88d6aebc9204e73bd4b6f2dc854824e21b541ca769dfffbed9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/isolated-mailer.cjs",
+    "lines": 4,
+    "sha256": "318504f559acc95d9b557160bad071c503efa3ecee281e7264462ca1fc3a30f5",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/reconcile-analytics.cjs",
+    "lines": 45,
+    "sha256": "9d6f31c1581ace10535d9fd88fc810a6cf9a3c6605e9124ca41b6c8b9b0b110f",
+    "exports": [],
+    "tables": [
+      "Abstract",
+      "EstimateHeader",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/reports-security.test.js",
+    "lines": 317,
+    "sha256": "f4c4cc1a21220d89f610a95f5726d490b10b2497e0852af65ee4656ab02ec4f0",
+    "exports": [],
+    "tables": [
+      "Abstract",
+      "Agency",
+      "Billing",
+      "BillingPayments",
+      "Circles",
+      "EstimateDetails",
+      "EstimateHeader",
+      "FinanceWorkflow",
+      "ManagerCircleAssignment",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "Tender",
+      "Users",
+      "WorkProgress",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/run-isolated-regression.cjs",
+    "lines": 116,
+    "sha256": "c8c3e9e559832626833bf8862ae53caa26642ae84c11616d61855e80a9fb8c9b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/analyticsMetrics.js",
+    "lines": 86,
+    "sha256": "36acab25bf9f84aea4df428fe7344bc62a959044f5c90316af38b37e9d95e28b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/reportFilters.js",
+    "lines": 23,
+    "sha256": "c4dd9181d12d5b3cf258c320f8c008110ec9d4b33b23c7104c77350e237465ad",
+    "exports": [],
+    "tables": [
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/13-reports-access.spec.js",
+    "lines": 106,
+    "sha256": "fcd7b8b6b506aefddd16326ab560b938302e7d2e78c9fc04385e2937b9550787",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": ".dockerignore",
+    "lines": 23,
+    "sha256": "3295728975ba886621e4182a029cf91be46b52a5473f4a9799fbdd6b888a09d9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": ".env.example",
+    "lines": 48,
+    "sha256": "5cde16d23e0886a2942693588c2bf2a4ab95ae16ce2ff34fa217461a579e3a70",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "lines": 120,
+    "sha256": "f6ad449fd787c42fed2e2f532b7d7d9293e89947f0f4f8892e8b4d0686f0b005",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": ".gitignore",
+    "lines": 57,
+    "sha256": "c2931d8e3158fa7e31a47cebbc9bcc91e44ab81e30d8c98d9aad3f058ebac165",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "AGENTS.md",
+    "lines": 30,
+    "sha256": "3d3b0fce9a4ba5adf092426f8d603ff0b7a9d428f17d1040ae4dd1532f247e6e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "CLAUDE.md",
+    "lines": 30,
+    "sha256": "3d3b0fce9a4ba5adf092426f8d603ff0b7a9d428f17d1040ae4dd1532f247e6e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "IMPLEMENTATION_PLAN.md",
+    "lines": 824,
+    "sha256": "2e8da412992332906c93ae5e57eb085e5b966ab5165bc60712597c41abd97487",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "README.md",
+    "lines": 166,
+    "sha256": "3558f45529c6033b9ccae42eec2ea9505d24f8823035c73004b0b0470d90a933",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "TODO.md",
+    "lines": 38,
+    "sha256": "d3f99d70066162d7febc4ea0743cea0032381697961250ac7855179879f29814",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/.dockerignore",
+    "lines": 30,
+    "sha256": "a237670acd4fa7f4b9a67c7a346290a525a264f8cce0b27b18968080e3c3e5a2",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/.gitignore",
+    "lines": 24,
+    "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/.oxlintrc.json",
+    "lines": 9,
+    "sha256": "b6a3eca13e95df72f27796ef9308d803b070d4f53aaceadc8cf68e492477b174",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/Dockerfile",
+    "lines": 33,
+    "sha256": "64a338f7cde923d2ea632791857ab5788806803e3628321b0518e89042b9d9f0",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/README.md",
+    "lines": 16,
+    "sha256": "1f8fa46483b514305f44e34a47e85e88428c3a667c9494e1583628ef18d7bc79",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/index.html",
+    "lines": 24,
+    "sha256": "269d5135740ccc59941e6c4a5b35fb67e4307b6cb80d44e0f22e72b1db912e3f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/nginx.conf",
+    "lines": 26,
+    "sha256": "a6cb47ed386cf7f45a492319a23d341f4c6d9241c0327130b5e30ca9d648e95c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/package.json",
+    "lines": 30,
+    "sha256": "c2d63236f225c8f3b670a4c92017b7e59b6e0a7a25eca588b01cc61504407579",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/postcss.config.js",
+    "lines": 6,
+    "sha256": "374f669f08b18e67d0a7264fa45b71228017e604fe7f6db8a5c1bd5ba27e5c98",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/App.jsx",
+    "lines": 136,
+    "sha256": "e00ca8bfe859c081294a9556beab1abe25e0d1fd6d9f67dc2708d9f4aba0a8aa",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/assets/logo/hmwssb-logo.svg",
+    "lines": 3,
+    "sha256": "b69cba1ac0e6f1c143f6d584f99bc65686ab8c15fc13342e6d787422907abc52",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/ActionFan.jsx",
+    "lines": 109,
+    "sha256": "72fa5107868578437c8d20ec940c254096feb827a46639247b6fdfd720c10551",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/Breadcrumb.jsx",
+    "lines": 34,
+    "sha256": "7f7ab510eae7fb1b51a6cde876ca3cbc2f9dc8dd9e5d87ca31c38700ed2e9a18",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/EstimateRowActions.jsx",
+    "lines": 19,
+    "sha256": "8d20215cb700d125b5985967178aa4a151f2fc611e9b4cb21d2b5f599a63bb91",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/Layout.jsx",
+    "lines": 284,
+    "sha256": "71efb4fa14b8833fa60b6849197768837f0aee008fd803229605b17eaf00ad89",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/notifications/unread-count"
+    ]
+  },
+  {
+    "path": "client/src/components/Logo.jsx",
+    "lines": 53,
+    "sha256": "4d0dda50a64f602e71c7fd5fc0143b0e00bc874c875412794dd8b77b5ae89a8b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/NavigationDrawer.jsx",
+    "lines": 417,
+    "sha256": "3f91afbbf280bd751274d7c2f38c9e245a08e934c66e21507f5b2f4c248e4746",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/NumericInput.jsx",
+    "lines": 32,
+    "sha256": "049f046a2faabe7570cc234e688f47416f6e97e83956e015a5807ccb5ff80c58",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/billing/BillFinancialSummary.jsx",
+    "lines": 35,
+    "sha256": "cd002e50c4106579479675473b582245a8765924ba903a2f6a33acec7336d036",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/billing/BillQuantityReconciliation.jsx",
+    "lines": 64,
+    "sha256": "8f3655f82fdb00007a17eae24600b1810f11eaf7bd541f38f8d7e8c30e2c17c5",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/billing/BillingResponsibilityHero.jsx",
+    "lines": 75,
+    "sha256": "bf5f7a269140d924a703d38b0f207ca1c0c7e61d504ccf2e589b27d347e7a9f6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/billing/BillingWorkflowPipeline.jsx",
+    "lines": 74,
+    "sha256": "9bec0898c6686d024dc82eee6ea2f00ba178efb66550179c03608e9165d30e8b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/billing/OtpModal.jsx",
+    "lines": 180,
+    "sha256": "f3439db176989ad759c05fcf8f40c02e2138553903b92f48f3dc759b70819911",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/billing/SlaProgress.jsx",
+    "lines": 52,
+    "sha256": "61b51faa57b7af0adc221f00aa461cd17ba2cd7c7150792a2b247bbbcf421f70",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/AttentionRequired.jsx",
+    "lines": 41,
+    "sha256": "dabdde25a383c37d6cb3b2b3467031403aa41476fdcb625d87c898f3c1dec58a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/BillingQueueSection.jsx",
+    "lines": 116,
+    "sha256": "8dda8c28ac5c23450dc4cc959061c703e9531557252c52a76d7be008c9027c13",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/EmptyState.jsx",
+    "lines": 11,
+    "sha256": "60793c4db3e670b90e810b189a5e375edb461154934945e7256b1d9641d04b95",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/EstimatePipeline.jsx",
+    "lines": 36,
+    "sha256": "2ad84bdb795eb3701da4ae3c1de87c9fb46b31edf4566ea83d0350a8507d6fd8",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/GenericDashboard.jsx",
+    "lines": 25,
+    "sha256": "1f2686f7b652a6763d697ae59219e55f2052276a861257465c082c61d8760d20",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/ManagerApprovalPipeline.jsx",
+    "lines": 45,
+    "sha256": "eb131106ef707879367a2f82ff841d5133ef7a1bd1e56309a19f463b6e617c42",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/MetricCard.jsx",
+    "lines": 28,
+    "sha256": "df34672459d99737d6746e4c6b77c38191667106ec640d6bafb259463480586b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/QueueTable.jsx",
+    "lines": 49,
+    "sha256": "7938fc5a0a7666f4b4e0ed646cbd07839679aad641eb19c1633e7f7956299545",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/QuickActions.jsx",
+    "lines": 27,
+    "sha256": "71631bb915e5efe20774a245be7b6d245722e0fec6a6a1e50eff81202c1eeb73",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/SectionHeader.jsx",
+    "lines": 11,
+    "sha256": "0dc5d7e562a48f6798b9874f2a4293a98602a33b4032ad523e203668a9ae5803",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/dashboard/utils.js",
+    "lines": 38,
+    "sha256": "96d0dad72ef89f84fb3a3ee5bda6f27fcb484a8319d6586490639ab5c381e9d7",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/estimate/ActionPanel.jsx",
+    "lines": 62,
+    "sha256": "0b8a45c883e679fdaf2839c2e5b6486103e63523c2096d16728729ae80e0755e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/estimate/EstimateDocuments.jsx",
+    "lines": 102,
+    "sha256": "837662c4af92219d48d86c76abf8be5b3a66971a874cf6ac7b150aad3bded873",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/estimate-documents/assign",
+      "/estimate-documents/upload"
+    ]
+  },
+  {
+    "path": "client/src/components/estimate/EstimateItemDialog.jsx",
+    "lines": 320,
+    "sha256": "c56e2cc64d05da88199a523cc21f6bc6b26c0fe1967ce4d747c2e7deb08bfe9c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/estimate/ItemRow.jsx",
+    "lines": 312,
+    "sha256": "f11249f1714e35dbaa6fd6ed38e99126da5f4a484b4cbd71614788b12b341630",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/estimate/ItemSearchDropdown.jsx",
+    "lines": 56,
+    "sha256": "ce063f5f8cbf80c465ad2c03ac221b64864a281dde4df3196d721a406baf0451",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/estimate/WorkProgressPhotos.jsx",
+    "lines": 206,
+    "sha256": "e4b97cfe898cd1f3cc1763aa7065faa2a822678b3bbca8ba8d8600f0dabeb099",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/progress-photos",
+      "/progress-photos/${photo.PhotoID}",
+      "/progress-photos/${photo.PhotoID}/file",
+      "/progress-photos/upload"
+    ]
+  },
+  {
+    "path": "client/src/components/login/DemoAccounts.jsx",
+    "lines": 130,
+    "sha256": "3e1bd440d471173cb7de70999709d314242f506d4efaadf7a33bf496b95ba005",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/login/InputField.jsx",
+    "lines": 40,
+    "sha256": "f3d7f240708fb67811e657a860a99b06347af84d4f5ecc700462cce6fad7abfd",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/login/LoadingButton.jsx",
+    "lines": 16,
+    "sha256": "4c7eb9a82609c356dc95f3e25acb992e4efa43a538206efd5261def4f0e5a988",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/login/PasswordField.jsx",
+    "lines": 50,
+    "sha256": "577617bae3e215db00464edee8c0e08e07d74643f2bf1cd635cfc1bdc384a97d",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/login/ValidationMessage.jsx",
+    "lines": 11,
+    "sha256": "a91ad821e1f4db87f52716fe60e1a5dc2c8a93a29ed2971d51650e1008ea1f2b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/print/CivilEstimatePrint.jsx",
+    "lines": 86,
+    "sha256": "5cd45a04dd47783390defb0c1dd5a407c78047f188a59203c972e78d7e6d3c62",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/print/EstimateDraftPrint.jsx",
+    "lines": 180,
+    "sha256": "d3cdfe250ee37990eff509713807c0eb16ec7e7753aa005cab2a6b4b60b93ab9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/print/GeneralAbstractPrint.jsx",
+    "lines": 112,
+    "sha256": "c4b9b415abaed3ece7f0a94f0f9e7e5fb6251a5c08da1a5e793f0793dcf882fc",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/print/LOADocument.jsx",
+    "lines": 96,
+    "sha256": "8eab2bb3624e55aa1f949e8b40d47ba94035a94e4152303acdae8dea51a0b8dc",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/print/MaterialEstimatePrint.jsx",
+    "lines": 86,
+    "sha256": "a7fb32fadbc4844141445e964310504582a469dfb7ee364be75cab5f19f7f0d4",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/shared/LogoutConfirmationDialog.jsx",
+    "lines": 95,
+    "sha256": "e44700b8ee9bcc622055a4b26424ce9753939dc5bfb9129978fb4e7c05256e5a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/shared/OtpInput.jsx",
+    "lines": 68,
+    "sha256": "7d4e767077de967b64de61ad23e4e3707bad2ca67d9fb313f3baf9a31c58b3be",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/shared/StatusBadge.jsx",
+    "lines": 70,
+    "sha256": "701321d9592dfee9fc17da412eca09914036371c60a88ad8b2facd168e26fc27",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/shared/WorkStagePipeline.jsx",
+    "lines": 151,
+    "sha256": "105089b83596b1152d1b6f434fbdc5b17aa5331a5b95abe6d0a06afe52b3c63a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/shared/WorkflowProgress.jsx",
+    "lines": 234,
+    "sha256": "747594d0c8594a7f480bcd817aeca876ee7ec787daea8b137e52bec9baf9794d",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/shared/WorkflowStepper.jsx",
+    "lines": 158,
+    "sha256": "4e874c4a95b01ec8c177b28bd7904984e0332466f22af37bbcb8eb4c78b0b554",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/tender/TenderDocumentChecklist.jsx",
+    "lines": 86,
+    "sha256": "3ef550618808ce58a0d2d88fa4c0250800e1cf91c9bf3d26a1c2dc9a2410b2d2",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/tender/${tenderId}/documents",
+      "/tender/${tenderId}/documents/${docId}"
+    ]
+  },
+  {
+    "path": "client/src/components/ui/data-table.jsx",
+    "lines": 157,
+    "sha256": "4769ede813165d0c886dc3b503f82cfdc57aac8dfd10fdf87963c1d81e2fb9e4",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/components/ui/table.jsx",
+    "lines": 63,
+    "sha256": "9eeeb35c1081cace0b5bb139d8bc3bebc27c977015475331e744129bae33231d",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/config/navConfig.js",
+    "lines": 71,
+    "sha256": "1518c650c0eacd661a1e7ee3bbce51e074495eab590b1671712b3a819b35765c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/contexts/AuthContext.jsx",
+    "lines": 46,
+    "sha256": "4103a5fae7ba897c3cfa2e8a53af3c5830e3a3232b28cba7e1539b03abc17220",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/auth/login",
+      "/auth/logout"
+    ]
+  },
+  {
+    "path": "client/src/hooks/useNavigation.js",
+    "lines": 88,
+    "sha256": "6077255cb1035dc134f0bd782129df30ce23b4a77529c389616a41dd63bcfea0",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/index.css",
+    "lines": 1851,
+    "sha256": "acdf8b4c3712dd195a623c5e4c7b7ce598211c97a392313a70d8df7bf7a18c05",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/main.jsx",
+    "lines": 19,
+    "sha256": "9984c6fe287f7cb5a6aa94d2b0498d51567744e3d200a348d5729e5c2af2aaf9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/AbstractWorkspace.jsx",
+    "lines": 247,
+    "sha256": "c2a9b2b4b8ce68777f8ffbe3e7c0dfce1ba1fe6c589db47eadf5a07ca225b981",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/estimates/${id}"
+    ]
+  },
+  {
+    "path": "client/src/pages/AdminItems.jsx",
+    "lines": 217,
+    "sha256": "8c57b70f205e506a795b6d889026ba5bbd3a23ecb422fc2f7b2dfabd7cce6d54",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/items",
+      "/items/${editingId}",
+      "/items/${itemId}/rate-history",
+      "/items?search=${search}&active=true"
+    ]
+  },
+  {
+    "path": "client/src/pages/AgencyList.jsx",
+    "lines": 127,
+    "sha256": "360225d9f64465ab47b815a4ae01cce1fab65c80c06e5c2fc49e018ef287c7e4",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/agency",
+      "/agency${estimateId ? ",
+      "/agency/${editId}",
+      "/estimates?status=TenderPublished",
+      "/tender"
+    ]
+  },
+  {
+    "path": "client/src/pages/AuditLogs.jsx",
+    "lines": 81,
+    "sha256": "cf2305cf9fa765366203b2d01566dbb9a4365a840eec2a4845854b836fb3e56a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/audit-logs${eid ? "
+    ]
+  },
+  {
+    "path": "client/src/pages/BillDetail.jsx",
+    "lines": 425,
+    "sha256": "6b4ffbd57bf89381b86f998b4d4325e8c1dd3cab7be9796024284a9cfa158f51",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/billing/${bill.BillID}",
+      "/billing/${bill.BillID}/check",
+      "/billing/${bill.BillID}/documents",
+      "/billing/${bill.BillID}/documents/${docId}",
+      "/billing/${bill.BillID}/return",
+      "/billing/${bill.BillID}/submit",
+      "/billing/${id}"
+    ]
+  },
+  {
+    "path": "client/src/pages/BillingList.jsx",
+    "lines": 281,
+    "sha256": "13e4c1abc619ee37ff955b76eee15d3bd0ae7b9fbb0ef8dd1157c6b74698ec89",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/billing",
+      "/billing${qs ? ",
+      "/billing/${b.BillID}",
+      "/billing/${bid}",
+      "/billing/${editId}",
+      "/billing/preview-items?estimateId=${estId}${excludeId ? ",
+      "/estimates?status=WorkCompleted"
+    ]
+  },
+  {
+    "path": "client/src/pages/Dashboard.jsx",
+    "lines": 50,
+    "sha256": "915895e04622676893f5870401f16cada00e8bf6d273297c478b33ccb43315ab",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/dashboard/stats"
+    ]
+  },
+  {
+    "path": "client/src/pages/DeletedEstimates.jsx",
+    "lines": 391,
+    "sha256": "02b54f83a8053dfc292aecbb5eccfdd184e87456fbf7f725a0ffe6a2ff82eec1",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/deleted-estimates/${item.DeletedEstimateID}",
+      "/deleted-estimates/${restoreTarget.DeletedEstimateID}/restore",
+      "/deleted-estimates/${restoreTarget.DeletedEstimateID}/restore/request-otp",
+      "/deleted-estimates?${params.toString()}"
+    ]
+  },
+  {
+    "path": "client/src/pages/EstimateDetail.jsx",
+    "lines": 2149,
+    "sha256": "7edf787bbf6558ebfe7e42f563b820f7e85727efa325bd7abfb3a01be069ea22",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/agency",
+      "/billing",
+      "/billing/prepare",
+      "/estimate-documents",
+      "/estimate-documents/${d.DocumentID}/file",
+      "/estimates/${id}",
+      "/estimates/${id}/versions",
+      "/progress",
+      "/tender",
+      "/workflow/${id}/${actionType}",
+      "/workflow/${id}/approve",
+      "/workflow/${id}/approve/request-otp",
+      "/workflow/${id}/cgm-submit",
+      "/workflow/${id}/cgm-submit/request-otp",
+      "/workflow/${id}/dop-approve",
+      "/workflow/${id}/dop-approve/request-otp",
+      "/workflow/${id}/ed-approve",
+      "/workflow/${id}/ed-approve/request-otp",
+      "/workflow/${id}/history",
+      "/workflow/${id}/md-final",
+      "/workflow/${id}/md-final/request-otp",
+      "/workflow/${id}/sign",
+      "/workflow/${id}/sign/request-otp",
+      "/workflow/${id}/submit",
+      "/workflow/${id}/submit/request-otp"
+    ]
+  },
+  {
+    "path": "client/src/pages/EstimateForm.jsx",
+    "lines": 1393,
+    "sha256": "f795d815f4c91054e843b8a761980f300210a45fe2eeb369b67e47a6f5faf44e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/estimates",
+      "/estimates/${id}",
+      "/estimates/${targetId}",
+      "/items?search=${encodeURIComponent(pickTerm)}&active=true",
+      "/items?search=${encodeURIComponent(term)}&active=true",
+      "/lookups/circles",
+      "/lookups/divisions",
+      "/lookups/regions",
+      "/lookups/wards",
+      "/lookups/zones",
+      "/users/me/scope",
+      "/workflow/${id}/history"
+    ]
+  },
+  {
+    "path": "client/src/pages/EstimateList.jsx",
+    "lines": 766,
+    "sha256": "bf34b486b21d724aa1e1cc3f1702433a2437c126c849f705df957d9b52b9fca0",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/estimates/${est.EstimateID}",
+      "/estimates/my?${params.toString()}",
+      "/workflow/${approveTarget.EstimateID}/approve",
+      "/workflow/${deleteTarget.EstimateID}/delete",
+      "/workflow/${deleteTarget.EstimateID}/delete/request-otp",
+      "/workflow/${est.EstimateID}/history",
+      "/workflow/${revertTarget.EstimateID}/revert",
+      "/workflow/${submitTarget.EstimateID}/submit"
+    ]
+  },
+  {
+    "path": "client/src/pages/EstimatePreview.jsx",
+    "lines": 185,
+    "sha256": "890b510480c15e843fe7e0e55d4d55a67a645a08d77fa46495d49f2806e3ecc8",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/estimates/${id}"
+    ]
+  },
+  {
+    "path": "client/src/pages/EstimatePrint.jsx",
+    "lines": 65,
+    "sha256": "f6aba34d56485abcb3ad6b791467fa9dd29d18064527a6de8fdc435444b2648c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/estimates/${id}"
+    ]
+  },
+  {
+    "path": "client/src/pages/FinanceList.jsx",
+    "lines": 302,
+    "sha256": "d971ed9ab14c64ffe6941848225732ea8010b3008457611fe5da25a3401e0d7c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/finance${qs ? ",
+      "/finance/${chequeForm.FinanceID}/cheque",
+      "/finance/${id}/approve",
+      "/finance/${id}/recommend",
+      "/finance/${id}/verify",
+      "/finance/awaiting-inward",
+      "/finance/inward"
+    ]
+  },
+  {
+    "path": "client/src/pages/LoaDetail.jsx",
+    "lines": 109,
+    "sha256": "febc7cc8266fe0de7d7c3be1ad23f90391df2c6632643cd14ef25574dc2733a6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/loa/tender/${tenderId}",
+      "/loa/tender/${tenderId}/print"
+    ]
+  },
+  {
+    "path": "client/src/pages/LoaPrint.jsx",
+    "lines": 50,
+    "sha256": "fb4098f1da9b154d63e81256534f654a614246ad2ccf986cd8e23a8ff8877d82",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/loa/tender/${tenderId}",
+      "/loa/tender/${tenderId}/print"
+    ]
+  },
+  {
+    "path": "client/src/pages/Login.jsx",
+    "lines": 178,
+    "sha256": "e19050167757d94041f58ce86ae1d0cc4b31ca149e088395070e445d8344eea6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/MeasurementList.jsx",
+    "lines": 310,
+    "sha256": "def6a4f3c7e42aaa49dcc83e53844a100f60915f19049ab0391be5ab2b8847e6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/estimates/",
+      "/estimates?status=AgencySelected,WorkStarted,WorkCompleted",
+      "/measurement",
+      "/measurement/"
+    ]
+  },
+  {
+    "path": "client/src/pages/Notifications.jsx",
+    "lines": 93,
+    "sha256": "c09fe2040d11670f53a421c3ca6dc9f153103d716d96a89b5ade5629ecce01ed",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/notifications",
+      "/notifications/${id}/read",
+      "/notifications/read-all"
+    ]
+  },
+  {
+    "path": "client/src/pages/PendingApprovals.jsx",
+    "lines": 98,
+    "sha256": "87abb0667cbc3cc906cf8f3f578090fd0bd51dfd2c548c03aba9dc0eed3e68fc",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/workflow/pending"
+    ]
+  },
+  {
+    "path": "client/src/pages/ProgressList.jsx",
+    "lines": 134,
+    "sha256": "7d46be95a786d23eae2ae3270ab33dc7dc8f83e80fe0344c70230f7fcdd48c03",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/estimates?status=AgencySelected,WorkStarted,WorkCompleted",
+      "/progress",
+      "/progress${estimateId ? ",
+      "/progress/${editId}"
+    ]
+  },
+  {
+    "path": "client/src/pages/Reports.jsx",
+    "lines": 225,
+    "sha256": "fd3c1be69d215083e69d7555e53490f69b6f0ef49082f25eee096265b8ed5b60",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "${endpoint}?${appliedQuery}",
+      "/exports/estimates?${queryString({ search: estimateSearch, ...applied })}",
+      "/reports/analytics/records?${queryString({ ...applied, ...drill, page: recordPage })}",
+      "/reports/options"
+    ]
+  },
+  {
+    "path": "client/src/pages/RolePermissions.jsx",
+    "lines": 226,
+    "sha256": "66f291d67231a1af92d91c4973e770ec41c6727a3e8c2da909a08dc9113b115e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/roles",
+      "/roles/${roleId}/permissions",
+      "/roles/${selected.RoleID}/permissions",
+      "/roles/audit"
+    ]
+  },
+  {
+    "path": "client/src/pages/TenderDetail.jsx",
+    "lines": 729,
+    "sha256": "21e7cd9e882fbb8dac9fc3b8c247d1b156e32937f246456af7de363b0dd69980",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/bids/${bidId}/open",
+      "/bids/contractors",
+      "/bids/tender/${id}",
+      "/bids/tender/${id}/agreement",
+      "/bids/tender/${id}/award",
+      "/bids/tender/${id}/evaluate/financial",
+      "/bids/tender/${id}/evaluate/technical",
+      "/bids/tender/${id}/l1",
+      "/bids/tender/${id}/work-order",
+      "/loa/tender/${id}",
+      "/loa/tender/${id}/generate",
+      "/tender/${id}",
+      "/tender/${id}/bid-opening",
+      "/tender/${id}/bid-opening/complete",
+      "/tender/${id}/bid-opening/start",
+      "/tender/${id}/boq",
+      "/tender/${id}/close",
+      "/tender/${id}/publish"
+    ]
+  },
+  {
+    "path": "client/src/pages/TenderForm.jsx",
+    "lines": 378,
+    "sha256": "09c48a813f565e2232de36d06a49b138e6ffb574344bebdb428c3d9c7546cd5d",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/tender",
+      "/tender/${exRow.TenderID}/documents",
+      "/tender/${existing.TenderID}/documents",
+      "/tender/${id}",
+      "/tender/${id}/documents",
+      "/tender/config",
+      "/tender/ready",
+      "/tender?estimateId=${row.EstimateID}"
+    ]
+  },
+  {
+    "path": "client/src/pages/TenderList.jsx",
+    "lines": 136,
+    "sha256": "26f795dee76cd2a3560a8dbf18938da8c6b7a166a32c96a1439f1645d533493e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/tender${qs ? ",
+      "/tender/ready"
+    ]
+  },
+  {
+    "path": "client/src/pages/TenderPreview.jsx",
+    "lines": 176,
+    "sha256": "626dc34d527e9749d37f96df54cbb37a578ae0b22a0c57c0781fc4978e7f1070",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/tender/${id}/preview"
+    ]
+  },
+  {
+    "path": "client/src/pages/UserDetail.jsx",
+    "lines": 372,
+    "sha256": "2d8262b4f1e091069645dc842cdb0dd0da95fc08fc4b9ec33a0c5d46372e0dc4",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/lookups/circles",
+      "/lookups/divisions",
+      "/lookups/regions",
+      "/lookups/wards",
+      "/lookups/zones",
+      "/users/${id}"
+    ]
+  },
+  {
+    "path": "client/src/pages/UserManagement.jsx",
+    "lines": 376,
+    "sha256": "e3301763cf68cb77da92c14cc4b94b709799bb5113c06d38a06b36f709c8c6de",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/lookups/circles",
+      "/lookups/divisions",
+      "/lookups/regions",
+      "/lookups/wards",
+      "/lookups/zones",
+      "/users",
+      "/users/${u.UserID}/audit",
+      "/users/${u.UserID}/status",
+      "/users/admin/assignments"
+    ]
+  },
+  {
+    "path": "client/src/pages/dashboards/AdminDashboard.jsx",
+    "lines": 62,
+    "sha256": "6c90878afc85a156bcbded0e4cbf2be68298d248f164754568b68fc1eca9a97a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/BillingDashboard.jsx",
+    "lines": 73,
+    "sha256": "7ead5e7fb46dc74e0c452c7ca712672f75c63059f8176c4d9bad2f9cd973cb43",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/CGMDashboard.jsx",
+    "lines": 52,
+    "sha256": "25b10fe08c78af1e8047c3ff92a42a5bb33304f0a3a5489d1dccbe2d2546ecbb",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/DGMDashboard.jsx",
+    "lines": 64,
+    "sha256": "4567b976d81b65ebaa8b43e864d5c14f21e5225cccd119c9aa85dfa39c0aea28",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/DOPDashboard.jsx",
+    "lines": 52,
+    "sha256": "44647c2430d073cc7f42d40664dcb1c36aebbaf8dc8f4ef70597a489b8d5e6ae",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/DirectorDashboard.jsx",
+    "lines": 166,
+    "sha256": "12a9c7fa2feb2bc5fb8ece44264ee8930199ffae85b6c6e3a86ca763e818ef1b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/EDDashboard.jsx",
+    "lines": 52,
+    "sha256": "cee38b22365e7480374c444c2d546341a42ef539991e6df70c59656e52bd647a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/FinanceClerkDashboard.jsx",
+    "lines": 74,
+    "sha256": "9fdd71191a7a5c8cf20b78dec1bdf4111ad56e42725572beb9e31c724aa0f017",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/FinanceHeadDashboard.jsx",
+    "lines": 81,
+    "sha256": "ca5087a151a63a545c54bba7ad554bbbab859e1c186ed8823f238bd222b3f606",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/FinanceManagerDashboard.jsx",
+    "lines": 74,
+    "sha256": "17ddc74f2e084c57652cfc62d1e9a695ad4e2ed5106def5d294b1711fb10f5d1",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/GMDashboard.jsx",
+    "lines": 63,
+    "sha256": "d8beb617edcf3534ea05717b380c351c92c8fe63dc7dcb53c9fc5df841524819",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/MDDashboard.jsx",
+    "lines": 52,
+    "sha256": "ec13c90be18b9d64a2dc2fb155a36fbad2a7432603b15d2e880f3118a9e2a525",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/ManagerDashboard.jsx",
+    "lines": 71,
+    "sha256": "3bdf9d5d0e58db01c70949cef22eac22aa72925cc8b3d4e24f3a671ade00134f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/RoleDashboardRouter.jsx",
+    "lines": 57,
+    "sha256": "af5276772fdf704efb9fb11e32c6a883017bc27fe87003542a2a6d93736320f7",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/SiteEngineerDashboard.jsx",
+    "lines": 83,
+    "sha256": "e19f459e6cd984bddf5b4f75d2873cdc8792f54d4864b74f1a832069003c6117",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/SoRAdminDashboard.jsx",
+    "lines": 55,
+    "sha256": "a30e6bccaf5d604b363c0f460bf8dcfa40a3ccc308b8eb22b7fe6b708f3272ed",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/TenderOfficerDashboard.jsx",
+    "lines": 130,
+    "sha256": "372c2c812b1c01dc90a28c48598d6308849da0a4a26d115dfaaa413358b7a169",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/pages/dashboards/pipelineConfig.js",
+    "lines": 92,
+    "sha256": "a7c426731cf40b034a85e0bd5e9645841a4aa2ce0cf49dd46acb904517b9dfc9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/styles/enterprise.css",
+    "lines": 216,
+    "sha256": "178fb430a76d39bb944bde5f1d47c8016c1ac3f93a2ff01c00ecdfbe2e1bd621",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/styles/estimate-form.css",
+    "lines": 85,
+    "sha256": "704bc9b84b48117b79665369c959d5bcf8f87240b7a5e19d1b6dc60c084bc2fc",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/styles/login-option-a.css",
+    "lines": 62,
+    "sha256": "7d8702cbdc0540828149c181e1503328b286212b43334368b07681c61a7cf150",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/styles/manager-dashboard.css",
+    "lines": 121,
+    "sha256": "c49ea019cd92240d218b3bbdc983c653eda9c6b295b8aa7872e85c786499505b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/styles/pilot.css",
+    "lines": 209,
+    "sha256": "90fa6fb87651f2e33bf0809fd72115ff71c997cee427fb96ab247f000bc7aa38",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/styles/print.css",
+    "lines": 403,
+    "sha256": "50c1b7e8bad252a371a4a5c1409289e1e02c53a242b6c3ac6ac2524a7010d0bb",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/utils/api.js",
+    "lines": 39,
+    "sha256": "fc6453d3855da9e7b02f30040f7f6dd3d38703320520e21264d19fe7045a7afb",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/utils/billStatus.jsx",
+    "lines": 92,
+    "sha256": "913440465ce45b02775af4205648151d1af9afe6af13ebf20bdbc2dda6fddca0",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/utils/breadcrumbs.js",
+    "lines": 54,
+    "sha256": "f8fb8a698e256ff062cc854f73d626751a47840861242167037cbbf813e59a77",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/utils/download.js",
+    "lines": 22,
+    "sha256": "1bf77c36cd05331dd172b5cb9800a199f22d9a21e4a73ba08bfd9f5f0114ba81",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/utils/estimateUtils.js",
+    "lines": 36,
+    "sha256": "989d4db00a8ca514766fe15575a38ce03e8c7b6804c563d49d2e36bbce904b90",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/utils/locationUtils.js",
+    "lines": 164,
+    "sha256": "9b155e080a3c8f8597ea564199543fea5111b5fc0167e936136027ec2304aa0c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/utils/permissions.js",
+    "lines": 46,
+    "sha256": "8de21b4724f4c93c9c134ee095daf53a4ed67c6d6aa959741ef8b6a8e54b4d8c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/src/utils/useCurrentUser.js",
+    "lines": 34,
+    "sha256": "7eeb300088f3dbb247a2f62d47b86847b6608fcaac7a69dba296738556b645f7",
+    "exports": [],
+    "tables": [],
+    "apiCalls": [
+      "/auth/profile"
+    ]
+  },
+  {
+    "path": "client/src/utils/workflowMapping.js",
+    "lines": 479,
+    "sha256": "5e5da8a52804f5a1e4e39a3b0de96839ce2a0c207ddcec50d31d5719d04df5c8",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/tailwind.config.js",
+    "lines": 26,
+    "sha256": "ea396d7170de60feb70c477a04be5d00f242389e3fb7a3e9669f88e2727b7173",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "client/vite.config.js",
+    "lines": 15,
+    "sha256": "04cf0fc76bd44c9ccc61fed88822efdcb23845b99850f79898e0ca942d157d7a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrate.mjs",
+    "lines": 71,
+    "sha256": "7fcb1f6235dfa8f07d04861ea8607abbefe9a7c03f4098200385988da7cf7c75",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/001_schema.sql",
+    "lines": 196,
+    "sha256": "d74a02558f3ac67fa3e1c18f2b553f5029b9b508a90282b9181a89b71cabda25",
+    "exports": [],
+    "tables": [
+      "Abstract",
+      "Agency",
+      "Billing",
+      "Circles",
+      "Divisions",
+      "EstimateDetails",
+      "EstimateHeader",
+      "ItemMaster",
+      "ItemMasterRateHistory",
+      "Notification",
+      "Regions",
+      "Sections",
+      "Tender",
+      "Users",
+      "Wards",
+      "WorkProgress",
+      "Workflow",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/002_workflow_complete.sql",
+    "lines": 36,
+    "sha256": "782f00c7e301c53632d1a386307d8e5dd5f89301d38a53c7ca874e07947c3cea",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "Versions",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/003_role_workflow.sql",
+    "lines": 75,
+    "sha256": "c7beab0a1fb6f3e0c3615ddb38bb081fd0c97d675125f8c191fa49f7a82ea84b",
+    "exports": [],
+    "tables": [
+      "AgencyEvaluation",
+      "BillingPayments",
+      "EstimateHeader",
+      "TenderDocuments",
+      "Users",
+      "WorkProgressPhotos",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/003a_migrate_statuses.sql",
+    "lines": 11,
+    "sha256": "ad33d8123978ea74166d0a9ec4ed4e766a84e616fbc68fa86c74ffcc76194562",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/004_item_master_enhancement.sql",
+    "lines": 104,
+    "sha256": "3714af8a89b92a959c74b33bfe1e02206eb69975338c57de369e397407452af8",
+    "exports": [],
+    "tables": [
+      "ItemMaster",
+      "Units"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/005_remove_sections.sql",
+    "lines": 5,
+    "sha256": "2aa0111bc2d588ad852313ebf81b231e90ab15968ebde3dcd50bafaca3fab942",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/006_workflow_sign_audit.sql",
+    "lines": 19,
+    "sha256": "c5a1c20b854b37f9bcc5eea08afe4f72e93372da6423fb1711bb59aabd5d4f48",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/007_estimate_id_sequence.sql",
+    "lines": 43,
+    "sha256": "a535f82d2ffcaf54fe0829e4dd84e597407f52d25ce590116371aeceaa16ee59",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "EstimateSequence",
+      "Wards"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/008_work_category_dropdown.sql",
+    "lines": 20,
+    "sha256": "b1eb5429a13f51746c2fc6fcfefef7b2e3c0431e14a469e78c5a78b6ec24c7bd",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/009_abstract_gst_subtotal.sql",
+    "lines": 21,
+    "sha256": "08cd72d55b9a8402c44945b9b1dbe660602c831b3b158334040901dd09536da6",
+    "exports": [],
+    "tables": [
+      "Abstract",
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/010_edit_version_history.sql",
+    "lines": 9,
+    "sha256": "171dea2b25959ae1d2c28f47420d445d28058b0cf5f36b1d2ccb78c81cef1d08",
+    "exports": [],
+    "tables": [
+      "Versions"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/011_edit_guard_trigger.sql",
+    "lines": 23,
+    "sha256": "c2d028c1cde2b047ebb95caf9a29897661d9edca2c89e9af728350cce858eea8",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/012_estimate_audit_tracking.sql",
+    "lines": 16,
+    "sha256": "0f4510e3d902fb5767cc9db114107bec73b8b95100a299166d53135e833bdb2a",
+    "exports": [],
+    "tables": [
+      "AuditLog",
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/013_abstract_gst_on_estimate.sql",
+    "lines": 16,
+    "sha256": "e39a24361a54cecd120fbeeb2639c8af720e48ebd886506becca4f0a3a00e001",
+    "exports": [],
+    "tables": [
+      "Abstract",
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/014_drop_material_required.sql",
+    "lines": 4,
+    "sha256": "611b137371e3e320376b6a47f4c70055386fe1cd2f0c576faa0dbab2e2e4ede3",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/015_ls_provisions.sql",
+    "lines": 14,
+    "sha256": "3192d62123bae66168f6335543b2b82a04fd7e28f9a1b481e21f0d92057f5e09",
+    "exports": [],
+    "tables": [
+      "EstimateLSProvision"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/016_additional_items.sql",
+    "lines": 21,
+    "sha256": "5c24880ad681eccb323b2275c6396cef4896d1d85a441a59362275311334eb85",
+    "exports": [],
+    "tables": [
+      "Abstract",
+      "EstimateAdditionalItem"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/017_phase2_workflow.sql",
+    "lines": 40,
+    "sha256": "f84ef1b8bba43115a500757a2a1b05b9591cb0810a0fd3bdaee7a18283db5afe",
+    "exports": [],
+    "tables": [
+      "Agency",
+      "Billing",
+      "EstimateHeader",
+      "SignatureOTP",
+      "WorkProgress"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/018_start_work_tracking.sql",
+    "lines": 3,
+    "sha256": "0c53e7ffaab3b7cb8d519da929c8e7a27215868f468bfebb5ea9c58369248e62",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/019_bids_evaluation.sql",
+    "lines": 52,
+    "sha256": "4844c90f49a4233ca8409a3779a3f0c5e9067130eecec48f1feca33bd822d0c1",
+    "exports": [],
+    "tables": [
+      "Bid",
+      "Contractor",
+      "Tender"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/020_tender_single_per_estimate.sql",
+    "lines": 23,
+    "sha256": "4e7aa055aae43f5e56d378622c6bc30e98ae2e9708634ff7d71475fd48226c9d",
+    "exports": [],
+    "tables": [
+      "Agency",
+      "AgencyEvaluation",
+      "Bid",
+      "Tender",
+      "TenderDocuments"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/021_measurement_book.sql",
+    "lines": 26,
+    "sha256": "c799e095b1e0001d6dd6e24f59a6b9ba186cdc9f8ea2f4a617b329551f79dab0",
+    "exports": [],
+    "tables": [
+      "MeasurementBook"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/022_completed_by.sql",
+    "lines": 2,
+    "sha256": "7e1d17468322638758f2f87f6ece9d558938c118265f7a89ae799286e2f0e656",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/023_deleted_estimates.sql",
+    "lines": 28,
+    "sha256": "ee7377af3f3ad56cc1ebc12cc5c291e4deb7c5069de9c940c29e557b627454ee",
+    "exports": [],
+    "tables": [
+      "DeletedEstimates"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/024_stage1_new_designations.sql",
+    "lines": 9,
+    "sha256": "5ee2abe2cf987046f5d466a2960cd00f71dd5f0bfa6447c4a5f752f2f57777c2",
+    "exports": [],
+    "tables": [
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/025_users_isactive.sql",
+    "lines": 6,
+    "sha256": "5b93a6475359cc22f13514748cb371dddc1a6b00ab13cf9c8f3df08d1c7d397b",
+    "exports": [],
+    "tables": [
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/026_approval_chain_cgm_to_md.sql",
+    "lines": 39,
+    "sha256": "3e746b105b47ac06e23fc1495c43f893d1f50e6ad9fb6643f9b27a1f54fddfce",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/027_finance_workflow.sql",
+    "lines": 56,
+    "sha256": "065ddd7efbc3f9048f920fd4291ea0035727ad89dc03e0673c4159f73bb147da",
+    "exports": [],
+    "tables": [
+      "FinanceWorkflow",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/028_rbac_sla_escalation.sql",
+    "lines": 215,
+    "sha256": "00ed7bd3f54969dddcc69e609264f68529b741867b3e2dfb770af0e3407d94a6",
+    "exports": [],
+    "tables": [
+      "EscalationLog",
+      "EscalationRule",
+      "EstimateHeader",
+      "FinanceWorkflow",
+      "LoginAudit",
+      "PasswordChangeAudit",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/029_fix_edit_guard_sla.sql",
+    "lines": 19,
+    "sha256": "c2d7871b3f3cdcbb2693dd9414ab2b774ac6dd52f4471c00a8c5d589ae6143b2",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/030_post_approval_workflow.sql",
+    "lines": 159,
+    "sha256": "15939e1acb05c372b123e8064a57fbb5ed87bac6255b40883971abef69f45004",
+    "exports": [],
+    "tables": [
+      "AdministrativeSanction",
+      "EstimateHeader",
+      "FCN",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/030b_rbac_fix.sql",
+    "lines": 29,
+    "sha256": "a53e1d632722963b00719f6489249589601c21670362c1275d3539e0f0f4c4db",
+    "exports": [],
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/031_procurement_responsibility.sql",
+    "lines": 95,
+    "sha256": "297f3d9ab66169ee6169e450148935a14bacb13b5298af4897aff24be5b9027a",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/032_billing_workflow.sql",
+    "lines": 99,
+    "sha256": "d751e538393a405575465d2446ed4458819da7b9beb546112c952f4829ffc5dc",
+    "exports": [],
+    "tables": [
+      "BillDocuments",
+      "BillItems",
+      "BillWorkflow",
+      "Billing",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/033_tech_sanction_authority_routing.sql",
+    "lines": 134,
+    "sha256": "0ebdd2999bb6eb789408cd01517a93d97087fa3df08348cb8d83ebbd8985bd7e",
+    "exports": [],
+    "tables": [
+      "EscalationRule",
+      "EstimateHeader",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition",
+      "TechnicalSanction",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/034_fcn_director_responsibility.sql",
+    "lines": 19,
+    "sha256": "47fbcd88835672a7f49510156514a2b4d072806c502e17420d05c674cf0b205d",
+    "exports": [],
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/035_tender_foundation.sql",
+    "lines": 19,
+    "sha256": "8a9d93996299e2b00dbf6b7845219646918f27aada4ae95968774c77a52e3ba9",
+    "exports": [],
+    "tables": [
+      "Tender"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/036_tender_draft_management.sql",
+    "lines": 61,
+    "sha256": "93efc460addc730dbbadf2a4fdc20e101f2a03341e44e4e0221fef901802b473",
+    "exports": [],
+    "tables": [
+      "Tender",
+      "TenderConfig",
+      "TenderDocuments",
+      "TenderVersion"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/037_t3_bid_submission_opening.sql",
+    "lines": 94,
+    "sha256": "ea82e37eaabb0a2b28af0eb945014a6af70866d211760ccc6986d65c9261399e",
+    "exports": [],
+    "tables": [
+      "Bid",
+      "BidDocument",
+      "BidOpening",
+      "EscalationRule",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition",
+      "Tender"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/038_remove_procurement_officer.sql",
+    "lines": 50,
+    "sha256": "3737ba9380f74b49f8334a597fb1039ffda54a13a9e1313fde50453eca95a4da",
+    "exports": [],
+    "tables": [
+      "EscalationRule",
+      "Role",
+      "RolePermission",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/039_reassign_orphaned_tender_owners.sql",
+    "lines": 75,
+    "sha256": "48c5f77070b070025711ecd075efeaec13f525dc050ba48975d10c0cb36c13ac",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/040_tender_type_modeling_config.sql",
+    "lines": 43,
+    "sha256": "6576049bed1a11177d6288b5942ba0e3d7bdbaedf2f9f8e44fa31a3ab685e679",
+    "exports": [],
+    "tables": [
+      "TenderConfig"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/041_tender_pipeline_hardening.sql",
+    "lines": 83,
+    "sha256": "2e0e590ce16d4c45481fb982a70b1afcae8200d08a27348045105a4191a19482",
+    "exports": [],
+    "tables": [
+      "Bid",
+      "Role",
+      "RolePermission",
+      "Tender",
+      "TenderEvaluation"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/042_director_tender_view.sql",
+    "lines": 20,
+    "sha256": "99f7bf63640154876fe6e936248da59ac1f62f3764136b26fcf26e68529b4111",
+    "exports": [],
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/043_evaluation_authority_checklist.sql",
+    "lines": 10,
+    "sha256": "93a0ca256dd99612523ad6a12aae9e2002f6227c8dce8ad7f69ccaddaa2cc6a5",
+    "exports": [],
+    "tables": [
+      "Bid",
+      "Tender"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/044_location_scope.sql",
+    "lines": 74,
+    "sha256": "5b29d9a1a12e235ba4034650b9ee698b18685ae0b87d4ee39ecd59a2eb17b9fe",
+    "exports": [],
+    "tables": [
+      "AssignmentAudit",
+      "CGMCorporationAssignment",
+      "DGMDivisionAssignment",
+      "GMZoneAssignment",
+      "ManagerCircleAssignment",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/045_role_permission_management.sql",
+    "lines": 54,
+    "sha256": "dfc47b7bf750d0f40a4abfc6bd1d480ff2fefcc00d8171f882923de39b751882",
+    "exports": [],
+    "tables": [
+      "Permission",
+      "PermissionChangeAudit",
+      "Role",
+      "RolePermission"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/046_dgm_forward_permission.sql",
+    "lines": 12,
+    "sha256": "91eaf6ec76fe99f405fb2f89a6ff8ed50227719822bbdfdeb6ec22448e541023",
+    "exports": [],
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/047_dgm_edit_permission.sql",
+    "lines": 11,
+    "sha256": "208b1aa4111a33017f4c55a5480f140e21110dd14879093c2c1368c5f515e16c",
+    "exports": [],
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/048_chain_authoring_permissions.sql",
+    "lines": 11,
+    "sha256": "29cd0e63edeb3a82b77128e8dc3443ad03e535ae548e1d4516aec267c3350d15",
+    "exports": [],
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/049_as_ts_sanction_numbers.sql",
+    "lines": 57,
+    "sha256": "162c8ab015b8bbb44e0d5720146e6d89f87d10e889fe7d38c448a5841b0a824a",
+    "exports": [],
+    "tables": [
+      "AdministrativeSanction",
+      "SanctionSequence",
+      "TechnicalSanction"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/050_work_progress_photos.sql",
+    "lines": 24,
+    "sha256": "a7e657fd8a3f2449dc47cf89a2cb09fe8c5165cf207774a637e4e30f752aca1f",
+    "exports": [],
+    "tables": [
+      "WorkProgressImages"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/051_dop_corporation_assignment.sql",
+    "lines": 32,
+    "sha256": "846b52b335a2d487c70aced81cf54480dc3d6980a6179bb5df353c0ada4f8947",
+    "exports": [],
+    "tables": [
+      "DOPCorporationAssignment",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/052_work_execution_hardening.sql",
+    "lines": 43,
+    "sha256": "de5d1e29054dac7aeab7ae2e859d0bebdd8ad869d843044bf6ef5751555be5b9",
+    "exports": [],
+    "tables": [
+      "MeasurementBook",
+      "SlaDefinition",
+      "WorkProgress"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/053_letter_of_award.sql",
+    "lines": 40,
+    "sha256": "9ce89c72140db9841851e40c24566b4994b33b537a77f262cfc10540b81ca474",
+    "exports": [],
+    "tables": [
+      "LetterOfAward"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/migrations/054_agency_work_order_no.sql",
+    "lines": 19,
+    "sha256": "f3467b426896793f1ee8bcd38b48d124b6d5b8476ef38cbde6dd6825f7bf6cef",
+    "exports": [],
+    "tables": [
+      "Agency"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "db/seeds/seed.js",
+    "lines": 179,
+    "sha256": "30b197d89522ae30e28a165ec9d04ad090040b0fb99aecc2e7b8e502bfd71367",
+    "exports": [],
+    "tables": [
+      "ItemMaster",
+      "ItemMasterRateHistory",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "docker-compose.yml",
+    "lines": 66,
+    "sha256": "1809e0cbbb6740c4033ab3b31bf519be54da2d070c2d89068429e64562de3de0",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docker-start.sh",
+    "lines": 27,
+    "sha256": "b508b9cb54e5478f5659518d6e45db2c79d5e1857647ad9582831ca7cf07892e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docker-stop.sh",
+    "lines": 5,
+    "sha256": "8914060b32a46e50983a462ed62f36b9239135049b7862023e91debf4f257630",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/COMPREHENSIVE_PROJECT_DOCUMENTATION.md",
+    "lines": 2075,
+    "sha256": "7a26a009f0fadcf2f4694e53561dd786c9aa1e55d98b7de56b70b8a34a352dec",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/DEVELOPER_HANDOFF_PLAN.md",
+    "lines": 112,
+    "sha256": "1ae487a7df6d205be26d7e71ae1f0d936a66bc592449926dba0971d10c52b723",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/EXECUTIVE_SUMMARY.md",
+    "lines": 25,
+    "sha256": "4c993a920cbacb8dc49e1291ff843fbc52a5d6d62c435f2fd5d7eb214cb9ffd0",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/HMWSSB_FINAL_PRODUCTION_READINESS_REVIEW.md",
+    "lines": 458,
+    "sha256": "8bc36e86c31ffe91c65a4bdd5b0d525f6cd0ec1410071a99f3adc5d37f43e423",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/HMWSSB_FINAL_REPORT.md",
+    "lines": 127,
+    "sha256": "4d77716edb3ce0b460c5133e9aa9dc3a7a35f6d8269e0ae05b20f98fe7c1dbea",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/HMWSSB_FINAL_WORKFLOW_IMPLEMENTATION_REVIEW.md",
+    "lines": 1366,
+    "sha256": "bf5b5b077167871dc2330ed1c38e361487313a1665920d6f7e2c47bb84385c00",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/MASTER_IMPLEMENTATION_BLUEPRINT.md",
+    "lines": 155,
+    "sha256": "11cfef073ce4fbbaae55007abe6171702ce8ff0cab80f9c9f12987048cf32a8e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/MASTER_IMPLEMENTATION_PLAN.md",
+    "lines": 113,
+    "sha256": "059d1cbea5bc539f8551674d051abeaffde868df784d06bd8b306990d2c26eae",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/PHASE2_DATA_FLOW_AUDIT.md",
+    "lines": 124,
+    "sha256": "dce74392ae3a49d933667fbf2211039ba484c594b4bc05bf8f261cbdff9fe38f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/PHASE2_GAP_MATRIX.md",
+    "lines": 70,
+    "sha256": "01947d7805089a218db669c56ec98fa95905d0de2317f13ca442f136b0023eb5",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/PROCUREMENT_WORKFLOW_GAP_ANALYSIS.md",
+    "lines": 474,
+    "sha256": "1b84f3e1de8d22188b100132797dfb751b5ce5bd7ef170d193e2fd8aabe41703",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/PRODUCTION_REVIEW_REPORT.md",
+    "lines": 330,
+    "sha256": "8541f6d5072f13600d00fa7496b7d42905f87e6bfd92f42e55da33f1884b7576",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/PROJECT_PROGRESS_DOCUMENT.md",
+    "lines": 92,
+    "sha256": "11b83b36eaf6adb7f31c28ae04d57ee5864d56e11b975581c59a98f7bb62f3e3",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/Reservoir_Work_E2E_Test_Report.md",
+    "lines": 152,
+    "sha256": "e9841ffa848165dc1a0b823144baa2c5ac4a45571efa6abe5f335a9008359d2f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/T3_ACCEPTANCE_REPORT.md",
+    "lines": 156,
+    "sha256": "580241c1db80ae3c9e52e491c8db5b0adf7923c3aca9f51f2c5d06adfa3fe646",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/T4_TENDER_PIPELINE_ACCEPTANCE_REPORT.md",
+    "lines": 155,
+    "sha256": "8c769d438052ca2e8c7b21ef7295fcae29dcaf9cfb15bea5acae0c6686bf3637",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "docs/TECHNICAL_DESIGN_DOCUMENT.md",
+    "lines": 2495,
+    "sha256": "25a8afe6e9f32325ca7b64b4ffffff86c9c0fc76034c2121866f49f988c33b68",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "e2e/README.md",
+    "lines": 98,
+    "sha256": "35eecb124ea0d10d3f2532188c97df2e992d77829514dfa28a823f651d8b5c04",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "e2e/helpers.js",
+    "lines": 226,
+    "sha256": "b8185a81d5527f56c123c19b835ed496c9265af44d423913d7d73b6c1cfb0b9a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "e2e/package.json",
+    "lines": 16,
+    "sha256": "08ee5df970591579142099240bc2d130983526d3841dfe53d2a6b3e5c8297ed7",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "e2e/ref-server.js",
+    "lines": 69,
+    "sha256": "7ffd98d3ca315f37b63c291563d60c9ef98cb6f39122fbe9ea635c09ed6546e2",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "e2e/references.js",
+    "lines": 54,
+    "sha256": "ca44f0d6512d73fec7f023ce922c3077510f8d3879f602d21825498c9ed8a61a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "e2e/report.js",
+    "lines": 104,
+    "sha256": "f0be1a9ca3f102be60bf965f5d15ecf4a8b2700064a5be130989535ab53aeded",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "e2e/runner.js",
+    "lines": 301,
+    "sha256": "8148bee70dcb4d777d97aa5b4ca183174cdea19ef2c8c52e839514a1323543ab",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "e2e/self-test.js",
+    "lines": 50,
+    "sha256": "7420300cc0e0e9c94006d891f6b6a9e3cd948b36c14a1bf8d6f4b1d19b729cb7",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "e2e/steps.js",
+    "lines": 712,
+    "sha256": "dad87d8339bdf70745d3ede2089943019bc4d28da9e82f931e3c79f92711c98e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "figma-plugin/README.md",
+    "lines": 26,
+    "sha256": "28ac1b33a4a57dcb41dee2462f4b20539672c0ae88187c10d1c99db494465055",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "figma-plugin/code.js",
+    "lines": 245,
+    "sha256": "9d57e0a56aba92d9e2dde07178e4c9e89ca40f32da05b313ff0d478afa5203a2",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "figma-plugin/manifest.json",
+    "lines": 11,
+    "sha256": "98901f3d741f2608b7f8709b007e7c4415af649bd1733e643631ff5e16799ecd",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "figma-plugin/test.js",
+    "lines": 48,
+    "sha256": "8356313199dc48ff481635be1fea378ab68004267747a1a78a2c6322a1ad54e7",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "figma-plugin/ui.html",
+    "lines": 115,
+    "sha256": "361e393c945ead7ab5e99bb52ac304ccefa63ed74d0e9955fc4292c42d279a48",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "package.json",
+    "lines": 22,
+    "sha256": "0f821841b1a220b7917394934355963433d79002af1e9427a20008c51d072ea3",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "playwright.config.js",
+    "lines": 19,
+    "sha256": "80ff01af6d44ae12f2e8bf5483499f7d0036ac6e55209023dba3ef1a81891eb1",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/.dockerignore",
+    "lines": 12,
+    "sha256": "0c016dda950ff366411a05d70e6aefb5ecb389468e4592623776710bf16c8d1f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/.env.example",
+    "lines": 36,
+    "sha256": "12f76a9959e8c13dd5a268312d0dabae3ad60a2d0a0922a77aeef934d20315dc",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/.gitignore",
+    "lines": 40,
+    "sha256": "65f7ed590d59b7ae2741ba4271fe86c8cbe94c5c2a642b3fb5302e45675754c2",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/Dockerfile",
+    "lines": 33,
+    "sha256": "83ef4627fdf541deac08325ab0a089150d74c1d29f23c27afb741d28fc4561ec",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/README.md",
+    "lines": 19,
+    "sha256": "c2e436194fcb2fb543ead3b0ff42c229657d4b3b6901b96d2671d373e44a7fd6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/_inspect_tmp.js",
+    "lines": 14,
+    "sha256": "7e531802260451f01893432e9341cc0b6bdb749f27583b274eede5a4261244a6",
+    "exports": [],
+    "tables": [
+      "Billing",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/app.js",
+    "lines": 100,
+    "sha256": "7d656d300352d572e3a46fb9e33bd920a85d3e6a1f1304c973047fe16d590977",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/config/db.js",
+    "lines": 15,
+    "sha256": "89434a437f04dfe6e8a4949ebd9053df3f115041fca7075aa5b811328d4143f3",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/agencyController.js",
+    "lines": 106,
+    "sha256": "b7389901c31d3735f47f7e19fc4fa7508cc540319b294fdc98b74fc31271fa8b",
+    "exports": [
+      "listAgencies",
+      "createAgency",
+      "updateAgency",
+      "deleteAgency"
+    ],
+    "tables": [
+      "Agency",
+      "EstimateHeader",
+      "Tender"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/auditController.js",
+    "lines": 16,
+    "sha256": "1a596f420aebaf7e5a68a70aa24711361ccdd449295aa2c4d9b076ab54f660fc",
+    "exports": [
+      "listAuditLogs"
+    ],
+    "tables": [
+      "AuditLog",
+      "EstimateHeader",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/authController.js",
+    "lines": 165,
+    "sha256": "5a8da82902ae3f85b6ea4451b47b1e054641e2e4672ccfb3e5e2e535d509fed9",
+    "exports": [
+      "login",
+      "logout",
+      "getDemoAccounts",
+      "getProfile",
+      "changePassword"
+    ],
+    "tables": [
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/bidController.js",
+    "lines": 739,
+    "sha256": "b93bbde4bd07efb3c7e8bd351d5c246670abea047274fd9c58c2a746112eca7d",
+    "exports": [
+      "listContractors",
+      "createContractor",
+      "updateContractor",
+      "listBids",
+      "submitBid",
+      "evaluateTechnical",
+      "evaluateFinancial",
+      "identifyL1",
+      "awardTender",
+      "issueWorkOrder",
+      "recordAgreement",
+      "getBidOpening",
+      "startBidOpening",
+      "openBid",
+      "completeBidOpening"
+    ],
+    "tables": [
+      "Agency",
+      "AuditLog",
+      "Bid",
+      "BidDocument",
+      "BidOpening",
+      "Contractor",
+      "EstimateHeader",
+      "Notification",
+      "Tender",
+      "TenderEvaluation",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/billingController.js",
+    "lines": 765,
+    "sha256": "c602ad87d76476184f0cd9d1825dfb0c4fd12fbfda9d2176ad7f077a9d4ee60a",
+    "exports": [
+      "listBillings",
+      "getBilling",
+      "previewItems",
+      "createBilling",
+      "prepareBilling",
+      "updateBilling",
+      "deleteBilling",
+      "addBillDocument",
+      "deleteBillDocument",
+      "requestSubmitOtp",
+      "submitBilling",
+      "requestCheckOtp",
+      "checkBilling",
+      "returnBilling"
+    ],
+    "tables": [
+      "Abstract",
+      "Agency",
+      "AuditLog",
+      "BillDocuments",
+      "BillItems",
+      "BillWorkflow",
+      "Billing",
+      "BillingPayments",
+      "EstimateDetails",
+      "EstimateHeader",
+      "ItemMaster",
+      "MeasurementBook",
+      "Notification",
+      "SignatureOTP",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/dashboardController.js",
+    "lines": 1084,
+    "sha256": "52ecfb35a74e75171889bd41d3971f846b75f2ac576def804eb0c790ecbd1512",
+    "exports": [
+      "getStats"
+    ],
+    "tables": [
+      "Abstract",
+      "Agency",
+      "AuditLog",
+      "Bid",
+      "BillWorkflow",
+      "Billing",
+      "Contractor",
+      "EstimateHeader",
+      "FCN",
+      "FinanceWorkflow",
+      "ItemMaster",
+      "MeasurementBook",
+      "Notification",
+      "TechnicalSanction",
+      "Tender",
+      "TenderEvaluation",
+      "Users",
+      "WorkProgress",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/deletedEstimateController.js",
+    "lines": 624,
+    "sha256": "99674a4e0c54fd9d755613ba2c51b9390bcbc91e49c80592556b481252441715",
+    "exports": [
+      "requestDeleteOtp",
+      "verifyDelete",
+      "listDeletedEstimates",
+      "getDeletedEstimate",
+      "requestRestoreOtp",
+      "verifyRestore"
+    ],
+    "tables": [
+      "Abstract",
+      "Agency",
+      "AuditLog",
+      "Billing",
+      "DeletedEstimates",
+      "EstimateAdditionalItem",
+      "EstimateDetails",
+      "EstimateHeader",
+      "EstimateLSProvision",
+      "ItemMaster",
+      "MeasurementBook",
+      "SignatureOTP",
+      "Tender",
+      "Users",
+      "Versions",
+      "WorkProgress",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/estimateController.js",
+    "lines": 874,
+    "sha256": "f2aec359c7fd6ae4ff07eb96d652f7836118aef1598201a410242351d0962440",
+    "exports": [
+      "createEstimate",
+      "updateEstimate",
+      "getEstimate",
+      "listEstimates",
+      "getMyEstimates",
+      "recalculateItem",
+      "getVersions",
+      "getFormulaFields",
+      "calcQtyByFormula",
+      "upsertAbstract",
+      "getFullEstimate",
+      "createVersion"
+    ],
+    "tables": [
+      "Abstract",
+      "AdministrativeSanction",
+      "Agency",
+      "Circles",
+      "Divisions",
+      "EstimateAdditionalItem",
+      "EstimateDetails",
+      "EstimateHeader",
+      "EstimateLSProvision",
+      "EstimateSequence",
+      "FCN",
+      "ItemMaster",
+      "Regions",
+      "TechnicalSanction",
+      "Users",
+      "Versions",
+      "Wards",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/estimateDocumentController.js",
+    "lines": 172,
+    "sha256": "db985e29ae1a7d7646dbedd411d261129be5514aff28e63236b321bef559bcca",
+    "exports": [
+      "upload",
+      "assign",
+      "list",
+      "file",
+      "remove"
+    ],
+    "tables": [
+      "EstimateDocuments",
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/exportController.js",
+    "lines": 125,
+    "sha256": "333f7c56600573607b41cf1a8d556677120465ada151acf31cd2e41e3dff8cc2",
+    "exports": [
+      "searchEstimates",
+      "exportCompletePDF",
+      "exportCompleteWorkbook"
+    ],
+    "tables": [
+      "Abstract",
+      "EstimateDetails",
+      "EstimateHeader",
+      "ItemMaster",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/financeController.js",
+    "lines": 381,
+    "sha256": "66b9649ede1b9e19533e7f01a65516cdf105cc507e1cc5f30a2f1dc6481c1db7",
+    "exports": [
+      "listFinance",
+      "getFinanceQueue",
+      "listAwaitingInward",
+      "createInward",
+      "verifyFinance",
+      "recommendFinance",
+      "approveFinance",
+      "issueCheque"
+    ],
+    "tables": [
+      "AuditLog",
+      "Billing",
+      "BillingPayments",
+      "EstimateHeader",
+      "FinanceWorkflow",
+      "Notification",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/itemController.js",
+    "lines": 210,
+    "sha256": "a910bf16bd8f5bee84c8cde4550d95372fe7aa567425f7a9017fafc34b273c72",
+    "exports": [
+      "listItems",
+      "getItem",
+      "createItem",
+      "updateItem",
+      "getRateHistory",
+      "listCategories",
+      "listUnits"
+    ],
+    "tables": [
+      "ItemMaster",
+      "ItemMasterRateHistory",
+      "Units"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/loaController.js",
+    "lines": 168,
+    "sha256": "00dd7fbac76d037f6cf8a71677f72721b8a451bb95838bed1965d18fd651761a",
+    "exports": [
+      "getLoaByTender",
+      "generateLoa",
+      "markPrinted"
+    ],
+    "tables": [
+      "Agency",
+      "AuditLog",
+      "Bid",
+      "Contractor",
+      "EstimateHeader",
+      "LetterOfAward",
+      "Tender",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/lookupController.js",
+    "lines": 85,
+    "sha256": "0a2f8ee03d0d948c720e186cfeab8eccac8e222df1ca4d9cd2878445b7e78fba",
+    "exports": [
+      "getRegions",
+      "getZones",
+      "getDivisions",
+      "getCircles",
+      "getWards",
+      "searchWards",
+      "getUsersByDesignation"
+    ],
+    "tables": [
+      "Circles",
+      "Divisions",
+      "Regions",
+      "Users",
+      "Wards",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/measurementController.js",
+    "lines": 202,
+    "sha256": "93fe290f5c394ccc1548d93d881079569df772da7aac6058c7d6fa7993dd4fbf",
+    "exports": [
+      "listMeasurements",
+      "createMeasurement",
+      "verifyMeasurement",
+      "updateMeasurement",
+      "deleteMeasurement"
+    ],
+    "tables": [
+      "AuditLog",
+      "EstimateDetails",
+      "EstimateHeader",
+      "ItemMaster",
+      "MeasurementBook",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/notificationController.js",
+    "lines": 55,
+    "sha256": "8e2f48439ef1cac2210221725a25f83803f76993b331c2c9459b5c1a1128a3da",
+    "exports": [
+      "getNotifications",
+      "markAsRead",
+      "markAllAsRead",
+      "getUnreadCount"
+    ],
+    "tables": [
+      "EstimateHeader",
+      "Notification"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/progressController.js",
+    "lines": 124,
+    "sha256": "dda96c51990d56ba76f49a7eeb1441d5746345fb0b69dd59525560fd55bbd514",
+    "exports": [
+      "listProgress",
+      "createProgress",
+      "updateProgress",
+      "deleteProgress"
+    ],
+    "tables": [
+      "AuditLog",
+      "EstimateHeader",
+      "WorkProgress"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/progressPhotoController.js",
+    "lines": 176,
+    "sha256": "90ec22210093af750c6bfebdfa02f857350ebaadb7a5c725e2a9bbb9e6d1fca4",
+    "exports": [
+      "upload",
+      "list",
+      "file",
+      "remove"
+    ],
+    "tables": [
+      "EstimateHeader",
+      "Users",
+      "WorkProgressImages"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/reportController.js",
+    "lines": 35,
+    "sha256": "9e4b759f03e0393e34227a0292bdc9cddc6dce4a3271008de3b08b3184da92d2",
+    "exports": [
+      "estimateRegister",
+      "pendingEstimates",
+      "approvedEstimates",
+      "tenderReport",
+      "agencyReport",
+      "workProgressReport",
+      "billingReport",
+      "estimateMovementReport"
+    ],
+    "tables": [
+      "Abstract",
+      "Agency",
+      "Billing",
+      "EstimateHeader",
+      "Tender",
+      "Users",
+      "WorkProgress",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/rolePermissionController.js",
+    "lines": 117,
+    "sha256": "0f3ecbd5ac13d3cd040be14da30c320de4bf894604c43edb2201bce34f1c3c9d",
+    "exports": [],
+    "tables": [
+      "Permission",
+      "PermissionChangeAudit",
+      "Role",
+      "RolePermission",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/tenderController.js",
+    "lines": 581,
+    "sha256": "f50c617414ce266f1d1f746715b6ec866284de61bf14ca269eb9e429b100b180",
+    "exports": [
+      "listTenders",
+      "getTender",
+      "publishTender",
+      "closeTender",
+      "getReadyList",
+      "getConfig",
+      "createTender",
+      "updateTender",
+      "getTenderPreview",
+      "getTenderDocuments",
+      "addTenderDocument",
+      "deleteTenderDocument",
+      "getTenderVersions",
+      "deleteTender",
+      "getBOQ",
+      "generateNIT",
+      "DRAFT_FIELD_COLS"
+    ],
+    "tables": [
+      "Abstract",
+      "AuditLog",
+      "EstimateDetails",
+      "EstimateHeader",
+      "ItemMaster",
+      "Notification",
+      "Tender",
+      "TenderConfig",
+      "TenderDocuments",
+      "TenderVersion",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/userController.js",
+    "lines": 334,
+    "sha256": "7630f36bb923b88fc8d0cd2db3aedb246bc066a89dbd2d11806296e484233602",
+    "exports": [
+      "listUsers",
+      "getUser",
+      "createUser",
+      "updateUser",
+      "setUserStatus",
+      "assignScope",
+      "updateScope",
+      "removeScope",
+      "getScopeAudit",
+      "getAssignments",
+      "getMyScope"
+    ],
+    "tables": [
+      "Circles",
+      "Divisions",
+      "Regions",
+      "Users",
+      "Wards",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/controllers/workflowController.js",
+    "lines": 2718,
+    "sha256": "4f1cf0a9a8e8a30d1af2584fca76a3d2659af187ac5dfc4c581cd52d537e6d39",
+    "exports": [
+      "requestSubmitOtp",
+      "submitEstimate",
+      "revertEstimate",
+      "approveEstimate",
+      "requestDgmApproveOtp",
+      "verifyDgmApprove",
+      "requestSignatureOtp",
+      "signAndAuditEstimate",
+      "requestCgmSubmitOtp",
+      "verifyCgmSubmit",
+      "requestDopApproveOtp",
+      "verifyDopApprove",
+      "requestEdApproveOtp",
+      "verifyEdApprove",
+      "requestMdFinalOtp",
+      "verifyMdFinal",
+      "publishTender",
+      "selectAgency",
+      "startWork",
+      "completeWork",
+      "submitBill",
+      "archiveComplete",
+      "getWorkflow",
+      "getPendingApprovals",
+      "generateFCN",
+      "generateAdminSanction",
+      "assignTsAuthority",
+      "approveTs",
+      "returnTs",
+      "reviewForwardGm",
+      "reviewForwardDgm",
+      "closeTender",
+      "technicalEval",
+      "financialEval",
+      "identifyL1",
+      "createAward",
+      "issueWorkOrder",
+      "recordAgreement",
+      "returnToFCN",
+      "returnToDirector",
+      "returnToGM",
+      "returnToDGM",
+      "sendNotification",
+      "formatIstTime"
+    ],
+    "tables": [
+      "Abstract",
+      "AdministrativeSanction",
+      "Agency",
+      "AuditLog",
+      "EstimateDetails",
+      "EstimateHeader",
+      "FCN",
+      "Notification",
+      "SignatureOTP",
+      "TechnicalSanction",
+      "Tender",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/jobs/sla-checker.js",
+    "lines": 30,
+    "sha256": "cf33f4968b41599e5edf6cf7c894f3dc6b1837ca8618828409faabbd0c3429b4",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/middleware/auth.js",
+    "lines": 31,
+    "sha256": "570f8e79e5433b1cc8e9c3fc2f414e5d0b865162fcf9ede91e430114d109b5f3",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/middleware/rbac.js",
+    "lines": 219,
+    "sha256": "1a56c54236706d6eaf2cdc03bc89b6a948a1934663c1a35a9e8c5a7d03598e47",
+    "exports": [],
+    "tables": [
+      "Permission",
+      "Role",
+      "RolePermission",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/package.json",
+    "lines": 30,
+    "sha256": "6ab4621ecb423c9a85a2553994e5bb2d37e43ab0bd777668f36aa8e4e086cc66",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/agency.js",
+    "lines": 11,
+    "sha256": "28a831587db2a18d9c92ae0da49f6ae07089425dd23b141ad0545a6e57589c1d",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/audit.js",
+    "lines": 9,
+    "sha256": "767230fc30c8558fb25d6ed647ce8bc4810d7e931a600464fbc6a32057334db6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/auth.js",
+    "lines": 12,
+    "sha256": "c5b480f76418651fcaf4d100ca9c4a14e0519e8a2959ad7d0be318ea8d57c7c6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/bids.js",
+    "lines": 23,
+    "sha256": "dc3c223adacde6eea7d8a82c95074b8ebd6176ef2f56f7dc921a916a8dcf2db9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/billing.js",
+    "lines": 21,
+    "sha256": "cae1b6119fd9aba9adf2f0542c375820ac928b6615f0690dbeabe2df751597f2",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/dashboard.js",
+    "lines": 8,
+    "sha256": "4d0345be33ace6ee308ef2cfeec18258940657e71370b1585585f173a41e475f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/deletedEstimates.js",
+    "lines": 11,
+    "sha256": "39c65fd4226c90c65761e4a3fefa7ec1e69df2fec28a1ee1d0741c1aea19900c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/estimateDocuments.js",
+    "lines": 13,
+    "sha256": "3c2f4e3cab6c0b566dac4bbf045bb48ddfc153b66e766e443f32991b40eaea55",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/estimates.js",
+    "lines": 15,
+    "sha256": "00208a68919444ad1f31270c1ee1bf74c3e0636bd15d034e0eb51c5a6f93f25b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/exports.js",
+    "lines": 13,
+    "sha256": "738a7d652d86b5d0a34434a6c4eec05bd9e18b1b46e7e766964c7e561bd8a8cf",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/finance.js",
+    "lines": 15,
+    "sha256": "cd894e2bcda40a73d04c4771e837961dcc5b46d90f3aa44a771b1d8345d690d0",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/items.js",
+    "lines": 14,
+    "sha256": "a33370dbc9d5b8e236c6157955dc1558a8363f3edba75332cea75ca75581e950",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/loa.js",
+    "lines": 15,
+    "sha256": "167a17000127a482984baf3f313ad6956fd5423493b0407004a95f9b6d8814a9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/lookups.js",
+    "lines": 14,
+    "sha256": "558772022e19bcb999a251b9a946290da237deb39393ff220d95853a53edb779",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/measurement.js",
+    "lines": 12,
+    "sha256": "b40928de405d2a27ac8af1f0aaabb92a9a9bb75b09c43c367c5dbfc162222eff",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/notifications.js",
+    "lines": 11,
+    "sha256": "052f9fbe3f020ba7eb0ae81b20de3ac679ab4276a503c2f09a37928eea53143f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/progress.js",
+    "lines": 11,
+    "sha256": "f74b91a8bbe8df2f6205263694350369def40e02d31e2ebd4fb0a777b5a4f23f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/progressPhotos.js",
+    "lines": 11,
+    "sha256": "7982e5679ec37012848ea1fa65a74bd6d5ff47b3a40e9e039b29701618c7df16",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/reports.js",
+    "lines": 22,
+    "sha256": "659f25819fd0bf7c4106e11bdfe9b39624808f7cbf5ac2a6d60f08336df5716e",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/roles.js",
+    "lines": 14,
+    "sha256": "b35781e4fc88dd8b15ffce4243890a1c8bed5dccba0be463909d8bf75c2eb30d",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/tender.js",
+    "lines": 32,
+    "sha256": "54e4854e60ea1cf0fe07c192e8127d2a2c3baeb6aa5001437c283b7649cd01a6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/users.js",
+    "lines": 18,
+    "sha256": "100e077f94dd4eb6592ad36869f71e0bde132f4195846f944dc6282f58e80cea",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/routes/workflow.js",
+    "lines": 52,
+    "sha256": "fb4dd8858db0f0f1c15dc5d2bb41b57f54cb3227af95ece25c77c062d9625887",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/sclean.js",
+    "lines": 21,
+    "sha256": "ce3bf217d2049064306b88c64ae9c7047735324b9a4788dcd66e229ae7d1ecb2",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/scounts.js",
+    "lines": 19,
+    "sha256": "6778a0c62fe522ba97d19f61109a3afcc304ea02baebe8fddf2b389cebc2d986",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/seeds/seed-locations.js",
+    "lines": 408,
+    "sha256": "6fcb6f683d83d50b6f5a1ee4ded0c94cffeec80a9223b62603dc66d1ad3f92f9",
+    "exports": [],
+    "tables": [
+      "Circles",
+      "Divisions",
+      "EstimateHeader",
+      "Regions",
+      "Users",
+      "Wards",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/seeds/seed-scope.js",
+    "lines": 290,
+    "sha256": "d70a3105594d5c13e962eefa57e0f480c9256371feeef57ad2adf2dda36d33c2",
+    "exports": [],
+    "tables": [
+      "AssignmentAudit",
+      "CGMCorporationAssignment",
+      "Circles",
+      "DGMDivisionAssignment",
+      "Divisions",
+      "GMZoneAssignment",
+      "ManagerCircleAssignment",
+      "Regions",
+      "Users",
+      "Wards",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/seeds/seed-sla.js",
+    "lines": 83,
+    "sha256": "9fbccc54765c94b702da0823f61cb5a282533b45ecd32386a33af6bfccb43d89",
+    "exports": [],
+    "tables": [
+      "EscalationRule",
+      "SlaDefinition"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/seeds/seed-sor-items-v4.js",
+    "lines": 425,
+    "sha256": "b81167ec196a928457b5315af8d0dc08ceaf7be10e5e02214d80f96751b7320c",
+    "exports": [],
+    "tables": [
+      "ItemMaster",
+      "ItemMasterRateHistory"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/server.js",
+    "lines": 18,
+    "sha256": "7a6d01d03d8fb51d2f915877e85875fe9f95ac106a94c94108f616e10681ac5d",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/services/locationScope.js",
+    "lines": 617,
+    "sha256": "4106e801069716039ed8c1f9b978c514a371d713d8c5a206846c65ee38e88d7b",
+    "exports": [],
+    "tables": [
+      "AssignmentAudit",
+      "CGMCorporationAssignment",
+      "Circles",
+      "DGMDivisionAssignment",
+      "Divisions",
+      "GMZoneAssignment",
+      "ManagerCircleAssignment",
+      "Regions",
+      "Users",
+      "Wards",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/sfks.js",
+    "lines": 17,
+    "sha256": "7d6cb6c18392fb5b2a1f441eebe58ccb4cffa570480fb8dcc01e425652175c33",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/sinspect.js",
+    "lines": 13,
+    "sha256": "a99ad2e1ea3b98f9e8b4498fa5f1758101bfbc3d6752927121262b3d55fd9e39",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/slist.js",
+    "lines": 7,
+    "sha256": "16f3d89a7d9f330404f3c45d30c3399dd2de97777ccd0fc41ce3da33acc4f47d",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/agreement-reconcile.test.js",
+    "lines": 413,
+    "sha256": "c67dd3fde670487839a8767250425bf1711a8af0999753fa1205b5cbf8d50ac0",
+    "exports": [],
+    "tables": [
+      "Agency",
+      "AuditLog",
+      "EstimateHeader",
+      "Notification",
+      "Tender",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/billingdashboard.test.js",
+    "lines": 313,
+    "sha256": "3f7bcf7ddae190c57a00391480aa38034c3203a049369782344e2dfd3d278935",
+    "exports": [],
+    "tables": [
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/cleanup.js",
+    "lines": 77,
+    "sha256": "b53bf39638d48ec079935e1df91b409c61c3ff8febc0499bbe4e6be415170e43",
+    "exports": [],
+    "tables": [
+      "Abstract",
+      "AdministrativeSanction",
+      "Agency",
+      "AgencyEvaluation",
+      "AuditLog",
+      "Bid",
+      "Billing",
+      "BillingPayments",
+      "Contractor",
+      "EstimateAdditionalItem",
+      "EstimateDetails",
+      "EstimateDocuments",
+      "EstimateHeader",
+      "EstimateLSProvision",
+      "FCN",
+      "FinanceWorkflow",
+      "LetterOfAward",
+      "MeasurementBook",
+      "Notification",
+      "SignatureOTP",
+      "TechnicalSanction",
+      "Tender",
+      "TenderDocuments",
+      "TenderEvaluation",
+      "Users",
+      "Versions",
+      "WorkProgress",
+      "WorkProgressImages",
+      "WorkProgressPhotos",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/dashboard.test.js",
+    "lines": 283,
+    "sha256": "7930b75dc6aa879fa714b5de56644f4dd46cc773acf5acd2034d0632b69d73a4",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/dgm-forward.test.js",
+    "lines": 209,
+    "sha256": "9db69b13077322699cdf7ee5f29194b9d7dbb6aed671ee5963f20391f9f579e2",
+    "exports": [],
+    "tables": [
+      "AuditLog",
+      "EstimateHeader",
+      "Notification",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/estimate-edit-permission.test.js",
+    "lines": 212,
+    "sha256": "c3566b0d92f206eba31da9b64c064ba5bbbd93ece472ebbd5caf37ba7436c76e",
+    "exports": [],
+    "tables": [
+      "Circles",
+      "Divisions",
+      "ManagerCircleAssignment",
+      "Users",
+      "Wards",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/estimateDocuments.test.js",
+    "lines": 177,
+    "sha256": "3d8082c325a1c3c2ac7976b1a6833294319ec1939a5aa7c84a7033390514c454",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/evalauthority.test.js",
+    "lines": 243,
+    "sha256": "686d24f127d2c727132df869089ca4a70495bf2c622c874a0b71f5238de80bbd",
+    "exports": [],
+    "tables": [
+      "Bid",
+      "Tender",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/golden.test.js",
+    "lines": 896,
+    "sha256": "b5bbe462fcb04eadd34062384d9412e2a9a974c63556cc34f06ab22ba1962abf",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/helpers.js",
+    "lines": 10,
+    "sha256": "c83c17314d72fc8069e39ee76b3b969aff1413ea77391cf1487ac6e3c28bbc36",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/loa.test.js",
+    "lines": 257,
+    "sha256": "ad1827259a321b0cc3dc08fa17e95fa2165c1d85a0c7e320d19904ed3e192842",
+    "exports": [],
+    "tables": [
+      "AuditLog",
+      "LetterOfAward"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/locationscope.test.js",
+    "lines": 177,
+    "sha256": "4383354cb8d0c105c3cf4446afb4d3aaeb2187034f13f2307cfa7939a711d803",
+    "exports": [],
+    "tables": [
+      "EstimateHeader"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/mdfinal.test.js",
+    "lines": 238,
+    "sha256": "cc3b62b9b4185f0942d343afe30a73a613fadf5f89e64f2e2ec8af17423e999f",
+    "exports": [],
+    "tables": [
+      "Abstract",
+      "AuditLog",
+      "EstimateDetails",
+      "EstimateHeader",
+      "Notification",
+      "SignatureOTP",
+      "Tender",
+      "Users",
+      "Versions",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/measurement.test.js",
+    "lines": 293,
+    "sha256": "f7f01f5b87be9e5fd5b9fbe4282cddf1f4e5c7bad7cfcd42b7e5a6e30bd005e5",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/new-endpoints.test.js",
+    "lines": 101,
+    "sha256": "f882b6eecfb4f7fc641d5cb7e7498d7c369f733df906a47018917115e5215b95",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/notification.test.js",
+    "lines": 274,
+    "sha256": "5a68bc2d2e5912e78946a9ebd6e501cc0b66b200d6919b2bf7475522a148611d",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/otp-delivery.test.js",
+    "lines": 248,
+    "sha256": "3c7f00fa791c2630f442befc4b1a60454b444cdac66f40f5cb7f14565a965093",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/pdfparity.test.js",
+    "lines": 89,
+    "sha256": "542edf6fd5c8695f4e0c99454b1a60cc612771e632ba7c3318a84613f1fde45b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/permissions.test.js",
+    "lines": 132,
+    "sha256": "92f054acc7d146113610358cc3b7885f0f11c7d347b411b3a1474aa1eb8bfab9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/phase3c.test.js",
+    "lines": 333,
+    "sha256": "132e7e11059728405cf3e0eae1b0ff5ba8595eb40e384c732931c43fc0012eeb",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/phase4.test.js",
+    "lines": 748,
+    "sha256": "177843d0ffc454c06a5f9f728eaed9cc82cc7dec4545f617f07b45f3820a5781",
+    "exports": [],
+    "tables": [
+      "Agency",
+      "AuditLog",
+      "Billing",
+      "EscalationRule",
+      "EstimateHeader",
+      "FinanceWorkflow",
+      "LoginAudit",
+      "Notification",
+      "PasswordChangeAudit",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SignatureOTP",
+      "SlaDefinition",
+      "Tender",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/pipeline.test.js",
+    "lines": 344,
+    "sha256": "0a5140f121bce27276e153d4c04aa6ebb87218859b07bc1eb9c493c41c999f94",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/procurement.test.js",
+    "lines": 572,
+    "sha256": "a1966569e234db7e48e7980a2e8abad5060c272d86fb9e088a973055463efc3c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/progress-photos.test.js",
+    "lines": 187,
+    "sha256": "d964e392dd2c654822736a6ad60bf4bb6d52fece4ddd5fbb12800c0bd597c457",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/regression.test.js",
+    "lines": 618,
+    "sha256": "dcd2580da057776ba20513d315cf1b9faee5e2990437033155f0180416446d92",
+    "exports": [],
+    "tables": [
+      "Agency",
+      "SignatureOTP",
+      "Tender",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/regression500.test.js",
+    "lines": 108,
+    "sha256": "251cfd2bfa1b263b3d736b4b6a25f94fea93dcacd5ea978b264731de9a8dc14f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/runtime-audit.cjs",
+    "lines": 292,
+    "sha256": "72d4a5e0b8589a47dae785590f73280e0de300303794f3a9628d88e9de5873d6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/sanction-number.test.js",
+    "lines": 186,
+    "sha256": "4b8d853adb999abec920009b383afe2de1b6e646ab6fa323dc48fc63762168f9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/t3.test.js",
+    "lines": 355,
+    "sha256": "5a2e70162747cd29e578d0df95146b511d5be3d50afe192c66bd24736f183045",
+    "exports": [],
+    "tables": [
+      "AuditLog",
+      "BidDocument",
+      "Notification",
+      "Tender",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/tenderdraft.test.js",
+    "lines": 323,
+    "sha256": "740dbbf91fe6736a07cac906db5627e6acaae5ebf2538296e6f2bca17384f7c7",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/tenderpipeline.test.js",
+    "lines": 351,
+    "sha256": "3fe42db6ed33d7d9a187b3af41afd14a7848cc7493d8a75a3d0b0d55f78e0b7b",
+    "exports": [],
+    "tables": [
+      "Agency",
+      "AuditLog",
+      "Bid",
+      "Notification",
+      "Tender",
+      "TenderEvaluation",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/ts.test.js",
+    "lines": 289,
+    "sha256": "802e9d1528ae1623030f2fa0e802de10d65c59a4875e10fe3aef8d0276c3ec0f",
+    "exports": [],
+    "tables": [
+      "Permission",
+      "Role",
+      "RolePermission",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/workexecution.test.js",
+    "lines": 238,
+    "sha256": "91e7be5840459f68533d529e54dc7b3fb253e52488eda229f90c983917ee3360",
+    "exports": [],
+    "tables": [
+      "Agency",
+      "AuditLog",
+      "EstimateHeader",
+      "MeasurementBook",
+      "Users",
+      "WorkProgress",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/tests/workflow-transitions.test.js",
+    "lines": 373,
+    "sha256": "8d4820d441b9437ce9fa4622e71de663a4ef57a9b7cc1c8d02c1611c7a8284ef",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/calc.js",
+    "lines": 58,
+    "sha256": "d05b1aefbf0bdb6221b7cfc3da60e4ffdc204d41546c38d87352f03c386ba03f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/completePdfExporter.js",
+    "lines": 431,
+    "sha256": "23e268546c0b8107d72bdfa4ed63c0a1a33fcee2c6fd30feb254b9ef916ba31a",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/devOtpLog.js",
+    "lines": 35,
+    "sha256": "79918bb43dd99ab45b77a1b0cc5cd078e0616312f756307be56ee932b37fd4e1",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/emailTemplate.js",
+    "lines": 380,
+    "sha256": "be0ac80764f6c45bb7ab1df4ef41079fe424367ab63a0e003536451278841e74",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/estimateScope.js",
+    "lines": 156,
+    "sha256": "caff85b5cf3bf761268e7e9c926a9b11f17d9a7a28749ef0ad808e1e17dc203a",
+    "exports": [],
+    "tables": [
+      "EstimateHeader",
+      "Users",
+      "Workflow"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/fcnNo.js",
+    "lines": 17,
+    "sha256": "0896df65b3bed8f913fe41c492fa133f6308f71f2676949fe101238406b37adb",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/format.js",
+    "lines": 28,
+    "sha256": "e7e4b2c168d9dcdf0806bae72399edd8a57a39d4a52adf4e244b6fe95c9fb41f",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/locations.js",
+    "lines": 28,
+    "sha256": "d1cb1498c70b2006821e41ce6d5b281ab8c6b3d76089ed8149920fbc9c0dd01b",
+    "exports": [],
+    "tables": [
+      "Circles",
+      "Divisions",
+      "Regions",
+      "Wards",
+      "Zones"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/mailer.js",
+    "lines": 105,
+    "sha256": "8c253bc01c66ed8be3b775def728b8c0853723525fd30b3a1456ff794f43c06f",
+    "exports": [],
+    "tables": [
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/nitPdfExporter.js",
+    "lines": 108,
+    "sha256": "c7482fa1e75ca7ddc9483be9a3adbec8373031f79be1f053f9ccdcbd5d505f78",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/numberToWords.js",
+    "lines": 63,
+    "sha256": "94299b0b783a0babd259fdc9839fb70314de57b68c06b5da4efc972ff12c5c9d",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/otp.js",
+    "lines": 11,
+    "sha256": "6c04d3f50aa470c9d7f73751fb11a5d8197f1fe6fdbe5c04008f53ffdbd91922",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/otpDelivery.js",
+    "lines": 36,
+    "sha256": "1d57572704f00b7e6977d400f273c812210d10e968b481bd9670466ee0405df6",
+    "exports": [],
+    "tables": [
+      "SignatureOTP"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/sanctionNo.js",
+    "lines": 78,
+    "sha256": "016353b75b4ba9134a4a496bc0c000452c7abf9f501ee7a5615a5fe14be2dbd2",
+    "exports": [],
+    "tables": [
+      "SanctionSequence"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/security.js",
+    "lines": 102,
+    "sha256": "1dabf8ff27297f3a2565728e3fb676edff8668bee5a2b0f8b9bdea9bb00463bc",
+    "exports": [],
+    "tables": [
+      "LoginAudit",
+      "PasswordChangeAudit"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/sla.js",
+    "lines": 281,
+    "sha256": "e0afeac11097a0da735b477d76699c4fcb54577d07d1b586e6e1087b3798a3cf",
+    "exports": [],
+    "tables": [
+      "AuditLog",
+      "EscalationLog",
+      "EscalationRule",
+      "Notification",
+      "SlaDefinition",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/tenderNo.js",
+    "lines": 51,
+    "sha256": "244f70b94f45eb627b10638ab682eec63f55a075b0fa049d1b8557cfdf49e2db",
+    "exports": [],
+    "tables": [
+      "Tender"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/tenderReady.js",
+    "lines": 78,
+    "sha256": "6ba3fc3cce655e10898d727117abcbb48006315c06616bbe1594c2f1880f8e85",
+    "exports": [],
+    "tables": [
+      "Abstract",
+      "AdministrativeSanction",
+      "EstimateHeader",
+      "FCN",
+      "TechnicalSanction",
+      "Tender",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/tenderState.js",
+    "lines": 145,
+    "sha256": "5ecdd0fbc033ade7025dd5af8d6cb0a3b5fce613ed071fe95ef761ccffd1955f",
+    "exports": [
+      "PUBLISHED",
+      "BID_OPEN",
+      "BIDS_CLOSED",
+      "OPENING",
+      "TECH_EVAL_PENDING",
+      "TECH_EVAL",
+      "FIN_EVAL_PENDING",
+      "FIN_EVAL",
+      "L1_IDENTIFIED",
+      "WORK_AWARDED",
+      "WORK_ORDER_ISSUED",
+      "AGREEMENT_EXECUTED",
+      "effectiveStatus",
+      "effectiveStatusForDisplay",
+      "persistExpiry",
+      "notifyOpeningAuthority",
+      "isEvalAuthority",
+      "capabilities"
+    ],
+    "tables": [
+      "AuditLog",
+      "Notification",
+      "Tender",
+      "Users"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/tsNo.js",
+    "lines": 26,
+    "sha256": "a28f6415f1dcb8367a43b008779ed93708536fe05898bb71cab0133e60702913",
+    "exports": [],
+    "tables": [
+      "TechnicalSanction"
+    ],
+    "apiCalls": []
+  },
+  {
+    "path": "server/utils/workbookExporter.js",
+    "lines": 702,
+    "sha256": "c650687a38146830d1a02a5bf398ac9fa80224f312117f345b8be681facc3c00",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "setup.ps1",
+    "lines": 45,
+    "sha256": "8bf8689f37e9fed5cdf461788e30763cbd34cf882cf05da1332598fc475fdf10",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "setup.sh",
+    "lines": 40,
+    "sha256": "4c6031163500df1af76b9f5d0f426d0785541e30c24b414d4451f7060813a388",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "start.ps1",
+    "lines": 32,
+    "sha256": "9b916dd80365c5a09547e80b3cf9e5c4eea4842ecbea66de13296b5fe4ef6742",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "start.sh",
+    "lines": 35,
+    "sha256": "722238ecc85f35e5a5a559767dc3e2d0ba07c7b70708525d8e8e30caf92c2830",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/01-login.spec.js",
+    "lines": 82,
+    "sha256": "f21c12771e0b5b429cb57adb7ba3b85924b3cbb222fe94b585806ec201f3069c",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/02-tender-draft.spec.js",
+    "lines": 415,
+    "sha256": "35a6663f551cf9469e132541d57505295fa88f696c477144565814a91e643e3b",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/03-tender-bid.spec.js",
+    "lines": 355,
+    "sha256": "3388fc4c460c5c8b8aaf1dda96150c61fd619d76aa5d95bc9c06844f1c056f64",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/04-golden-lifecycle.spec.js",
+    "lines": 597,
+    "sha256": "813ead3ad37d032215616811bb695f8f12f0942523245bbeb1af986a81d640c6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/05-error-states.spec.js",
+    "lines": 35,
+    "sha256": "5170c28cb2e76ee32736f01d2e46bd78a85813f1a287c11d31d88da49ed51eca",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/06-dashboard-integrity.spec.js",
+    "lines": 76,
+    "sha256": "8dba114e5b85d0cc905ed22c916f69a6f1a4f4c566babeb835ba3c4c98e064f0",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/07-workflow-progress.spec.js",
+    "lines": 96,
+    "sha256": "8fdbda5cfa7c23462797e2d5aa7c4d67030dcb6aa0e99c15d8aeafc35576ada6",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/08-officer-data-flow.spec.js",
+    "lines": 103,
+    "sha256": "3fa6ab2386433f958a3d68754cc39a376a42bd80ac2da46ba1813b96e4149704",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/09-director-agency-selection.spec.js",
+    "lines": 31,
+    "sha256": "791eeed589b8c5bba0a7ff1027c66b224ee2a1d598a9c73676feebc86a9be8bf",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/10-award-pipeline.spec.js",
+    "lines": 109,
+    "sha256": "3e3cd750c68fdb17b7e7a5f5f4475656ff47d1a4d5dbb31b61b2dbc6cf9039ad",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/11-eval-award-negatives.spec.js",
+    "lines": 149,
+    "sha256": "7ba2bcd9a219ffd93231077b1d726bb731e5957f544153c6d062e61ab028f4d9",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/12-p1-critical-journeys.spec.js",
+    "lines": 141,
+    "sha256": "7b81562c4098b0f8d7bd2cc08cf57112b2841e55f15561e4a90cbdfe15f680c5",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  },
+  {
+    "path": "tests/e2e/helpers.js",
+    "lines": 129,
+    "sha256": "ffbf7cc377bc4238a1e60aae33a835598b2af4b76d37219f4d8e4244dfe60f94",
+    "exports": [],
+    "tables": [],
+    "apiCalls": []
+  }
+]

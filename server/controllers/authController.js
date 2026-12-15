@@ -2,13 +2,13 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 const { JWT_SECRET } = require('../middleware/auth');
-const { getPermissions } = require('../middleware/rbac');
+const { loadPermissions } = require('../middleware/rbac');
 const { checkLoginRateLimit, recordLoginAttempt, auditLogin, auditPasswordChange } = require('../utils/security');
 
 exports.login = async (req, res, next) => {
   try {
     const { username, password } = req.body;
-    if (!username || !password) {
+    if (typeof username!=='string'||typeof password!=='string'||!username||!password||username.length>200||password.length>1024) {
       return res.status(400).json({ error: 'Username and password are required' });
     }
 
@@ -26,7 +26,7 @@ exports.login = async (req, res, next) => {
       `SELECT "UserID","Username","PasswordHash","Name","Designation","DesignationTitle",
               "EmployeeCode","EffectiveFrom","EffectiveTo",
               "RegionID","ZoneID","DivisionID","CircleID","WardID",
-              "MobileNumber","Email"
+              "MobileNumber","Email","IsActive"
        FROM "Users" WHERE "Username" = $1 AND "IsActive" IS NOT FALSE`,
       [username]
     );
@@ -61,7 +61,7 @@ exports.login = async (req, res, next) => {
 
     // Carries the role's permission keys + location scope so the client can
     // gate UI actions with the same canPerform rule the API enforces.
-    const perms = await getPermissions();
+    const perms = await loadPermissions();
     const permissions = perms[user.Designation] ? [...perms[user.Designation]] : [];
 
     res.json({
@@ -125,19 +125,18 @@ exports.getProfile = async (req, res, next) => {
       `SELECT "UserID","Username","Name","Designation","DesignationTitle",
               "EmployeeCode","EffectiveFrom","EffectiveTo",
               "RegionID","ZoneID","DivisionID","CircleID","WardID",
-              "MobileNumber","Email"
+              "MobileNumber","Email","IsActive"
        FROM "Users" WHERE "UserID" = $1`,
       [req.user.UserID]
     );
     if (result.rows.length === 0) {
       return res.status(404).json({ error: 'User not found' });
     }
-    const perms = await getPermissions();
     const profile = result.rows[0];
     res.json({
       ...profile,
       IsActive: profile.IsActive !== false,
-      Permissions: perms[profile.Designation] ? [...perms[profile.Designation]] : [],
+      Permissions: req.user.Permissions || [],
     });
   } catch (err) {
     next(err);

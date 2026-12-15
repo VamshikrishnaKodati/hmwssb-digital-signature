@@ -1,0 +1,11 @@
+{
+  "estimateId": 5013,
+  "publicationId": "d08ab1d0-77f9-49fd-b439-bded769b865f",
+  "billId": 105,
+  "billAmount": 30516,
+  "items": 3,
+  "pdfBytes": 2368,
+  "status": "SubmittedToFinance",
+  "syntheticOnly": true,
+  "actualApiTransitions": true
+}

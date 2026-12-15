@@ -21,9 +21,9 @@ function canAct(designation, currentStatus) {
   return actions.includes(currentStatus);
 }
 
-async function financeAuditLog(estimateId, userId, action, remarks) {
+async function financeAuditLog(estimateId, userId, action, remarks, client = db) {
   if (!estimateId) return;
-  await db.query(
+  await client.query(
     `INSERT INTO "AuditLog" ("EstimateID","UserID","Action","Remarks")
      VALUES ($1,$2,$3,$4)`,
     [estimateId, userId, action, remarks]
@@ -40,10 +40,10 @@ async function financeNotify(estimateId, toUserId, type, message) {
   } catch (_) {}
 }
 
-async function financeWorkflowLog(estimateId, fromUserId, toUserId, action, version, remarks) {
-  await db.query(
+async function financeWorkflowLog(estimateId, fromUserId, toUserId, action, version, remarks, client = db) {
+  await client.query(
     `INSERT INTO "Workflow" ("EstimateID","FromUserID","ToUserID","Action","Version","OTPVerified","Remarks")
-     VALUES ($1,$2,$3,$4,$5,TRUE,$6)`,
+     VALUES ($1,$2,$3,$4,$5,FALSE,$6)`,
     [estimateId, fromUserId, toUserId, action, version || 1, remarks]
   );
 }
@@ -167,215 +167,89 @@ exports.listAwaitingInward = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-exports.createInward = async (req, res, next) => {
-  try {
-    if (req.user.Designation !== 'FinanceClerk')
-      return res.status(403).json({ error: 'Only FinanceClerk can create inward records' });
 
-    const { BillID, InwardNumber, Remarks } = req.body;
-    if (!BillID) return res.status(400).json({ error: 'BillID is required' });
+function fail(status,message) {throw Object.assign(new Error(message),{status});}
 
-    const bill = await db.query(
-      `SELECT b.*, eh."EstimateID" FROM "Billing" b
-       JOIN "EstimateHeader" eh ON eh."EstimateID" = b."EstimateID"
-       WHERE b."BillID" = $1`, [BillID]
-    );
-    if (!bill.rows.length) return res.status(404).json({ error: 'Bill not found' });
-    const b = bill.rows[0];
+// Reply only after the locked state, payment, audit and SLA updates commit.
+function financeAction(action,status=200) {
+  return async(req,res,next)=>{
+    const client=await db.getClient().catch(next);if(!client)return;
+    try{await client.query('BEGIN');const result=await action(req,client);await client.query('COMMIT');res.status(status).json(result);}
+    catch(error){await client.query('ROLLBACK');if(error.status)res.status(error.status).json({error:error.message});else next(error);}
+    finally{client.release();}
+  };
+}
+async function lockedFinance(client,id) {
+  if(!Number.isSafeInteger(Number(id))||Number(id)<1)fail(400,'Invalid finance record');
+  const f=(await client.query(`SELECT * FROM "FinanceWorkflow" WHERE "FinanceID"=$1 FOR UPDATE`,[id])).rows[0];
+  if(!f)fail(404,'Finance record not found');return f;
+}
+async function changeSla(client,id,stage) {
+  await stopSla(id,'FinanceWorkflow','actioned',client);
+  if(stage)await startSla('Finance',stage,id,'FinanceWorkflow',false,client);
+}
 
-    if (b.Status !== 'SubmittedToFinance')
-      return res.status(400).json({ error: `Bill must be forwarded by GM (With Finance) before inward. Current status: ${b.Status}.` });
+exports.createInward=financeAction(async(req,client)=>{
+  if(req.user.Designation!=='FinanceClerk')fail(403,'Only FinanceClerk can create inward records');
+  const {BillID,InwardNumber,Remarks}=req.body;
+  if(!Number.isSafeInteger(Number(BillID))||Number(BillID)<1)fail(400,'A valid BillID is required');
+  const b=(await client.query(`SELECT * FROM "Billing" WHERE "BillID"=$1 FOR UPDATE`,[BillID])).rows[0];
+  if(!b)fail(404,'Bill not found');
+  if(b.Status!=='SubmittedToFinance')fail(400,'Bill must be forwarded by GM (With Finance) before inward. Current status: '+b.Status);
+  if((await client.query(`SELECT 1 FROM "FinanceWorkflow" WHERE "BillID"=$1`,[BillID])).rows.length)fail(409,'Finance record already exists for this bill');
+  const f=(await client.query(`INSERT INTO "FinanceWorkflow" ("BillID","EstimateID","InwardNumber","InwardDate","ReceivedBy","Amount","Status","CurrentOwner","Remarks") VALUES ($1,$2,$3,now(),$4,$5,'Inward',$4,$6) RETURNING *`,[BillID,b.EstimateID,InwardNumber||null,req.user.UserID,b.NetAmount,Remarks||null])).rows[0];
+  await financeAuditLog(f.EstimateID,req.user.UserID,'FinanceInward','Finance inward created for bill '+(b.BillNo||BillID)+'. Inward: '+(InwardNumber||'N/A')+'.',client);
+  await financeWorkflowLog(f.EstimateID,req.user.UserID,req.user.UserID,'FinanceInward',1,'Bill inwarded by Finance Clerk. Inward: '+(InwardNumber||'N/A'),client);
+  await startSla('Finance','Inward',f.FinanceID,'FinanceWorkflow',false,client);return f;
+},201);
 
-    const existing = await db.query(
-      'SELECT "FinanceID" FROM "FinanceWorkflow" WHERE "BillID" = $1', [BillID]
-    );
-    if (existing.rows.length)
-      return res.status(409).json({ error: 'Finance record already exists for this bill' });
+exports.verifyFinance=financeAction(async(req,client)=>{
+  const designation=req.user.Designation;
+  if(!['FinanceClerk','FinanceManager'].includes(designation))fail(403,'Only FinanceClerk or FinanceManager can verify');
+  const f=await lockedFinance(client,req.params.id);
+  if(f.Status!=='Inward')fail(409,'Cannot verify. Current status: '+f.Status);
+  // Preserve the existing stage-role rule; FinanceManager verification needs a policy decision.
+  if(!canAct(designation,f.Status))fail(403,designation+' cannot verify at this stage');
+  const row=(await client.query(`UPDATE "FinanceWorkflow" SET "VerifiedBy"=$1,"VerifiedDate"=now(),"Status"='Verification',"UpdatedDate"=now(),"Remarks"=COALESCE($2,"Remarks") WHERE "FinanceID"=$3 RETURNING *`,[req.user.UserID,req.body.Remarks||null,f.FinanceID])).rows[0];
+  await financeAuditLog(f.EstimateID,req.user.UserID,'FinanceVerified','Bill verified by '+designation+' ('+req.user.Name+'). Status: Inward to Verification.',client);
+  await changeSla(client,f.FinanceID,'Verification');return row;
+});
 
-    const result = await db.query(
-      `INSERT INTO "FinanceWorkflow"
-       ("BillID","EstimateID","InwardNumber","InwardDate","ReceivedBy","Amount","Status","CurrentOwner","Remarks")
-       VALUES ($1,$2,$3,now(),$4,$5,'Inward',$4,$6) RETURNING *`,
-      [BillID, b.EstimateID, InwardNumber || null, req.user.UserID, b.NetAmount, Remarks || null]
-    );
+exports.recommendFinance=financeAction(async(req,client)=>{
+  if(req.user.Designation!=='FinanceManager')fail(403,'Only FinanceManager can recommend');
+  const f=await lockedFinance(client,req.params.id);
+  if(f.Status!=='Verification')fail(409,'Cannot recommend. Current status: '+f.Status+'. Bill must be verified first.');
+  const head=(await client.query(`SELECT "UserID" FROM "Users" WHERE "Designation"='FinanceHead' AND "IsActive"=TRUE ORDER BY "UserID" LIMIT 1`)).rows[0];
+  if(!head)fail(400,'No active FinanceHead user found in system');
+  const row=(await client.query(`UPDATE "FinanceWorkflow" SET "RecommendedBy"=$1,"RecommendedDate"=now(),"Status"='Recommended',"CurrentOwner"=$2,"UpdatedDate"=now(),"Remarks"=COALESCE($3,"Remarks") WHERE "FinanceID"=$4 RETURNING *`,[req.user.UserID,head.UserID,req.body.Remarks||null,f.FinanceID])).rows[0];
+  await financeAuditLog(f.EstimateID,req.user.UserID,'FinanceRecommended','Bill recommended by FinanceManager ('+req.user.Name+'). Forwarded to FinanceHead.',client);
+  await financeWorkflowLog(f.EstimateID,req.user.UserID,head.UserID,'FinanceRecommended',1,'Finance recommended. Forwarded to FinanceHead for approval.',client);
+  await changeSla(client,f.FinanceID,'Recommended');
+  await client.query(`INSERT INTO "Notification" ("EstimateID","ToUserID","Type","Message") VALUES ($1,$2,'FinanceRecommended',$3)`,[f.EstimateID,head.UserID,'Bill '+f.BillID+' recommended by Finance Manager. Awaiting your approval.']);return row;
+});
 
-    const fw = result.rows[0];
-    await financeAuditLog(fw.EstimateID, req.user.UserID, 'FinanceInward',
-      `Finance inward created for bill ${b.BillNo || BillID}. Inward: ${InwardNumber || 'N/A'}.`);
-    await financeWorkflowLog(fw.EstimateID, req.user.UserID, req.user.UserID, 'FinanceInward', 1,
-      `Bill inwarded by Finance Clerk. Inward: ${InwardNumber || 'N/A'}`);
+exports.approveFinance=financeAction(async(req,client)=>{
+  if(!req.user.Permissions?.includes('finance.approve'))fail(403,'You do not have permission to approve finance');
+  const f=await lockedFinance(client,req.params.id);
+  if(f.Status!=='Recommended')fail(409,'Cannot approve. Current status: '+f.Status+'. Bill must be recommended first.');
+  const row=(await client.query(`UPDATE "FinanceWorkflow" SET "ApprovedBy"=$1,"ApprovedDate"=now(),"Status"='Approved',"CurrentOwner"=$1,"UpdatedDate"=now(),"Remarks"=COALESCE($2,"Remarks") WHERE "FinanceID"=$3 RETURNING *`,[req.user.UserID,req.body.Remarks||null,f.FinanceID])).rows[0];
+  await financeAuditLog(f.EstimateID,req.user.UserID,'FinanceApproved','Bill approved by FinanceHead ('+req.user.Name+'). Ready for cheque issuance.',client);
+  await financeWorkflowLog(f.EstimateID,req.user.UserID,req.user.UserID,'FinanceApproved',1,'Finance approved by FinanceHead. Ready for cheque issuance.',client);
+  await changeSla(client,f.FinanceID,'Approved');return row;
+});
 
-    // Start SLA for Inward stage
-    await startSla('Finance', 'Inward', fw.FinanceID, 'FinanceWorkflow');
-
-    res.status(201).json(fw);
-  } catch (err) { next(err); }
-};
-
-exports.verifyFinance = async (req, res, next) => {
-  try {
-    const designation = req.user.Designation;
-    if (designation !== 'FinanceClerk' && designation !== 'FinanceManager')
-      return res.status(403).json({ error: 'Only FinanceClerk or FinanceManager can verify' });
-
-    const { id } = req.params;
-    const { Remarks } = req.body;
-
-    const fw = await db.query('SELECT * FROM "FinanceWorkflow" WHERE "FinanceID" = $1', [id]);
-    if (!fw.rows.length) return res.status(404).json({ error: 'Finance record not found' });
-    const f = fw.rows[0];
-
-    if (f.Status !== 'Inward')
-      return res.status(409).json({ error: `Cannot verify. Current status: ${f.Status}` });
-    if (!canAct(designation, f.Status))
-      return res.status(403).json({ error: `${designation} cannot verify at this stage` });
-
-    const result = await db.query(
-      `UPDATE "FinanceWorkflow"
-       SET "VerifiedBy" = $1, "VerifiedDate" = now(), "Status" = 'Verification',
-           "UpdatedDate" = now(), "Remarks" = COALESCE($2, "Remarks")
-       WHERE "FinanceID" = $3 RETURNING *`,
-      [req.user.UserID, Remarks || null, id]
-    );
-
-    await financeAuditLog(f.EstimateID, req.user.UserID, 'FinanceVerified',
-      `Bill verified by ${designation} (${req.user.Name}). Status: Inward → Verification.`);
-
-    // Stop Inward SLA, start Verification SLA
-    await stopSla(id, 'FinanceWorkflow', 'actioned');
-    await startSla('Finance', 'Verification', id, 'FinanceWorkflow');
-
-    res.json(result.rows[0]);
-  } catch (err) { next(err); }
-};
-
-exports.recommendFinance = async (req, res, next) => {
-  try {
-    if (req.user.Designation !== 'FinanceManager')
-      return res.status(403).json({ error: 'Only FinanceManager can recommend' });
-
-    const { id } = req.params;
-    const { Remarks } = req.body;
-
-    const fw = await db.query('SELECT * FROM "FinanceWorkflow" WHERE "FinanceID" = $1', [id]);
-    if (!fw.rows.length) return res.status(404).json({ error: 'Finance record not found' });
-    const f = fw.rows[0];
-
-    if (f.Status !== 'Verification')
-      return res.status(409).json({ error: `Cannot recommend. Current status: ${f.Status}. Bill must be verified first.` });
-
-    const financeHead = await db.query(
-      `SELECT "UserID" FROM "Users" WHERE "Designation" = 'FinanceHead' LIMIT 1`
-    );
-    const headUserId = financeHead.rows[0]?.UserID;
-    if (!headUserId) return res.status(400).json({ error: 'No FinanceHead user found in system' });
-
-    const result = await db.query(
-      `UPDATE "FinanceWorkflow"
-       SET "RecommendedBy" = $1, "RecommendedDate" = now(), "Status" = 'Recommended',
-           "CurrentOwner" = $2, "UpdatedDate" = now(), "Remarks" = COALESCE($3, "Remarks")
-       WHERE "FinanceID" = $4 RETURNING *`,
-      [req.user.UserID, headUserId, Remarks || null, id]
-    );
-
-    await financeAuditLog(f.EstimateID, req.user.UserID, 'FinanceRecommended',
-      `Bill recommended by FinanceManager (${req.user.Name}). Forwarded to FinanceHead.`);
-    await financeWorkflowLog(f.EstimateID, req.user.UserID, headUserId, 'FinanceRecommended', 1,
-      `Finance recommended. Forwarded to FinanceHead for approval.`);
-
-    // Stop Verification SLA, start Recommended SLA
-    await stopSla(id, 'FinanceWorkflow', 'actioned');
-    await startSla('Finance', 'Recommended', id, 'FinanceWorkflow');
-
-    const bill = await db.query('SELECT "BillNo" FROM "Billing" WHERE "BillID" = $1', [f.BillID]);
-    await financeNotify(f.EstimateID, headUserId, 'FinanceRecommended',
-      `Bill ${bill.rows[0]?.BillNo || f.BillID} recommended by Finance Manager. Awaiting your approval.`);
-
-    res.json(result.rows[0]);
-  } catch (err) { next(err); }
-};
-
-exports.approveFinance = async (req, res, next) => {
-  try {
-    if (!(await checkPermission(req.user.Designation, 'finance.approve')))
-      return res.status(403).json({ error: 'You do not have permission to approve finance' });
-
-    const { id } = req.params;
-    const { Remarks } = req.body;
-
-    const fw = await db.query('SELECT * FROM "FinanceWorkflow" WHERE "FinanceID" = $1', [id]);
-    if (!fw.rows.length) return res.status(404).json({ error: 'Finance record not found' });
-    const f = fw.rows[0];
-
-    if (f.Status !== 'Recommended')
-      return res.status(409).json({ error: `Cannot approve. Current status: ${f.Status}. Bill must be recommended first.` });
-
-    const result = await db.query(
-      `UPDATE "FinanceWorkflow"
-       SET "ApprovedBy" = $1, "ApprovedDate" = now(), "Status" = 'Approved',
-           "CurrentOwner" = $1, "UpdatedDate" = now(), "Remarks" = COALESCE($2, "Remarks")
-       WHERE "FinanceID" = $3 RETURNING *`,
-      [req.user.UserID, Remarks || null, id]
-    );
-
-    await financeAuditLog(f.EstimateID, req.user.UserID, 'FinanceApproved',
-      `Bill approved by FinanceHead (${req.user.Name}). Ready for cheque issuance.`);
-    await financeWorkflowLog(f.EstimateID, req.user.UserID, req.user.UserID, 'FinanceApproved', 1,
-      `Finance approved by FinanceHead. Ready for cheque issuance.`);
-
-    // Stop Recommended SLA, start Approved SLA
-    await stopSla(id, 'FinanceWorkflow', 'actioned');
-    await startSla('Finance', 'Approved', id, 'FinanceWorkflow');
-
-    res.json(result.rows[0]);
-  } catch (err) { next(err); }
-};
-
-exports.issueCheque = async (req, res, next) => {
-  try {
-    if (!(await checkPermission(req.user.Designation, 'finance.cheque')))
-      return res.status(403).json({ error: 'You do not have permission to issue cheque' });
-
-    const { id } = req.params;
-    const { ChequeNumber, ChequeDate, Remarks } = req.body;
-
-    if (!ChequeNumber) return res.status(400).json({ error: 'ChequeNumber is required' });
-
-    const fw = await db.query('SELECT * FROM "FinanceWorkflow" WHERE "FinanceID" = $1', [id]);
-    if (!fw.rows.length) return res.status(404).json({ error: 'Finance record not found' });
-    const f = fw.rows[0];
-
-    if (f.Status !== 'Approved')
-      return res.status(409).json({ error: `Cannot issue cheque. Current status: ${f.Status}. Bill must be approved first.` });
-
-    const result = await db.query(
-      `UPDATE "FinanceWorkflow"
-       SET "ChequeNumber" = $1, "ChequeDate" = $2, "Status" = 'ChequeIssued',
-           "UpdatedDate" = now(), "Remarks" = COALESCE($3, "Remarks")
-       WHERE "FinanceID" = $4 RETURNING *`,
-      [ChequeNumber, ChequeDate || new Date().toISOString().slice(0, 10), Remarks || null, id]
-    );
-
-    await db.query(
-      `INSERT INTO "BillingPayments" ("BillID","PaymentAmount","PaymentDate","PaymentMode","TransactionRef","Remarks")
-       VALUES ($1,$2,now(),'Cheque',$3,$4)`,
-      [f.BillID, f.Amount, ChequeNumber, `Cheque ${ChequeNumber} issued via Finance workflow`]
-    );
-
-    await db.query(
-      `UPDATE "Billing" SET "Status" = 'Paid', "CurrentStep" = 'Paid',
-       "ApprovedAmount" = "NetAmount" WHERE "BillID" = $1`,
-      [f.BillID]
-    );
-
-    await financeAuditLog(f.EstimateID, req.user.UserID, 'ChequeIssued',
-      `Cheque ${ChequeNumber} issued by FinanceHead (${req.user.Name}). Amount: ${f.Amount}. Bill marked as Paid.`);
-    await financeWorkflowLog(f.EstimateID, req.user.UserID, req.user.UserID, 'ChequeIssued', 1,
-      `Cheque ${ChequeNumber} issued. Finance workflow complete.`);
-
-    // Stop Approved SLA — finance workflow complete
-    await stopSla(id, 'FinanceWorkflow', 'actioned');
-
-    res.json(result.rows[0]);
-  } catch (err) { next(err); }
-};
+exports.issueCheque=financeAction(async(req,client)=>{
+  if(!req.user.Permissions?.includes('finance.cheque'))fail(403,'You do not have permission to issue cheque');
+  const {ChequeDate,Remarks}=req.body;
+  const number=typeof req.body.ChequeNumber==='string'?req.body.ChequeNumber.trim():'';
+  if(!number||number.length>100||/[\x00-\x1f]/.test(number))fail(400,'A valid ChequeNumber is required (maximum 100 characters)');
+  if(ChequeDate&&(!/^\d{4}-\d{2}-\d{2}$/.test(ChequeDate)||!Number.isFinite(Date.parse(ChequeDate))||new Date(ChequeDate).toISOString().slice(0,10)!==ChequeDate))fail(400,'ChequeDate must be a valid calendar date (YYYY-MM-DD)');
+  const f=await lockedFinance(client,req.params.id);
+  if(f.Status!=='Approved')fail(409,'Cannot issue cheque. Current status: '+f.Status+'. Bill must be approved first.');
+  const row=(await client.query(`UPDATE "FinanceWorkflow" SET "ChequeNumber"=$1,"ChequeDate"=COALESCE($2::date,(CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Kolkata')::date),"Status"='ChequeIssued',"UpdatedDate"=now(),"Remarks"=COALESCE($3,"Remarks") WHERE "FinanceID"=$4 RETURNING *`,[number,ChequeDate||null,Remarks||null,f.FinanceID])).rows[0];
+  await client.query(`INSERT INTO "BillingPayments" ("BillID","PaymentAmount","PaymentDate","PaymentMode","TransactionRef","Remarks") VALUES ($1,$2,now(),'Cheque',$3,$4)`,[f.BillID,f.Amount,number,'Cheque '+number+' issued via Finance workflow']);
+  await client.query(`UPDATE "Billing" SET "Status"='Paid',"CurrentStep"='Paid',"ApprovedAmount"="NetAmount" WHERE "BillID"=$1`,[f.BillID]);
+  await financeAuditLog(f.EstimateID,req.user.UserID,'ChequeIssued','Cheque '+number+' issued by FinanceHead ('+req.user.Name+'). Amount: '+f.Amount+'. Bill marked as Paid.',client);
+  await financeWorkflowLog(f.EstimateID,req.user.UserID,req.user.UserID,'ChequeIssued',1,'Cheque '+number+' issued. Finance workflow complete.',client);
+  await changeSla(client,f.FinanceID);return row;
+});

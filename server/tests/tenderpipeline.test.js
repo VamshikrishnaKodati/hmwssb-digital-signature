@@ -17,13 +17,11 @@ let server;
 let tenderToken, directorToken, managerToken, dgmToken, gmToken, cgmToken, dopToken, edToken, mdToken;
 let location, items;
 
-const SERVER_PORT = 5434;
-
 function request(method, path, body, authToken) {
   return new Promise((resolve, reject) => {
     const opts = {
       hostname: '127.0.0.1',
-      port: SERVER_PORT,
+      port: server.address().port,
       path,
       method,
       headers: { 'Content-Type': 'application/json' },
@@ -64,7 +62,10 @@ function extractOtp(captured) {
 }
 
 before(async () => {
-  await new Promise((resolve) => { server = app.listen(SERVER_PORT, resolve); });
+  await new Promise((resolve, reject) => {
+    server = app.listen(0, '127.0.0.1', resolve);
+    server.once('error', reject);
+  });
   const login = async (u) => (await request('POST', '/api/auth/login', { username: u, password: 'password123' })).body.token;
   managerToken = await login('manager');
   dgmToken = await login('dgm');
@@ -274,11 +275,11 @@ describe('Tender pipeline (Option 1): eval → L1 → award → work order → a
     assert.equal(bidsAfter.find(b => b.BidID === beta).IsSelected, false, 'losing bid marked unselected');
     assert.ok(await hasAudit(eid, 'AWARD_TENDER'), 'award audited');
 
-    // ── Negative: re-award + agreement before work order ────────────────────────
+    // ── Negative: re-award + missing agreement details ────────────────────────
     const reAward = await request('POST', `/api/bids/tender/${tid}/award`, { BidID: alpha }, directorToken);
     assert.equal(reAward.status, 409, 'already awarded');
-    const earlyAgreement = await request('POST', `/api/bids/tender/${tid}/agreement`, { AgreementNo: 'AGT-early' }, directorToken);
-    assert.equal(earlyAgreement.status, 409, 'agreement requires a work order first');
+    const missingAgreement = await request('POST', `/api/bids/tender/${tid}/agreement`, {}, directorToken);
+    assert.equal(missingAgreement.status, 400, 'agreement number is required');
     const woByOfficer = await request('POST', `/api/bids/tender/${tid}/work-order`, { WorkOrderNo: 'WO-officer' }, tenderToken);
     assert.equal(woByOfficer.status, 403, 'work order is Director-only');
     const woMissingNo = await request('POST', `/api/bids/tender/${tid}/work-order`, {}, directorToken);

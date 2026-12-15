@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { validateJwtSecret } = require('../utils/security');
+const { requireCurrentIdentity } = require('./reportAccess');
 
 const JWT_SECRET = validateJwtSecret();
 
@@ -10,7 +11,10 @@ function authenticate(req, res, next) {
   }
   try {
     req.user = jwt.verify(header.split(' ')[1], JWT_SECRET);
-    next();
+    // Legacy staff sessions have no audience. External sessions can never be staff.
+    if (req.user.aud && req.user.aud !== 'wms-staff')
+      return res.status(401).json({ success: false, message: 'Invalid session audience' });
+    return requireCurrentIdentity(req, res, next);
   } catch {
     return res.status(401).json({ success: false, message: 'Invalid or expired token' });
   }

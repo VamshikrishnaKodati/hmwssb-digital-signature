@@ -1,0 +1,70 @@
+# Explicit production file: do not combine with the local override or seed scripts.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set the database password through the deployment environment}
+      POSTGRES_DB: ${POSTGRES_DB:-hmwssb}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 40s
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      DATABASE_URL: ${DATABASE_URL:?Set the encoded PostgreSQL connection URL using host db}
+      JWT_SECRET: ${JWT_SECRET:?Set a strong deployment-specific signing value}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set the public HTTPS origin}
+      TRUST_PROXY: ${TRUST_PROXY:-2}
+      SMTP_HOST: ${SMTP_HOST:?Set SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:?Set SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS:?Set SMTP_PASS}
+      SMTP_FROM: ${SMTP_FROM:?Set SMTP_FROM}
+      OTP_RESEND_COOLDOWN: ${OTP_RESEND_COOLDOWN:-30}
+      PROCUREMENT_LAB_ENABLED: "false"
+    volumes:
+      - uploads_data:/app/server/uploads
+      - signing_data:/app/server/keys
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, node, -e, "require('http').get('http://127.0.0.1:5001/api/health/ready',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WMS_HTTP_PORT:-8080}:80"
+    depends_on:
+      server:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  uploads_data:
+  signing_data:

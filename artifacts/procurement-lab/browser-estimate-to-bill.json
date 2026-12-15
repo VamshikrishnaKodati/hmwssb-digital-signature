@@ -1,0 +1,14 @@
+{
+  "estimateId": 5098,
+  "publicationId": "26725076-1476-4807-b79d-04846d17f367",
+  "billId": 106,
+  "billAmount": 30516,
+  "items": 3,
+  "pdfBytes": 2368,
+  "status": "SubmittedToFinance",
+  "preparation": "Actual approval APIs",
+  "registrationAndBidding": "Browser",
+  "evaluationAndContracts": "Browser",
+  "executionAndBill": "Actual APIs and bill browser page",
+  "syntheticOnly": true
+}

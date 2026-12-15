@@ -2,21 +2,23 @@
 
 A complete works management system for Hyderabad Metropolitan Water Supply and Sewerage Board (HMWSSB) covering estimate preparation, multi-level approval workflow, tenders, agencies, work progress, billing, reports and PDF/Excel document export.
 
+For production packaging, configuration, acceptance gates and recovery, follow the [release runbook](docs/deployment/RELEASE_READINESS.md) and [test-case matrix](docs/deployment/TEST_CASES.md). Use the explicit `docker-compose.production.yml`; local seed and laboratory commands are development tools. Production contractor review, registration and external bidding remain disabled by the approved release scope. WMS procurement operates independently; no official eProcurement integration is claimed.
+
 ## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React 18, Vite 5, Tailwind CSS 3.4, React Router 6 |
-| Backend | Node.js 20+, Express 4, pg (node-postgres) |
-| Database | PostgreSQL 16 |
+| Frontend | React 18, Vite 8, Tailwind CSS 3.4, React Router 7 |
+| Backend | Node.js 22, Express 4, pg (node-postgres) |
+| Database | PostgreSQL 17 in deployment images |
 | Auth | JWT (jsonwebtoken), bcryptjs |
 | Documents | PDFKit (PDF), ExcelJS (workbook export) |
 | Tests | Node built-in test runner (`node --test`) |
 
 ## Requirements
 
-- Node.js 20+
-- PostgreSQL 16 (local or Docker)
+- Node.js 22.12+ (deployment image uses Node 22)
+- PostgreSQL 16+ (deployment image uses PostgreSQL 17)
 
 ## Quick Start
 
@@ -51,7 +53,7 @@ cd server && npm run dev
 cd client && npm run dev
 ```
 
-### Docker
+### Local development with Docker
 
 ```bash
 docker compose up --build

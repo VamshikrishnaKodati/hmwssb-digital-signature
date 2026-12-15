@@ -1,0 +1,62 @@
+/* Login-only Option A. Unslop by Damir Sokolovsky (CC BY 4.0):
+   https://github.com/heydamir/unslop. Existing artwork is served unchanged. */
+@media screen {
+  .enterprise-login.login-option-a,
+  html.dark .enterprise-login.login-option-a {
+    --pilot-canvas: #edf7fd;
+    --pilot-surface: #fff;
+    --pilot-raised: #f3f6f9;
+    --pilot-text: #081d32;
+    --pilot-secondary: #455c70;
+    --pilot-muted: #5c7082;
+    --pilot-border: #d7e1e9;
+    --pilot-control: #8797a6;
+    --pilot-primary: #123d5d;
+    --pilot-blue: #123d5d;
+    --pilot-danger: #b42332;
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    isolation: isolate;
+    background: var(--pilot-canvas);
+    color: var(--pilot-text);
+    color-scheme: light;
+  }
+  .login-option-a-artwork { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: auto; }
+  .login-option-a-main { min-height: inherit; display: flex; justify-content: center; align-items: center; padding: clamp(200px, 20vw, 288px) 24px 64px; }
+  .login-option-a-workspace { width: 100%; max-width: 384px; }
+  .login-option-a-panel { padding: 28px; background: #fff; border: 1px solid var(--pilot-border); border-radius: 12px; box-shadow: 0 4px 16px rgb(8 29 50 / .04); }
+  .login-option-a-heading { margin-bottom: 24px; }
+  .login-option-a-heading .login-option-a-context { color: #123d5d; font-size: 13px; font-weight: 500; line-height: 20px; margin-bottom: 8px; }
+  .login-option-a-heading h1 { color: #081d32; font-size: 28px; font-weight: 600; line-height: 36px; letter-spacing: -.02em; margin: 0 0 8px; }
+  .login-option-a-heading > p:last-child { color: var(--pilot-secondary); font-size: 14px; line-height: 20px; }
+  .login-option-a-form { display: grid; gap: 20px; }
+  .login-option-a-form .ec-form-group { margin: 0; }
+  .enterprise-login.login-option-a .ec-label { font-size: 13px; line-height: 20px; font-weight: 500; margin-bottom: 8px; }
+  .enterprise-login.login-option-a input { height: 48px; background: white !important; color: #081d32 !important; border: 1px solid var(--pilot-control) !important; border-radius: 8px; box-shadow: none; font-size: 16px; }
+  .enterprise-login.login-option-a input[aria-invalid="true"] { border-color: var(--pilot-danger) !important; }
+  .enterprise-login.login-option-a input::placeholder { color: #5c7082 !important; opacity: 1; }
+  .enterprise-login.login-option-a input:focus { border-color: #123d5d !important; }
+  .enterprise-login.login-option-a .ec-btn-primary { height: 48px; border-radius: 8px; background: #123d5d !important; color: white !important; font-size: 14px; font-weight: 500; }
+  .enterprise-login.login-option-a .ec-btn-primary:hover { background: #081d32 !important; }
+  .login-option-a-form button[aria-label$="password"] { width: 44px; height: 44px; right: 4px; display: flex; align-items: center; justify-content: center; }
+  .login-option-a-form button[aria-label$="password"]:hover { background: var(--pilot-raised); border-radius: 6px; }
+  .enterprise-login.login-option-a .login-option-a-demo { border: 0; border-top: 1px solid var(--pilot-border); border-radius: 0; margin-top: 24px; padding-top: 8px; background: #fff; }
+  .login-option-a-demo > button { min-height: 44px; font-size: 12px; padding-inline: 0; }
+  .login-option-a-demo > button:hover { background: transparent; color: #081d32; }
+  .login-option-a-demo > div { padding: 8px 0 0; }
+  .login-option-a-demo > div button { min-height: 36px; font-size: 12px; }
+  .login-option-a-footer { margin-top: 20px; text-align: center; font-size: 12px; line-height: 20px; color: #455c70; }
+  .login-option-a-footer > p:first-child { font-weight: 500; }
+  .enterprise-login.login-option-a *, .enterprise-login.login-option-a *::before, .enterprise-login.login-option-a *::after { transition: none; }
+  .enterprise-login.login-option-a .animate-fadeIn { animation: none; }
+  .enterprise-login.login-option-a :is(input, button):focus-visible { outline: 2px solid #123d5d; outline-offset: 3px; }
+  @media (min-width: 640px) and (max-height: 850px) {
+    .login-option-a-main { padding-top: 176px; padding-bottom: 24px; }
+  }
+  @media (max-width: 639px) {
+    .login-option-a-main { align-items: flex-start; padding: max(176px, 38vw) 20px 32px; }
+    .login-option-a-panel { padding: 24px; }
+    .login-option-a-heading h1 { font-size: 26px; line-height: 32px; }
+  }
+}

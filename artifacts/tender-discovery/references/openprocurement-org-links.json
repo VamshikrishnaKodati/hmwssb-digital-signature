@@ -1,0 +1,666 @@
+[
+  {
+    "text": "Skip to content",
+    "href": "https://github.com/openprocurement#start-of-content"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/"
+  },
+  {
+    "text": "Sign in",
+    "href": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fopenprocurement"
+  },
+  {
+    "text": "openprocurement",
+    "href": "https://github.com/openprocurement"
+  },
+  {
+    "text": "GitHubRepository hosting, code review, and collaboration",
+    "href": "https://github.com/platform"
+  },
+  {
+    "text": "CopilotAI coding agent for tasks, projects, and automated work",
+    "href": "https://github.com/features/copilot"
+  },
+  {
+    "text": "ActionsCI/CD and automation",
+    "href": "https://github.com/features/actions"
+  },
+  {
+    "text": "Code QualityQuality analysis, fixes, and enforcement",
+    "href": "https://github.com/features/code-quality"
+  },
+  {
+    "text": "CodespacesCloud development environments",
+    "href": "https://github.com/features/codespaces"
+  },
+  {
+    "text": "Code SecurityVulnerability detection and remediation",
+    "href": "https://github.com/security/advanced-security/code-security"
+  },
+  {
+    "text": "Secret ProtectionSecret scanning and leak prevention",
+    "href": "https://github.com/security/advanced-security/secret-protection"
+  },
+  {
+    "text": "All Features",
+    "href": "https://github.com/features"
+  },
+  {
+    "text": "Documentation",
+    "href": "https://docs.github.com/en"
+  },
+  {
+    "text": "Training",
+    "href": "https://learn.github.com/skills"
+  },
+  {
+    "text": "Certifications",
+    "href": "https://learn.github.com/credentials"
+  },
+  {
+    "text": "Build with Copilot",
+    "href": "https://github.com/features/ai"
+  },
+  {
+    "text": "Customize Copilot",
+    "href": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview"
+  },
+  {
+    "text": "Integrations",
+    "href": "https://github.com/marketplace"
+  },
+  {
+    "text": "Trending repos",
+    "href": "https://github.com/trending"
+  },
+  {
+    "text": "GitHub Sponsors",
+    "href": "https://github.com/open-source/sponsors"
+  },
+  {
+    "text": "Developer articles",
+    "href": "https://github.com/resources/articles"
+  },
+  {
+    "text": "ChangelogYour source for the latest features, improvements, and fixes across GitHub products, all in one place.",
+    "href": "https://github.blog/changelog/"
+  },
+  {
+    "text": "Enterprises",
+    "href": "https://github.com/enterprise"
+  },
+  {
+    "text": "Small and medium teams",
+    "href": "https://github.com/team"
+  },
+  {
+    "text": "Startups",
+    "href": "https://github.com/enterprise/startups"
+  },
+  {
+    "text": "Nonprofits",
+    "href": "https://github.com/solutions/industry/nonprofits"
+  },
+  {
+    "text": "Healthcare",
+    "href": "https://github.com/solutions/industry/healthcare"
+  },
+  {
+    "text": "Financial services",
+    "href": "https://github.com/solutions/industry/financial-services"
+  },
+  {
+    "text": "Manufacturing",
+    "href": "https://github.com/solutions/industry/manufacturing"
+  },
+  {
+    "text": "Government",
+    "href": "https://github.com/solutions/industry/government"
+  },
+  {
+    "text": "See all industries",
+    "href": "https://github.com/solutions/industry"
+  },
+  {
+    "text": "Why GitHub",
+    "href": "https://github.com/why-github"
+  },
+  {
+    "text": "Customer Stories",
+    "href": "https://github.com/customer-stories"
+  },
+  {
+    "text": "Business insights",
+    "href": "https://github.com/solutions/executive-insights"
+  },
+  {
+    "text": "Trust Center",
+    "href": "https://github.com/trust-center"
+  },
+  {
+    "text": "GitHub Advanced SecurityEnterprise-grade code security",
+    "href": "https://github.com/security/advanced-security"
+  },
+  {
+    "text": "Copilot for businessEnterprise-grade AI features",
+    "href": "https://github.com/features/copilot/copilot-business"
+  },
+  {
+    "text": "Premium SupportEnterprise-grade 24/7 support",
+    "href": "https://github.com/enterprise/premium-support"
+  },
+  {
+    "text": "Documentation",
+    "href": "https://docs.github.com/en"
+  },
+  {
+    "text": "Resource center",
+    "href": "https://github.com/resources"
+  },
+  {
+    "text": "Blog",
+    "href": "https://github.blog/"
+  },
+  {
+    "text": "Events & webinars",
+    "href": "https://github.com/resources/events"
+  },
+  {
+    "text": "Community Forum",
+    "href": "https://github.com/orgs/community/discussions"
+  },
+  {
+    "text": "Customer Stories",
+    "href": "https://github.com/customer-stories"
+  },
+  {
+    "text": "Integrations",
+    "href": "https://github.com/marketplace"
+  },
+  {
+    "text": "Customer support",
+    "href": "https://help.github.com/"
+  },
+  {
+    "text": "Training",
+    "href": "https://learn.github.com/skills"
+  },
+  {
+    "text": "GitHub Status",
+    "href": "https://www.githubstatus.com/"
+  },
+  {
+    "text": "About",
+    "href": "https://github.com/about"
+  },
+  {
+    "text": "Partners",
+    "href": "https://github.com/partners"
+  },
+  {
+    "text": "Changelog",
+    "href": "https://github.blog/changelog/"
+  },
+  {
+    "text": "GitHub UniverseThe event for developers, by developers — talks, workshops, and what’s next for GitHub.",
+    "href": "https://githubuniverse.com/"
+  },
+  {
+    "text": "Pricing",
+    "href": "https://github.com/pricing"
+  },
+  {
+    "text": "Sign in",
+    "href": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fopenprocurement"
+  },
+  {
+    "text": "Sign up",
+    "href": "https://github.com/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Corg-login%3E&source=header"
+  },
+  {
+    "text": "Reload",
+    "href": "https://github.com/openprocurement"
+  },
+  {
+    "text": "Reload",
+    "href": "https://github.com/openprocurement"
+  },
+  {
+    "text": "Reload",
+    "href": "https://github.com/openprocurement"
+  },
+  {
+    "text": "73\n                    followers",
+    "href": "https://github.com/orgs/openprocurement/followers"
+  },
+  {
+    "text": "https://openprocurement.io/",
+    "href": "https://openprocurement.io/"
+  },
+  {
+    "text": "open-procurement-general@googlegroups.com",
+    "href": "mailto:open-procurement-general@googlegroups.com"
+  },
+  {
+    "text": "Overview",
+    "href": "https://github.com/openprocurement"
+  },
+  {
+    "text": "Repositories\n      261",
+    "href": "https://github.com/orgs/openprocurement/repositories"
+  },
+  {
+    "text": "Projects",
+    "href": "https://github.com/orgs/openprocurement/projects"
+  },
+  {
+    "text": "Packages",
+    "href": "https://github.com/orgs/openprocurement/packages"
+  },
+  {
+    "text": "People\n      6",
+    "href": "https://github.com/orgs/openprocurement/people"
+  },
+  {
+    "text": "Overview",
+    "href": "https://github.com/openprocurement"
+  },
+  {
+    "text": "Repositories",
+    "href": "https://github.com/orgs/openprocurement/repositories"
+  },
+  {
+    "text": "Projects",
+    "href": "https://github.com/orgs/openprocurement/projects"
+  },
+  {
+    "text": "Packages",
+    "href": "https://github.com/orgs/openprocurement/packages"
+  },
+  {
+    "text": "People",
+    "href": "https://github.com/orgs/openprocurement/people"
+  },
+  {
+    "text": "openprocurement.api",
+    "href": "https://github.com/openprocurement/openprocurement.api"
+  },
+  {
+    "text": "117",
+    "href": "https://github.com/openprocurement/openprocurement.api/stargazers"
+  },
+  {
+    "text": "86",
+    "href": "https://github.com/openprocurement/openprocurement.api/forks"
+  },
+  {
+    "text": "robot_tests",
+    "href": "https://github.com/openprocurement/robot_tests"
+  },
+  {
+    "text": "14",
+    "href": "https://github.com/openprocurement/robot_tests/stargazers"
+  },
+  {
+    "text": "80",
+    "href": "https://github.com/openprocurement/robot_tests/forks"
+  },
+  {
+    "text": "openprocurement.auction",
+    "href": "https://github.com/openprocurement/openprocurement.auction"
+  },
+  {
+    "text": "28",
+    "href": "https://github.com/openprocurement/openprocurement.auction/stargazers"
+  },
+  {
+    "text": "34",
+    "href": "https://github.com/openprocurement/openprocurement.auction/forks"
+  },
+  {
+    "text": "openprocurement.api",
+    "href": "https://github.com/openprocurement/openprocurement.api"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/openprocurement.api/graphs/commit-activity"
+  },
+  {
+    "text": "117",
+    "href": "https://github.com/openprocurement/openprocurement.api/stargazers"
+  },
+  {
+    "text": "86",
+    "href": "https://github.com/openprocurement/openprocurement.api/forks"
+  },
+  {
+    "text": "13",
+    "href": "https://github.com/openprocurement/openprocurement.api/issues"
+  },
+  {
+    "text": "57",
+    "href": "https://github.com/openprocurement/openprocurement.api/pulls"
+  },
+  {
+    "text": "openprocurement.tender.competitivedialogue",
+    "href": "https://github.com/openprocurement/openprocurement.tender.competitivedialogue"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/openprocurement.tender.competitivedialogue/graphs/commit-activity"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/openprocurement.tender.competitivedialogue/stargazers"
+  },
+  {
+    "text": "16",
+    "href": "https://github.com/openprocurement/openprocurement.tender.competitivedialogue/forks"
+  },
+  {
+    "text": "2",
+    "href": "https://github.com/openprocurement/openprocurement.tender.competitivedialogue/issues"
+  },
+  {
+    "text": "42",
+    "href": "https://github.com/openprocurement/openprocurement.tender.competitivedialogue/pulls"
+  },
+  {
+    "text": "openprocurement.tender.limited",
+    "href": "https://github.com/openprocurement/openprocurement.tender.limited"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/openprocurement.tender.limited/graphs/commit-activity"
+  },
+  {
+    "text": "5",
+    "href": "https://github.com/openprocurement/openprocurement.tender.limited/stargazers"
+  },
+  {
+    "text": "22",
+    "href": "https://github.com/openprocurement/openprocurement.tender.limited/forks"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/openprocurement.tender.limited/issues"
+  },
+  {
+    "text": "42",
+    "href": "https://github.com/openprocurement/openprocurement.tender.limited/pulls"
+  },
+  {
+    "text": "openprocurement.tender.openuadefense",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openuadefense"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openuadefense/graphs/commit-activity"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openuadefense/stargazers"
+  },
+  {
+    "text": "17",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openuadefense/forks"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openuadefense/issues"
+  },
+  {
+    "text": "35",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openuadefense/pulls"
+  },
+  {
+    "text": "openprocurement.tender.openua",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openua"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openua/graphs/commit-activity"
+  },
+  {
+    "text": "9",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openua/stargazers"
+  },
+  {
+    "text": "25",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openua/forks"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openua/issues"
+  },
+  {
+    "text": "42",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openua/pulls"
+  },
+  {
+    "text": "openprocurement.documentservice.buildout",
+    "href": "https://github.com/openprocurement/openprocurement.documentservice.buildout"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/openprocurement.documentservice.buildout/graphs/commit-activity"
+  },
+  {
+    "text": "1",
+    "href": "https://github.com/openprocurement/openprocurement.documentservice.buildout/stargazers"
+  },
+  {
+    "text": "10",
+    "href": "https://github.com/openprocurement/openprocurement.documentservice.buildout/forks"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/openprocurement.documentservice.buildout/issues"
+  },
+  {
+    "text": "5",
+    "href": "https://github.com/openprocurement/openprocurement.documentservice.buildout/pulls"
+  },
+  {
+    "text": "ProzorroUKR-openprocurement.api",
+    "href": "https://github.com/openprocurement/ProzorroUKR-openprocurement.api"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/ProzorroUKR-openprocurement.api/graphs/commit-activity"
+  },
+  {
+    "text": "5",
+    "href": "https://github.com/openprocurement/ProzorroUKR-openprocurement.api/stargazers"
+  },
+  {
+    "text": "3",
+    "href": "https://github.com/openprocurement/ProzorroUKR-openprocurement.api/forks"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/ProzorroUKR-openprocurement.api/issues"
+  },
+  {
+    "text": "13",
+    "href": "https://github.com/openprocurement/ProzorroUKR-openprocurement.api/pulls"
+  },
+  {
+    "text": "openprocurement.auctions.dgf",
+    "href": "https://github.com/openprocurement/openprocurement.auctions.dgf"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/openprocurement.auctions.dgf/graphs/commit-activity"
+  },
+  {
+    "text": "2",
+    "href": "https://github.com/openprocurement/openprocurement.auctions.dgf/stargazers"
+  },
+  {
+    "text": "21",
+    "href": "https://github.com/openprocurement/openprocurement.auctions.dgf/forks"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/openprocurement.auctions.dgf/issues"
+  },
+  {
+    "text": "48",
+    "href": "https://github.com/openprocurement/openprocurement.auctions.dgf/pulls"
+  },
+  {
+    "text": "openprocurement.planning.api",
+    "href": "https://github.com/openprocurement/openprocurement.planning.api"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/openprocurement.planning.api/graphs/commit-activity"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/openprocurement.planning.api/stargazers"
+  },
+  {
+    "text": "13",
+    "href": "https://github.com/openprocurement/openprocurement.planning.api/forks"
+  },
+  {
+    "text": "6",
+    "href": "https://github.com/openprocurement/openprocurement.planning.api/issues"
+  },
+  {
+    "text": "41",
+    "href": "https://github.com/openprocurement/openprocurement.planning.api/pulls"
+  },
+  {
+    "text": "openprocurement.tender.openeu",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openeu"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openeu/graphs/commit-activity"
+  },
+  {
+    "text": "8",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openeu/stargazers"
+  },
+  {
+    "text": "21",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openeu/forks"
+  },
+  {
+    "text": "0",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openeu/issues"
+  },
+  {
+    "text": "49",
+    "href": "https://github.com/openprocurement/openprocurement.tender.openeu/pulls"
+  },
+  {
+    "text": "View all repositories",
+    "href": "https://github.com/orgs/openprocurement/repositories?type=all"
+  },
+  {
+    "text": "People",
+    "href": "https://github.com/orgs/openprocurement/people"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/chervol"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/myroslav"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/vmaksymiv"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/VDigitall"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/leits"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/scrubele"
+  },
+  {
+    "text": "Python",
+    "href": "https://github.com/orgs/openprocurement/repositories?language=python&type=all"
+  },
+  {
+    "text": "RobotFramework",
+    "href": "https://github.com/orgs/openprocurement/repositories?language=robotframework&type=all"
+  },
+  {
+    "text": "JavaScript",
+    "href": "https://github.com/orgs/openprocurement/repositories?language=javascript&type=all"
+  },
+  {
+    "text": "HTML",
+    "href": "https://github.com/orgs/openprocurement/repositories?language=html&type=all"
+  },
+  {
+    "text": "Vue",
+    "href": "https://github.com/orgs/openprocurement/repositories?language=vue&type=all"
+  },
+  {
+    "text": "python",
+    "href": "https://github.com/search?q=topic%3Apython+org%3Aopenprocurement+fork%3Atrue&type=repositories"
+  },
+  {
+    "text": "eauction",
+    "href": "https://github.com/search?q=topic%3Aeauction+org%3Aopenprocurement+fork%3Atrue&type=repositories"
+  },
+  {
+    "text": "openprocurement",
+    "href": "https://github.com/search?q=topic%3Aopenprocurement+org%3Aopenprocurement+fork%3Atrue&type=repositories"
+  },
+  {
+    "text": "procurement",
+    "href": "https://github.com/search?q=topic%3Aprocurement+org%3Aopenprocurement+fork%3Atrue&type=repositories"
+  },
+  {
+    "text": "ocds",
+    "href": "https://github.com/search?q=topic%3Aocds+org%3Aopenprocurement+fork%3Atrue&type=repositories"
+  },
+  {
+    "text": "",
+    "href": "https://github.com/"
+  },
+  {
+    "text": "Terms",
+    "href": "https://docs.github.com/site-policy/github-terms/github-terms-of-service"
+  },
+  {
+    "text": "Privacy",
+    "href": "https://docs.github.com/site-policy/privacy-policies/github-privacy-statement"
+  },
+  {
+    "text": "Security",
+    "href": "https://github.com/security"
+  },
+  {
+    "text": "Status",
+    "href": "https://www.githubstatus.com/"
+  },
+  {
+    "text": "Community",
+    "href": "https://github.community/"
+  },
+  {
+    "text": "Docs",
+    "href": "https://docs.github.com/"
+  },
+  {
+    "text": "Contact",
+    "href": "https://support.github.com/?tags=dotcom-footer"
+  }
+]

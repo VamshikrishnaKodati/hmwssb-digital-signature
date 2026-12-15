@@ -103,20 +103,20 @@ const actions = [
   ['requestEdApproveOtp', 'ED', 'DOP_Approved', 'ed_approve'],
   ['requestMdFinalOtp', 'MD', 'ED_Approved', 'md_final'],
 ];
-function controllerFixture(role, status, { deliver = true, cooldown = false, permitted = true, env = {} } = {}) {
+function controllerFixture(role, status, { deliver = true, cooldown = false, permitted = true, env = {}, registeredUser = { Email: 'registered@example.invalid' } } = {}) {
   const calls = { queries: [], deliveries: [], devLogs: [] };
   const db = { query: async (sql, params) => {
     calls.queries.push({ sql, params });
     if (sql.includes('FROM "EstimateHeader"')) return { rows: [{ EstimateID: 10, CurrentOwner: 7, Status: status, EstimateNo: 'TEST-OTP', NameOfWork: 'Test work' }] };
     if (sql.includes('COUNT(*)')) return { rows: [{ cnt: 1 }] };
-    if (sql.includes('FROM "Users"')) return { rows: [{ Email: 'registered@example.invalid' }] };
+    if (sql.includes('FROM "Users"')) return { rows: [{ ...registeredUser }] };
     if (sql.includes('SELECT "CreatedDate"') && cooldown) return { rows: [{ CreatedDate: new Date() }] };
     return { rows: [] };
   } };
   const controller = load('controllers/workflowController.js', {
     '../config/db': db, './estimateController': {},
     '../utils/otp': { generateOtp: () => '123456', hashOtp },
-    '../utils/mailer': { sendMail: async () => true, maskEmail: email => email ? 'masked@example.invalid' : '', resolveEmail: async () => 'registered@example.invalid' },
+    '../utils/mailer': { sendMail: async () => true, maskEmail: email => email ? 'masked@example.invalid' : '', resolveEmail: load('utils/mailer.js', { '../config/db': db }).resolveEmail },
     '../utils/otpDelivery': {
       resolveOtpRecipient: load('utils/otpDelivery.js', { '../config/db': {}, './mailer': {}, './otp': {} }, env).resolveOtpRecipient,
       deliverOtp: async data => { calls.deliveries.push(data); return deliver ? { ok: true } : { ok: false, status: 503, error: 'Unable to deliver OTP email' }; },
@@ -153,32 +153,96 @@ test('DGM resend cooldown is preserved', async () => {
   await f.controller.requestDgmApproveOtp(f.req, f.res, e => { throw e; });
   assert.equal(f.res.statusCode, 429); assert.ok(f.res.body.resendIn > 0); assert.equal(f.calls.deliveries.length, 0);
 });
-for (const production of [false, true]) test(`DGM-created draft uses ${production ? 'registered production' : 'configured development'} inbox`, async () => {
+for (const production of [false, true]) test(`DGM-created draft uses registered inbox in ${production ? 'production' : 'development'}`, async () => {
   const f = controllerFixture('DGM', 'Draft', { env: { NODE_ENV: production ? 'production' : 'development', MAIL_DEV_RECIPIENT: 'development@example.invalid' } });
   await f.controller.requestSubmitOtp(f.req, f.res, e => { throw e; });
   assert.equal(f.res.statusCode, 200);
-  assert.equal(f.calls.deliveries[0].mail.to, production ? 'registered@example.invalid' : 'development@example.invalid');
+  assert.equal(f.calls.deliveries[0].mail.to, 'registered@example.invalid');
 });
 
-for (const [userId, expected] of [[2, 'registered@example.invalid'], [12, 'development@example.invalid'], [20, 'development@example.invalid']]) {
-  test(`Registered-inbox exception matches only exact configured account ID ${userId}`, () => {
+for (const userId of [2, 12, 20]) {
+  test(`Account ${userId} uses its registered inbox despite legacy development overrides`, () => {
     const helper = load('utils/otpDelivery.js', { '../config/db': {}, './mailer': {}, './otp': {} }, {
       MAIL_DEV_RECIPIENT: 'development@example.invalid', OTP_REGISTERED_EMAIL_USER_IDS: ' 2 ',
     });
-    assert.equal(helper.resolveOtpRecipient('registered@example.invalid', userId), expected);
+    assert.equal(helper.resolveOtpRecipient('registered@example.invalid', userId), 'registered@example.invalid');
   });
 }
-test('Registered-inbox exception never falls back to a different mailbox when email is missing', () => {
+test('Missing registered address never falls back to a different mailbox', () => {
   const helper = load('utils/otpDelivery.js', { '../config/db': {}, './mailer': {}, './otp': {} }, {
     MAIL_DEV_RECIPIENT: 'development@example.invalid', OTP_REGISTERED_EMAIL_USER_IDS: '2',
   });
   assert.equal(helper.resolveOtpRecipient(null, 2), null);
 });
-test('DGM forwarding respects the selected registered-inbox exception', async () => {
+test('DGM forwarding uses the registered inbox with legacy settings present', async () => {
   const f = controllerFixture('DGM', 'Submitted', { env: {
     MAIL_DEV_RECIPIENT: 'development@example.invalid', OTP_REGISTERED_EMAIL_USER_IDS: '7',
   } });
   await f.controller.requestDgmApproveOtp(f.req, f.res, e => { throw e; });
   assert.equal(f.res.statusCode, 200);
   assert.equal(f.calls.deliveries[0].mail.to, 'registered@example.invalid');
+});
+
+for (const [handler, role, status] of actions) {
+  test(`${role}: admin contact edit is returned by profile and used by the next OTP request`, async () => {
+    const registeredUser = { UserID: 7, Designation: role, Email: 'old@example.invalid', MobileNumber: '9000000000' };
+    const db = { query: async (sql, params) => {
+      if (sql.startsWith('UPDATE "Users"')) {
+        for (const match of sql.matchAll(/"(Email|MobileNumber)"=\$(\d+)/g)) {
+          registeredUser[match[1]] = params[Number(match[2]) - 1];
+        }
+      }
+      return { rows: [{ ...registeredUser }] };
+    } };
+    const admin = load('controllers/userController.js', { '../config/db': db });
+    const res = () => ({ statusCode: 200, status(n) { this.statusCode = n; return this; }, json(body) { this.body = body; return this; } });
+    const next = error => { throw error; };
+    const updated = res();
+    await admin.updateUser({ params: { id: 7 }, user: { UserID: 1, Designation: 'Administrator' }, body: {
+      Email: 'updated@example.invalid', MobileNumber: '+919876543210',
+    } }, updated, next);
+    assert.equal(updated.statusCode, 200);
+    assert.equal(updated.body.Email, 'updated@example.invalid');
+    assert.equal(updated.body.MobileNumber, '+919876543210');
+
+    const auth = load('controllers/authController.js', {
+      '../config/db': db, '../middleware/auth': {},
+      bcryptjs: { compare: async () => true },
+      jsonwebtoken: { sign: () => 'synthetic-test-session' },
+      '../middleware/rbac': { loadPermissions: async () => ({}) },
+      '../utils/security': { checkLoginRateLimit: () => ({ allowed: true }), recordLoginAttempt() {}, auditLogin: async () => {} },
+    });
+    const login = res();
+    await auth.login({ body: { username: 'test-officer', password: 'test-only' }, ip: '127.0.0.1' }, login, next);
+    assert.equal(login.body.user.Email, updated.body.Email);
+    assert.equal(login.body.user.MobileNumber, updated.body.MobileNumber);
+    const profile = res();
+    await auth.getProfile({ user: { UserID: 7 } }, profile, next);
+    assert.equal(profile.body.Email, updated.body.Email);
+    assert.equal(profile.body.MobileNumber, updated.body.MobileNumber);
+
+    const f = controllerFixture(role, status, { registeredUser, env: {
+      MAIL_DEV_RECIPIENT: 'shared-inbox@example.invalid', OTP_REGISTERED_EMAIL_USER_IDS: '2',
+    } });
+    // Simulate an already-open session with old contact fields.
+    f.req.user.Email = 'old@example.invalid';
+    f.req.user.MobileNumber = '9000000000';
+    await f.controller[handler](f.req, f.res, next);
+    assert.equal(f.res.statusCode, 200);
+    assert.equal(f.calls.deliveries[0].mail.to, 'updated@example.invalid');
+
+    // A subsequent edit must also be picked up without logging out.
+    registeredUser.Email = 'newest@example.invalid';
+    await f.controller[handler](f.req, f.res, next);
+    assert.equal(f.calls.deliveries[1].mail.to, 'newest@example.invalid');
+  });
+}
+
+test('Missing registered email cannot send an OTP to a shared development inbox', () => {
+  const helper = load('utils/otpDelivery.js', { '../config/db': {}, './mailer': {}, './otp': {} }, {
+    MAIL_DEV_RECIPIENT: 'shared-inbox@example.invalid',
+  });
+  assert.equal(helper.resolveOtpRecipient(null, 7), null);
+  assert.equal(helper.resolveOtpRecipient('   ', 7), null);
+  assert.equal(helper.resolveOtpRecipient(' updated@example.invalid ', 7), 'updated@example.invalid');
 });

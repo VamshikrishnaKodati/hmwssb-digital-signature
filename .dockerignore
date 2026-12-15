@@ -21,3 +21,15 @@ playwright-report
 docker-compose.override.yml
 server/keys/*.pem
 server/keys/*.p12
+artifacts
+docs
+tests
+e2e
+.agents
+.codex
+server/tests
+server/scripts/*
+!server/scripts/bootstrap-admin.cjs
+server/.env
+server/.env.*
+!.env.production.example

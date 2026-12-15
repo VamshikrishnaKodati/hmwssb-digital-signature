@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-12-08T03:10:03.439Z",
+  "apiStatus": 200,
+  "frontendStatus": 200,
+  "normalBrowserLogin": true,
+  "stages": 7,
+  "awardAvailable": true,
+  "workOrderBlocked": true,
+  "url": "http://localhost:5176/procurement-lab/contracts/3355014e-ff48-41a3-b5dd-708ee9f6b1bb",
+  "syntheticOnly": true
+}

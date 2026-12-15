@@ -27,7 +27,8 @@ api.interceptors.response.use(
       delete d.success
       d.error = (err && err.message) || err || 'Request failed'
     }
-    if (error.response?.status === 401) {
+    // A rejected sign-in belongs to the form; protected-session failures still redirect.
+    if (error.response?.status === 401 && error.config?.url !== '/auth/login') {
       localStorage.removeItem('token')
       localStorage.removeItem('user')
       window.location.href = '/login'

@@ -3,10 +3,10 @@ const db = require('../config/db');
 // ── SLA Definition lookup ─────────────────────────────────────────────────────
 const slaCache = {};
 
-async function getSlaDefinition(module, stage) {
+async function getSlaDefinition(module, stage, client = db) {
   const key = module + ':' + stage;
   if (slaCache[key]) return slaCache[key];
-  const r = await db.query(
+  const r = await client.query(
     `SELECT * FROM "SlaDefinition" WHERE "Module" = $1 AND "Stage" = $2 AND "Active" = TRUE`,
     [module, stage]
   );
@@ -63,14 +63,14 @@ const MODULE_TABLES = {
 };
 
 // ── Start SLA timer ───────────────────────────────────────────────────────────
-async function startSla(module, stage, recordId, table, force) {
-  const def = await getSlaDefinition(module, stage);
+async function startSla(module, stage, recordId, table, force, client = db) {
+  const def = await getSlaDefinition(module, stage, client);
   if (!def) return;
   const now = new Date();
   const due = new Date(now.getTime() + def.DurationMinutes * 60000);
   const { table: tbl, col } = MODULE_TABLES[module] || {};
   if (!tbl) return;
-  await db.query(
+  await client.query(
     `UPDATE "${tbl}" SET "SlaStartedAt" = $1, "SlaDueAt" = $2, "SlaStatus" = 'Normal'
      WHERE ${col} = $3 AND ($4 OR "SlaDueAt" IS NULL)`,
     [now, due, recordId, force === true]
@@ -78,16 +78,16 @@ async function startSla(module, stage, recordId, table, force) {
 }
 
 // ── Stop SLA timer ────────────────────────────────────────────────────────────
-async function stopSla(recordId, table, resolutionType) {
+async function stopSla(recordId, table, resolutionType, client = db) {
   const entry = Object.values(MODULE_TABLES).find(m => m.table === table) || MODULE_TABLES[table];
   const { table: tbl, col } = entry || {};
   if (!tbl) return;
-  await db.query(
+  await client.query(
     `UPDATE "${tbl}" SET "SlaStatus" = 'Resolved' WHERE ${col} = $1 AND "SlaStatus" != 'Resolved'`,
     [recordId]
   );
   // Resolve any open escalations
-  await db.query(
+  await client.query(
     `UPDATE "EscalationLog" SET "ResolvedAt" = now(), "ResolutionType" = $1
      WHERE "RecordID" = $2 AND "ResolvedAt" IS NULL`,
     [resolutionType || 'actioned', recordId]

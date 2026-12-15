@@ -1,0 +1,979 @@
+[
+  {
+    "path": "db/migrations/001_schema.sql",
+    "lines": 196,
+    "tables": [
+      "Abstract",
+      "Agency",
+      "Billing",
+      "Circles",
+      "Divisions",
+      "EstimateDetails",
+      "EstimateHeader",
+      "ItemMaster",
+      "ItemMasterRateHistory",
+      "Notification",
+      "Regions",
+      "Sections",
+      "Tender",
+      "Users",
+      "Wards",
+      "WorkProgress",
+      "Workflow",
+      "Zones"
+    ],
+    "operations": [
+      "6: CREATE TABLE \"Regions\" (",
+      "11: CREATE TABLE \"Zones\" (",
+      "17: CREATE TABLE \"Divisions\" (",
+      "23: CREATE TABLE \"Circles\" (",
+      "29: CREATE TABLE \"Wards\" (",
+      "35: CREATE TABLE \"Sections\" (",
+      "41: CREATE TABLE \"Users\" (",
+      "56: CREATE TABLE \"ItemMaster\" (",
+      "67: CREATE TABLE \"ItemMasterRateHistory\" (",
+      "75: CREATE TABLE \"EstimateHeader\" (",
+      "96: CREATE TABLE \"EstimateDetails\" (",
+      "113: CREATE TABLE \"Abstract\" (",
+      "123: CREATE TABLE \"Workflow\" (",
+      "136: CREATE TABLE \"Notification\" (",
+      "146: CREATE TABLE \"Tender\" (",
+      "155: CREATE TABLE \"Agency\" (",
+      "170: CREATE TABLE \"WorkProgress\" (",
+      "179: CREATE TABLE \"Billing\" (",
+      "190: CREATE INDEX idx_estimateheader_status ON \"EstimateHeader\"(\"Status\");",
+      "191: CREATE INDEX idx_estimateheader_createdby ON \"EstimateHeader\"(\"CreatedBy\");",
+      "192: CREATE INDEX idx_estimatedetails_estimateid ON \"EstimateDetails\"(\"EstimateID\");",
+      "193: CREATE INDEX idx_itemmaster_itemcode ON \"ItemMaster\"(\"ItemCode\");",
+      "194: CREATE INDEX idx_itemmasterratehistory_itemid ON \"ItemMasterRateHistory\"(\"ItemID\");",
+      "195: CREATE INDEX idx_workflow_estimateid ON \"Workflow\"(\"EstimateID\");",
+      "196: CREATE INDEX idx_notification_touserid ON \"Notification\"(\"ToUserID\");"
+    ]
+  },
+  {
+    "path": "db/migrations/002_workflow_complete.sql",
+    "lines": 36,
+    "tables": [
+      "EstimateHeader",
+      "Versions",
+      "Workflow"
+    ],
+    "operations": [
+      "4: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"EstimateNo\" TEXT;",
+      "5: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"CurrentOwner\" INT REFERENCES \"Users\";",
+      "6: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"IsDigitallySigned\" BOOLEAN NOT NULL DEFAULT FALSE;",
+      "7: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"DigitallySignedBy\" INT REFERENCES \"Users\";",
+      "8: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"DigitallySignedDate\" TIMESTAMP;",
+      "9: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"IsCompleted\" BOOLEAN NOT NULL DEFAULT FALSE;",
+      "10: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"CompletedDate\" TIMESTAMP;",
+      "11: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"ActionTakenReport\" TEXT;",
+      "12: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"FinancialYear\" TEXT;",
+      "13: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"SubmissionDate\" TIMESTAMP;",
+      "14: ALTER TABLE \"EstimateHeader\" DROP CONSTRAINT IF EXISTS \"EstimateHeader_Status_check\";",
+      "15: ALTER TABLE \"EstimateHeader\" ADD CONSTRAINT \"EstimateHeader_Status_check\"",
+      "18: ALTER TABLE \"Workflow\" ADD COLUMN IF NOT EXISTS \"ActionTakenReport\" TEXT;",
+      "19: ALTER TABLE \"Workflow\" DROP CONSTRAINT IF EXISTS \"Workflow_Action_check\";",
+      "20: ALTER TABLE \"Workflow\" ADD CONSTRAINT \"Workflow_Action_check\"",
+      "22: ALTER TABLE \"Workflow\" DROP CONSTRAINT IF EXISTS \"revert_needs_remarks\";",
+      "23: ALTER TABLE \"Workflow\" ADD CONSTRAINT \"revert_needs_remarks\"",
+      "26: CREATE TABLE IF NOT EXISTS \"Versions\" (",
+      "36: CREATE INDEX IF NOT EXISTS idx_versions_estimateid ON \"Versions\"(\"EstimateID\");"
+    ]
+  },
+  {
+    "path": "db/migrations/003_role_workflow.sql",
+    "lines": 75,
+    "tables": [
+      "AgencyEvaluation",
+      "BillingPayments",
+      "EstimateHeader",
+      "TenderDocuments",
+      "Users",
+      "WorkProgressPhotos",
+      "Workflow"
+    ],
+    "operations": [
+      "4: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"CurrentOwner\" INT REFERENCES \"Users\";",
+      "7: ALTER TABLE \"Users\" DROP CONSTRAINT IF EXISTS \"Users_Designation_check\";",
+      "8: ALTER TABLE \"Users\" ADD CONSTRAINT \"Users_Designation_check\"",
+      "15: ALTER TABLE \"EstimateHeader\" DROP CONSTRAINT IF EXISTS \"EstimateHeader_Status_check\";",
+      "16: ALTER TABLE \"EstimateHeader\" ADD CONSTRAINT \"EstimateHeader_Status_check\"",
+      "26: ALTER TABLE \"Workflow\" DROP CONSTRAINT IF EXISTS \"Workflow_Action_check\";",
+      "27: ALTER TABLE \"Workflow\" ADD CONSTRAINT \"Workflow_Action_check\"",
+      "34: CREATE TABLE IF NOT EXISTS \"TenderDocuments\" (",
+      "43: CREATE TABLE IF NOT EXISTS \"AgencyEvaluation\" (",
+      "54: CREATE TABLE IF NOT EXISTS \"WorkProgressPhotos\" (",
+      "62: CREATE TABLE IF NOT EXISTS \"BillingPayments\" (",
+      "73: CREATE INDEX IF NOT EXISTS idx_estimateheader_currentowner ON \"EstimateHeader\"(\"CurrentOwner\");"
+    ]
+  },
+  {
+    "path": "db/migrations/003a_migrate_statuses.sql",
+    "lines": 11,
+    "tables": [
+      "EstimateHeader"
+    ],
+    "operations": []
+  },
+  {
+    "path": "db/migrations/004_item_master_enhancement.sql",
+    "lines": 104,
+    "tables": [
+      "ItemMaster",
+      "Units"
+    ],
+    "operations": [
+      "5: CREATE TABLE IF NOT EXISTS \"Units\" (",
+      "28: ALTER TABLE \"ItemMaster\" ADD COLUMN IF NOT EXISTS \"UnitCode\" TEXT;",
+      "29: ALTER TABLE \"ItemMaster\" ADD COLUMN IF NOT EXISTS \"SubCategory\" TEXT;",
+      "30: ALTER TABLE \"ItemMaster\" ADD COLUMN IF NOT EXISTS \"ShortDescription\" TEXT;",
+      "31: ALTER TABLE \"ItemMaster\" ADD COLUMN IF NOT EXISTS \"SearchVector\" TSVECTOR;",
+      "76: CREATE INDEX IF NOT EXISTS idx_itemmaster_searchvector ON \"ItemMaster\" USING GIN(\"SearchVector\");",
+      "78: CREATE OR REPLACE FUNCTION itemmaster_search_update() RETURNS TRIGGER AS $$",
+      "90: CREATE TRIGGER trg_itemmaster_search",
+      "96: CREATE INDEX IF NOT EXISTS idx_itemmaster_subcategory ON \"ItemMaster\"(\"SubCategory\");",
+      "97: CREATE INDEX IF NOT EXISTS idx_itemmaster_unitcode ON \"ItemMaster\"(\"UnitCode\");"
+    ]
+  },
+  {
+    "path": "db/migrations/005_remove_sections.sql",
+    "lines": 5,
+    "tables": [
+      "EstimateHeader"
+    ],
+    "operations": [
+      "4: ALTER TABLE \"EstimateHeader\" DROP COLUMN IF EXISTS \"SectionID\";"
+    ]
+  },
+  {
+    "path": "db/migrations/006_workflow_sign_audit.sql",
+    "lines": 19,
+    "tables": [
+      "EstimateHeader",
+      "Workflow"
+    ],
+    "operations": [
+      "4: ALTER TABLE \"EstimateHeader\" DROP CONSTRAINT IF EXISTS \"EstimateHeader_Status_check\";",
+      "5: ALTER TABLE \"EstimateHeader\" ADD CONSTRAINT \"EstimateHeader_Status_check\"",
+      "14: ALTER TABLE \"Workflow\" DROP CONSTRAINT IF EXISTS \"Workflow_Action_check\";",
+      "15: ALTER TABLE \"Workflow\" ADD CONSTRAINT \"Workflow_Action_check\""
+    ]
+  },
+  {
+    "path": "db/migrations/007_estimate_id_sequence.sql",
+    "lines": 43,
+    "tables": [
+      "EstimateHeader",
+      "EstimateSequence",
+      "Wards"
+    ],
+    "operations": [
+      "7: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"WardCode\" TEXT;",
+      "8: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"Sequence\" INT;",
+      "11: CREATE UNIQUE INDEX IF NOT EXISTS uq_estimateheader_seq",
+      "15: CREATE TABLE IF NOT EXISTS \"EstimateSequence\" ("
+    ]
+  },
+  {
+    "path": "db/migrations/008_work_category_dropdown.sql",
+    "lines": 20,
+    "tables": [
+      "EstimateHeader"
+    ],
+    "operations": [
+      "7: ALTER TABLE \"EstimateHeader\" DROP COLUMN IF EXISTS \"WorkType\";",
+      "9: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"Description\" TEXT;",
+      "17: ALTER TABLE \"EstimateHeader\" DROP CONSTRAINT IF EXISTS \"chk_estimate_work_category\";",
+      "18: ALTER TABLE \"EstimateHeader\""
+    ]
+  },
+  {
+    "path": "db/migrations/009_abstract_gst_subtotal.sql",
+    "lines": 21,
+    "tables": [
+      "Abstract",
+      "EstimateHeader"
+    ],
+    "operations": [
+      "8: ALTER TABLE \"Abstract\" ADD COLUMN IF NOT EXISTS \"Subtotal\" NUMERIC(14,2) NOT NULL DEFAULT 0;",
+      "9: ALTER TABLE \"Abstract\" ADD COLUMN IF NOT EXISTS \"GSTPercent\" NUMERIC(5,2) NOT NULL DEFAULT 18;"
+    ]
+  },
+  {
+    "path": "db/migrations/010_edit_version_history.sql",
+    "lines": 9,
+    "tables": [
+      "Versions"
+    ],
+    "operations": [
+      "6: ALTER TABLE \"Versions\" ADD COLUMN IF NOT EXISTS \"Changes\" JSONB;",
+      "8: CREATE INDEX IF NOT EXISTS idx_versions_estimateid_version"
+    ]
+  },
+  {
+    "path": "db/migrations/011_edit_guard_trigger.sql",
+    "lines": 23,
+    "tables": [],
+    "operations": [
+      "7: CREATE OR REPLACE FUNCTION fn_block_in_place_edit()",
+      "20: CREATE TRIGGER trg_block_in_place_edit"
+    ]
+  },
+  {
+    "path": "db/migrations/012_estimate_audit_tracking.sql",
+    "lines": 16,
+    "tables": [
+      "AuditLog",
+      "EstimateHeader"
+    ],
+    "operations": [
+      "4: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"LastModifiedBy\" INT REFERENCES \"Users\";",
+      "5: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"LastModifiedDate\" TIMESTAMP;",
+      "7: CREATE TABLE IF NOT EXISTS \"AuditLog\" (",
+      "16: CREATE INDEX IF NOT EXISTS idx_auditlog_estimateid ON \"AuditLog\"(\"EstimateID\");"
+    ]
+  },
+  {
+    "path": "db/migrations/013_abstract_gst_on_estimate.sql",
+    "lines": 16,
+    "tables": [
+      "Abstract",
+      "EstimateHeader"
+    ],
+    "operations": []
+  },
+  {
+    "path": "db/migrations/014_drop_material_required.sql",
+    "lines": 4,
+    "tables": [
+      "EstimateHeader"
+    ],
+    "operations": [
+      "4: ALTER TABLE \"EstimateHeader\" DROP COLUMN IF EXISTS \"MaterialRequired\";"
+    ]
+  },
+  {
+    "path": "db/migrations/015_ls_provisions.sql",
+    "lines": 14,
+    "tables": [
+      "EstimateLSProvision"
+    ],
+    "operations": [
+      "5: CREATE TABLE IF NOT EXISTS \"EstimateLSProvision\" (",
+      "13: CREATE INDEX IF NOT EXISTS \"idx_estimatelsprovision_estimateid\""
+    ]
+  },
+  {
+    "path": "db/migrations/016_additional_items.sql",
+    "lines": 21,
+    "tables": [
+      "Abstract",
+      "EstimateAdditionalItem"
+    ],
+    "operations": [
+      "5: CREATE TABLE IF NOT EXISTS \"EstimateAdditionalItem\" (",
+      "13: CREATE INDEX IF NOT EXISTS \"idx_estimateadditionalitem_estimateid\"",
+      "18: ALTER TABLE \"Abstract\" ADD COLUMN IF NOT EXISTS \"AdditionalItemsTotal\" NUMERIC(14,2) NOT NULL DEFAULT 0;"
+    ]
+  },
+  {
+    "path": "db/migrations/017_phase2_workflow.sql",
+    "lines": 40,
+    "tables": [
+      "Agency",
+      "Billing",
+      "EstimateHeader",
+      "SignatureOTP",
+      "WorkProgress"
+    ],
+    "operations": [
+      "3: CREATE TABLE IF NOT EXISTS \"SignatureOTP\" (",
+      "15: CREATE INDEX IF NOT EXISTS idx_signatureotp_estimate ON \"SignatureOTP\"(\"EstimateID\");",
+      "17: ALTER TABLE \"EstimateHeader\"",
+      "21: ALTER TABLE \"Agency\"",
+      "27: ALTER TABLE \"WorkProgress\"",
+      "33: ALTER TABLE \"Billing\""
+    ]
+  },
+  {
+    "path": "db/migrations/018_start_work_tracking.sql",
+    "lines": 3,
+    "tables": [
+      "EstimateHeader"
+    ],
+    "operations": [
+      "2: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"StartedDate\" TIMESTAMP;",
+      "3: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"StartedBy\" INT REFERENCES \"Users\"(\"UserID\");"
+    ]
+  },
+  {
+    "path": "db/migrations/019_bids_evaluation.sql",
+    "lines": 52,
+    "tables": [
+      "Bid",
+      "Contractor",
+      "Tender"
+    ],
+    "operations": [
+      "4: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"TenderType\" TEXT;",
+      "5: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidStartDate\" DATE;",
+      "6: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidEndDate\" DATE;",
+      "7: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"TechnicalBidOpeningDate\" DATE;",
+      "8: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"FinancialBidOpeningDate\" DATE;",
+      "9: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"CompletionPeriod\" TEXT;",
+      "10: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"EMD\" NUMERIC(14,2);",
+      "11: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"TenderFee\" NUMERIC(14,2);",
+      "12: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidValidity\" INT;",
+      "13: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"EligibilityCriteria\" TEXT;",
+      "14: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"RequiredDocuments\" TEXT;",
+      "15: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"PerformanceSecurity\" TEXT;",
+      "16: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"SpecialConditions\" TEXT;",
+      "17: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"TenderRemarks\" TEXT;",
+      "18: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"PublishedBy\" INT REFERENCES \"Users\";",
+      "19: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"PublishedDate\" TIMESTAMP;",
+      "22: CREATE TABLE IF NOT EXISTS \"Contractor\" (",
+      "34: CREATE TABLE IF NOT EXISTS \"Bid\" (",
+      "51: CREATE INDEX IF NOT EXISTS idx_bid_tender ON \"Bid\"(\"TenderID\");",
+      "52: CREATE INDEX IF NOT EXISTS idx_tender_status ON \"Tender\"(\"Status\");"
+    ]
+  },
+  {
+    "path": "db/migrations/020_tender_single_per_estimate.sql",
+    "lines": 23,
+    "tables": [
+      "Agency",
+      "AgencyEvaluation",
+      "Bid",
+      "Tender",
+      "TenderDocuments"
+    ],
+    "operations": [
+      "23: CREATE UNIQUE INDEX IF NOT EXISTS uq_tender_estimate ON \"Tender\"(\"EstimateID\");"
+    ]
+  },
+  {
+    "path": "db/migrations/021_measurement_book.sql",
+    "lines": 26,
+    "tables": [
+      "MeasurementBook"
+    ],
+    "operations": [
+      "7: CREATE TABLE IF NOT EXISTS \"MeasurementBook\" (",
+      "26: CREATE INDEX IF NOT EXISTS idx_measurementbook_estimate ON \"MeasurementBook\"(\"EstimateID\");"
+    ]
+  },
+  {
+    "path": "db/migrations/022_completed_by.sql",
+    "lines": 2,
+    "tables": [
+      "EstimateHeader"
+    ],
+    "operations": [
+      "2: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"CompletedBy\" INT REFERENCES \"Users\"(\"UserID\");"
+    ]
+  },
+  {
+    "path": "db/migrations/023_deleted_estimates.sql",
+    "lines": 28,
+    "tables": [
+      "DeletedEstimates"
+    ],
+    "operations": [
+      "4: CREATE TABLE IF NOT EXISTS \"DeletedEstimates\" (",
+      "26: CREATE INDEX IF NOT EXISTS \"idx_deleted_estimates_original\" ON \"DeletedEstimates\"(\"OriginalEstimateID\");",
+      "27: CREATE INDEX IF NOT EXISTS \"idx_deleted_estimates_deletedby\" ON \"DeletedEstimates\"(\"DeletedBy\");",
+      "28: CREATE INDEX IF NOT EXISTS \"idx_deleted_estimates_restore\" ON \"DeletedEstimates\"(\"RestoreStatus\");"
+    ]
+  },
+  {
+    "path": "db/migrations/024_stage1_new_designations.sql",
+    "lines": 9,
+    "tables": [
+      "Users"
+    ],
+    "operations": [
+      "3: ALTER TABLE \"Users\" DROP CONSTRAINT IF EXISTS \"Users_Designation_check\";",
+      "4: ALTER TABLE \"Users\" ADD CONSTRAINT \"Users_Designation_check\""
+    ]
+  },
+  {
+    "path": "db/migrations/025_users_isactive.sql",
+    "lines": 6,
+    "tables": [
+      "Users"
+    ],
+    "operations": [
+      "6: ALTER TABLE \"Users\" ADD COLUMN IF NOT EXISTS \"IsActive\" BOOLEAN NOT NULL DEFAULT TRUE;"
+    ]
+  },
+  {
+    "path": "db/migrations/026_approval_chain_cgm_to_md.sql",
+    "lines": 39,
+    "tables": [
+      "EstimateHeader",
+      "Workflow"
+    ],
+    "operations": [
+      "5: ALTER TABLE \"EstimateHeader\" DROP CONSTRAINT IF EXISTS \"EstimateHeader_Status_check\";",
+      "7: ALTER TABLE \"EstimateHeader\" ADD CONSTRAINT \"EstimateHeader_Status_check\"",
+      "24: ALTER TABLE \"Workflow\" DROP CONSTRAINT IF EXISTS \"Workflow_Action_check\";",
+      "26: ALTER TABLE \"Workflow\" ADD CONSTRAINT \"Workflow_Action_check\""
+    ]
+  },
+  {
+    "path": "db/migrations/027_finance_workflow.sql",
+    "lines": 56,
+    "tables": [
+      "FinanceWorkflow",
+      "Users",
+      "Workflow"
+    ],
+    "operations": [
+      "6: ALTER TABLE \"Users\" DROP CONSTRAINT IF EXISTS \"Users_Designation_check\";",
+      "7: ALTER TABLE \"Users\" ADD CONSTRAINT \"Users_Designation_check\"",
+      "16: CREATE TABLE IF NOT EXISTS \"FinanceWorkflow\" (",
+      "40: CREATE INDEX IF NOT EXISTS \"idx_finance_bill\" ON \"FinanceWorkflow\"(\"BillID\");",
+      "41: CREATE INDEX IF NOT EXISTS \"idx_finance_estimate\" ON \"FinanceWorkflow\"(\"EstimateID\");",
+      "42: CREATE INDEX IF NOT EXISTS \"idx_finance_status\" ON \"FinanceWorkflow\"(\"Status\");",
+      "43: CREATE INDEX IF NOT EXISTS \"idx_finance_owner\" ON \"FinanceWorkflow\"(\"CurrentOwner\");",
+      "46: ALTER TABLE \"Workflow\" DROP CONSTRAINT IF EXISTS \"Workflow_Action_check\";",
+      "47: ALTER TABLE \"Workflow\" ADD CONSTRAINT \"Workflow_Action_check\""
+    ]
+  },
+  {
+    "path": "db/migrations/028_rbac_sla_escalation.sql",
+    "lines": 215,
+    "tables": [
+      "EscalationLog",
+      "EscalationRule",
+      "EstimateHeader",
+      "FinanceWorkflow",
+      "LoginAudit",
+      "PasswordChangeAudit",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition"
+    ],
+    "operations": [
+      "6: CREATE TABLE IF NOT EXISTS \"Role\" (",
+      "14: CREATE TABLE IF NOT EXISTS \"Permission\" (",
+      "21: CREATE TABLE IF NOT EXISTS \"RolePermission\" (",
+      "28: INSERT INTO \"Role\" (\"RoleName\", \"Description\") VALUES",
+      "48: INSERT INTO \"Permission\" (\"PermissionKey\", \"Description\", \"Module\") VALUES",
+      "94: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "120: CREATE TABLE IF NOT EXISTS \"SlaDefinition\" (",
+      "149: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"SlaStartedAt\" TIMESTAMPTZ;",
+      "150: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"SlaDueAt\" TIMESTAMPTZ;",
+      "151: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"SlaStatus\" TEXT DEFAULT 'Normal';",
+      "152: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"EscalationLevel\" INT DEFAULT 0;",
+      "153: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"LastEscalatedAt\" TIMESTAMPTZ;",
+      "156: ALTER TABLE \"FinanceWorkflow\" ADD COLUMN IF NOT EXISTS \"SlaStartedAt\" TIMESTAMPTZ;",
+      "157: ALTER TABLE \"FinanceWorkflow\" ADD COLUMN IF NOT EXISTS \"SlaDueAt\" TIMESTAMPTZ;",
+      "158: ALTER TABLE \"FinanceWorkflow\" ADD COLUMN IF NOT EXISTS \"SlaStatus\" TEXT DEFAULT 'Normal';",
+      "159: ALTER TABLE \"FinanceWorkflow\" ADD COLUMN IF NOT EXISTS \"EscalationLevel\" INT DEFAULT 0;",
+      "160: ALTER TABLE \"FinanceWorkflow\" ADD COLUMN IF NOT EXISTS \"LastEscalatedAt\" TIMESTAMPTZ;",
+      "164: CREATE TABLE IF NOT EXISTS \"EscalationRule\" (",
+      "187: CREATE TABLE IF NOT EXISTS \"EscalationLog\" (",
+      "200: CREATE TABLE IF NOT EXISTS \"LoginAudit\" (",
+      "210: CREATE TABLE IF NOT EXISTS \"PasswordChangeAudit\" ("
+    ]
+  },
+  {
+    "path": "db/migrations/029_fix_edit_guard_sla.sql",
+    "lines": 19,
+    "tables": [],
+    "operations": [
+      "1: CREATE OR REPLACE FUNCTION fn_block_in_place_edit()"
+    ]
+  },
+  {
+    "path": "db/migrations/030_post_approval_workflow.sql",
+    "lines": 159,
+    "tables": [
+      "AdministrativeSanction",
+      "EstimateHeader",
+      "FCN",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition",
+      "Users",
+      "Workflow"
+    ],
+    "operations": [
+      "8: ALTER TABLE \"Users\" DROP CONSTRAINT IF EXISTS \"Users_Designation_check\";",
+      "9: ALTER TABLE \"Users\" ADD CONSTRAINT \"Users_Designation_check\"",
+      "20: ALTER TABLE \"EstimateHeader\" DROP CONSTRAINT IF EXISTS \"EstimateHeader_Status_check\";",
+      "21: ALTER TABLE \"EstimateHeader\" ADD CONSTRAINT \"EstimateHeader_Status_check\"",
+      "34: ALTER TABLE \"Workflow\" DROP CONSTRAINT IF EXISTS \"Workflow_Action_check\";",
+      "35: ALTER TABLE \"Workflow\" ADD CONSTRAINT \"Workflow_Action_check\" CHECK (",
+      "51: CREATE TABLE IF NOT EXISTS \"FCN\" (",
+      "65: CREATE UNIQUE INDEX IF NOT EXISTS \"FCN_EstimateID_unique\" ON \"FCN\"(\"EstimateID\");",
+      "66: CREATE INDEX IF NOT EXISTS \"FCN_Status_idx\" ON \"FCN\"(\"Status\");",
+      "70: CREATE TABLE IF NOT EXISTS \"AdministrativeSanction\" (",
+      "84: CREATE UNIQUE INDEX IF NOT EXISTS \"AdminSanction_EstimateID_unique\" ON \"AdministrativeSanction\"(\"EstimateID\");",
+      "85: CREATE INDEX IF NOT EXISTS \"AdminSanction_Status_idx\" ON \"AdministrativeSanction\"(\"Status\");",
+      "89: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"FCNID\" INT REFERENCES \"FCN\"(\"FCNID\");",
+      "90: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"AdminSanctionID\" INT REFERENCES \"AdministrativeSanction\"(\"SanctionID\");",
+      "116: INSERT INTO \"Permission\" (\"PermissionKey\", \"Description\", \"Module\")",
+      "126: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "132: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "138: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "144: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "152: INSERT INTO \"Role\" (\"RoleName\", \"Description\")"
+    ]
+  },
+  {
+    "path": "db/migrations/030b_rbac_fix.sql",
+    "lines": 29,
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "operations": [
+      "3: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "9: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "15: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "21: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "27: INSERT INTO \"Role\" (\"RoleName\", \"Description\", \"IsActive\")"
+    ]
+  },
+  {
+    "path": "db/migrations/031_procurement_responsibility.sql",
+    "lines": 95,
+    "tables": [
+      "EstimateHeader",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition",
+      "Workflow"
+    ],
+    "operations": [
+      "6: ALTER TABLE \"EstimateHeader\" DROP CONSTRAINT IF EXISTS \"EstimateHeader_Status_check\";",
+      "7: ALTER TABLE \"EstimateHeader\" ADD CONSTRAINT \"EstimateHeader_Status_check\"",
+      "21: ALTER TABLE \"Workflow\" DROP CONSTRAINT IF EXISTS \"Workflow_Action_check\";",
+      "22: ALTER TABLE \"Workflow\" ADD CONSTRAINT \"Workflow_Action_check\" CHECK (",
+      "42: INSERT INTO \"Permission\" (\"PermissionKey\", \"Description\", \"Module\")",
+      "54: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "60: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "66: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "72: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "78: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "93: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"ReturnRemarks\" TEXT;",
+      "94: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"ReturnedBy\" INT REFERENCES \"Users\";",
+      "95: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"ReturnedAt\" TIMESTAMPTZ;"
+    ]
+  },
+  {
+    "path": "db/migrations/032_billing_workflow.sql",
+    "lines": 99,
+    "tables": [
+      "BillDocuments",
+      "BillItems",
+      "BillWorkflow",
+      "Billing",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition"
+    ],
+    "operations": [
+      "8: ALTER TABLE \"Billing\"",
+      "20: CREATE INDEX IF NOT EXISTS idx_billing_status ON \"Billing\"(\"Status\");",
+      "21: CREATE INDEX IF NOT EXISTS idx_billing_owner ON \"Billing\"(\"CurrentOwner\");",
+      "25: CREATE TABLE IF NOT EXISTS \"BillItems\" (",
+      "43: CREATE INDEX IF NOT EXISTS idx_billitems_bill ON \"BillItems\"(\"BillID\");",
+      "44: CREATE INDEX IF NOT EXISTS idx_billitems_detail ON \"BillItems\"(\"DetailID\");",
+      "48: CREATE TABLE IF NOT EXISTS \"BillDocuments\" (",
+      "58: CREATE INDEX IF NOT EXISTS idx_billdocuments_bill ON \"BillDocuments\"(\"BillID\");",
+      "62: CREATE TABLE IF NOT EXISTS \"BillWorkflow\" (",
+      "73: CREATE INDEX IF NOT EXISTS idx_billworkflow_bill ON \"BillWorkflow\"(\"BillID\");",
+      "74: CREATE INDEX IF NOT EXISTS idx_billworkflow_bill_dt ON \"BillWorkflow\"(\"BillID\", \"DateTime\");",
+      "87: INSERT INTO \"Permission\" (\"PermissionKey\", \"Description\", \"Module\") VALUES",
+      "92: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")"
+    ]
+  },
+  {
+    "path": "db/migrations/033_tech_sanction_authority_routing.sql",
+    "lines": 134,
+    "tables": [
+      "EscalationRule",
+      "EstimateHeader",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition",
+      "TechnicalSanction",
+      "Workflow"
+    ],
+    "operations": [
+      "7: CREATE TABLE IF NOT EXISTS \"TechnicalSanction\" (",
+      "23: CREATE INDEX IF NOT EXISTS \"TechnicalSanction_EstimateID_idx\" ON \"TechnicalSanction\"(\"EstimateID\");",
+      "27: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"TSID\" INT REFERENCES \"TechnicalSanction\"(\"TSID\");",
+      "28: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"FCNAuthorityRole\" TEXT;",
+      "29: ALTER TABLE \"EstimateHeader\" ADD COLUMN IF NOT EXISTS \"FCNAuthorityUserID\" INT REFERENCES \"Users\"(\"UserID\");",
+      "33: ALTER TABLE \"EstimateHeader\" DROP CONSTRAINT IF EXISTS \"EstimateHeader_Status_check\";",
+      "34: ALTER TABLE \"EstimateHeader\" ADD CONSTRAINT \"EstimateHeader_Status_check\"",
+      "50: ALTER TABLE \"Workflow\" DROP CONSTRAINT IF EXISTS \"Workflow_Action_check\";",
+      "51: ALTER TABLE \"Workflow\" ADD CONSTRAINT \"Workflow_Action_check\" CHECK (",
+      "100: INSERT INTO \"Permission\" (\"PermissionKey\", \"Description\", \"Module\")",
+      "108: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "114: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "120: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "126: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")"
+    ]
+  },
+  {
+    "path": "db/migrations/034_fcn_director_responsibility.sql",
+    "lines": 19,
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "operations": [
+      "6: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "13: DELETE FROM \"RolePermission\" rp",
+      "19: CREATE UNIQUE INDEX IF NOT EXISTS \"FCN_FCNNo_unique\" ON \"FCN\"(\"FCNNo\");"
+    ]
+  },
+  {
+    "path": "db/migrations/035_tender_foundation.sql",
+    "lines": 19,
+    "tables": [
+      "Tender"
+    ],
+    "operations": [
+      "8: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"TenderCategory\" TEXT;",
+      "9: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"TenderInvitingAuthority\" TEXT;",
+      "10: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidOpeningAuthority\" TEXT;",
+      "11: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"EvaluationType\" TEXT;",
+      "12: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"EvaluationCriteria\" TEXT;",
+      "13: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"PackageNumber\" TEXT;",
+      "14: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidCallNumber\" TEXT;",
+      "15: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"PreBidMeetingDate\" DATE;",
+      "19: CREATE INDEX IF NOT EXISTS \"TechnicalSanction_ApprovedAt_idx\" ON \"TechnicalSanction\"(\"ApprovedAt\");"
+    ]
+  },
+  {
+    "path": "db/migrations/036_tender_draft_management.sql",
+    "lines": 61,
+    "tables": [
+      "Tender",
+      "TenderConfig",
+      "TenderDocuments",
+      "TenderVersion"
+    ],
+    "operations": [
+      "8: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"ReferenceNo\" TEXT;",
+      "9: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BiddingType\" TEXT;",
+      "10: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"OfficerInvitingBids\" TEXT;",
+      "11: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"ScopeOfWork\" TEXT;",
+      "12: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"QualificationCriteria\" TEXT;",
+      "13: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"TechnicalRequirements\" TEXT;",
+      "14: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"InstructionsToBidders\" TEXT;",
+      "15: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"ContractPeriod\" TEXT;",
+      "16: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"DefectLiabilityPeriod\" TEXT;",
+      "19: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"CurrentOwner\" INTEGER;",
+      "20: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"CreatedBy\" INTEGER;",
+      "21: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"CreatedAt\" TIMESTAMPTZ DEFAULT now();",
+      "22: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"UpdatedBy\" INTEGER;",
+      "23: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"UpdatedAt\" TIMESTAMPTZ;",
+      "24: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"Version\" INTEGER DEFAULT 1;",
+      "28: CREATE UNIQUE INDEX IF NOT EXISTS uq_tender_no ON \"Tender\"(\"TenderNo\");",
+      "31: CREATE TABLE IF NOT EXISTS \"TenderVersion\" (",
+      "44: ALTER TABLE \"TenderDocuments\" ADD COLUMN IF NOT EXISTS \"Required\" BOOLEAN DEFAULT FALSE;",
+      "45: ALTER TABLE \"TenderDocuments\" ADD COLUMN IF NOT EXISTS \"Version\" INTEGER DEFAULT 1;",
+      "46: ALTER TABLE \"TenderDocuments\" ADD COLUMN IF NOT EXISTS \"UploadedBy\" INTEGER;",
+      "47: ALTER TABLE \"TenderDocuments\" ADD COLUMN IF NOT EXISTS \"UploadedAt\" TIMESTAMPTZ DEFAULT now();",
+      "50: CREATE TABLE IF NOT EXISTS \"TenderConfig\" ("
+    ]
+  },
+  {
+    "path": "db/migrations/037_t3_bid_submission_opening.sql",
+    "lines": 94,
+    "tables": [
+      "Bid",
+      "BidDocument",
+      "BidOpening",
+      "EscalationRule",
+      "Permission",
+      "Role",
+      "RolePermission",
+      "SlaDefinition",
+      "Tender"
+    ],
+    "operations": [
+      "8: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidSubmissionOpenedAt\" TIMESTAMPTZ;",
+      "9: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidsClosedAt\" TIMESTAMPTZ;",
+      "10: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidsClosedBy\" INT;",
+      "11: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidOpeningStartedAt\" TIMESTAMPTZ;",
+      "12: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidOpeningStartedBy\" INT;",
+      "13: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidOpeningCompletedAt\" TIMESTAMPTZ;",
+      "14: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"BidOpeningCompletedBy\" INT;",
+      "18: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"SlaStartedAt\" TIMESTAMPTZ;",
+      "19: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"SlaDueAt\" TIMESTAMPTZ;",
+      "20: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"SlaStatus\" TEXT DEFAULT 'Normal';",
+      "21: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"EscalationLevel\" INT DEFAULT 0;",
+      "22: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"LastEscalatedAt\" TIMESTAMPTZ;",
+      "25: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"SubmissionReference\" TEXT;",
+      "26: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"SubmittedAt\" TIMESTAMPTZ DEFAULT now();",
+      "27: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"SubmittedBy\" INT REFERENCES \"Users\"(\"UserID\");",
+      "28: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"OpeningStatus\" TEXT NOT NULL DEFAULT 'Pending'",
+      "30: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"OpenedAt\" TIMESTAMPTZ;",
+      "31: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"OpenedBy\" INT REFERENCES \"Users\"(\"UserID\");",
+      "32: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"Declarations\" TEXT;",
+      "34: CREATE UNIQUE INDEX IF NOT EXISTS uq_bid_submission_ref ON \"Bid\"(\"SubmissionReference\");",
+      "36: CREATE UNIQUE INDEX IF NOT EXISTS uq_bid_tender_contractor ON \"Bid\"(\"TenderID\",\"ContractorID\");",
+      "39: CREATE TABLE IF NOT EXISTS \"BidDocument\" (",
+      "48: CREATE INDEX IF NOT EXISTS idx_biddoc_bid ON \"BidDocument\"(\"BidID\");",
+      "51: CREATE TABLE IF NOT EXISTS \"BidOpening\" (",
+      "66: INSERT INTO \"Permission\" (\"PermissionKey\",\"Description\",\"Module\") VALUES",
+      "73: INSERT INTO \"RolePermission\" (\"RoleID\",\"PermissionID\")"
+    ]
+  },
+  {
+    "path": "db/migrations/038_remove_procurement_officer.sql",
+    "lines": 50,
+    "tables": [
+      "EscalationRule",
+      "Role",
+      "RolePermission",
+      "Users"
+    ],
+    "operations": [
+      "10: DELETE FROM \"RolePermission\" rp",
+      "15: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "25: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")"
+    ]
+  },
+  {
+    "path": "db/migrations/039_reassign_orphaned_tender_owners.sql",
+    "lines": 75,
+    "tables": [
+      "EstimateHeader",
+      "Users"
+    ],
+    "operations": [
+      "57: ALTER TABLE \"EstimateHeader\" DISABLE TRIGGER trg_block_in_place_edit;",
+      "70: ALTER TABLE \"EstimateHeader\" ENABLE TRIGGER trg_block_in_place_edit;"
+    ]
+  },
+  {
+    "path": "db/migrations/040_tender_type_modeling_config.sql",
+    "lines": 43,
+    "tables": [
+      "TenderConfig"
+    ],
+    "operations": []
+  },
+  {
+    "path": "db/migrations/041_tender_pipeline_hardening.sql",
+    "lines": 83,
+    "tables": [
+      "Bid",
+      "Role",
+      "RolePermission",
+      "Tender",
+      "TenderEvaluation"
+    ],
+    "operations": [
+      "27: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "33: DELETE FROM \"RolePermission\" rp",
+      "44: ALTER TABLE \"Bid\" DROP CONSTRAINT IF EXISTS \"Bid_TechnicalStatus_check\";",
+      "45: ALTER TABLE \"Bid\" ADD CONSTRAINT \"Bid_TechnicalStatus_check\"",
+      "48: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"TechnicalEvaluatedBy\" INT REFERENCES \"Users\"(\"UserID\");",
+      "49: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"TechnicalEvaluatedAt\" TIMESTAMPTZ;",
+      "50: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"FinancialRemarks\" TEXT;",
+      "51: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"FinancialEvaluatedBy\" INT REFERENCES \"Users\"(\"UserID\");",
+      "52: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"FinancialEvaluatedAt\" TIMESTAMPTZ;",
+      "57: CREATE TABLE IF NOT EXISTS \"TenderEvaluation\" (",
+      "70: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"TechnicalEvaluationStartedAt\" TIMESTAMPTZ;",
+      "71: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"TechnicalEvaluationStartedBy\" INT REFERENCES \"Users\"(\"UserID\");",
+      "72: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"FinancialEvaluationAt\" TIMESTAMPTZ;",
+      "73: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"FinancialEvaluationBy\" INT REFERENCES \"Users\"(\"UserID\");",
+      "74: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"AwardedAt\" TIMESTAMPTZ;",
+      "75: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"AwardedBy\" INT REFERENCES \"Users\"(\"UserID\");",
+      "76: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"WorkOrderIssuedAt\" TIMESTAMPTZ;",
+      "77: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"WorkOrderIssuedBy\" INT REFERENCES \"Users\"(\"UserID\");",
+      "78: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"WorkOrderNo\" TEXT;",
+      "79: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"AgreementExecutedAt\" TIMESTAMPTZ;",
+      "80: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"AgreementExecutedBy\" INT REFERENCES \"Users\"(\"UserID\");",
+      "81: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"AgreementNo\" TEXT;"
+    ]
+  },
+  {
+    "path": "db/migrations/042_director_tender_view.sql",
+    "lines": 20,
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "operations": [
+      "14: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")"
+    ]
+  },
+  {
+    "path": "db/migrations/043_evaluation_authority_checklist.sql",
+    "lines": 10,
+    "tables": [
+      "Bid",
+      "Tender"
+    ],
+    "operations": [
+      "9: ALTER TABLE \"Tender\" ADD COLUMN IF NOT EXISTS \"EvaluationAuthorityID\" INT REFERENCES \"Users\"(\"UserID\");",
+      "10: ALTER TABLE \"Bid\" ADD COLUMN IF NOT EXISTS \"TechnicalChecklist\" JSONB;"
+    ]
+  },
+  {
+    "path": "db/migrations/044_location_scope.sql",
+    "lines": 74,
+    "tables": [
+      "AssignmentAudit",
+      "CGMCorporationAssignment",
+      "DGMDivisionAssignment",
+      "GMZoneAssignment",
+      "ManagerCircleAssignment",
+      "Users"
+    ],
+    "operations": [
+      "1: ALTER TABLE \"Users\"",
+      "11: CREATE TABLE \"ManagerCircleAssignment\" (",
+      "21: CREATE INDEX \"ix_mca_active_circle\" ON \"ManagerCircleAssignment\" (\"CircleID\") WHERE \"IsActive\" = TRUE;",
+      "22: CREATE INDEX \"ix_mca_user\" ON \"ManagerCircleAssignment\" (\"UserID\");",
+      "24: CREATE TABLE \"DGMDivisionAssignment\" (",
+      "34: CREATE INDEX \"ix_dgda_active_division\" ON \"DGMDivisionAssignment\" (\"DivisionID\") WHERE \"IsActive\" = TRUE;",
+      "35: CREATE INDEX \"ix_dgda_user\" ON \"DGMDivisionAssignment\" (\"UserID\");",
+      "37: CREATE TABLE \"GMZoneAssignment\" (",
+      "47: CREATE INDEX \"ix_gmza_active_zone\" ON \"GMZoneAssignment\" (\"ZoneID\") WHERE \"IsActive\" = TRUE;",
+      "48: CREATE INDEX \"ix_gmza_user\" ON \"GMZoneAssignment\" (\"UserID\");",
+      "50: CREATE TABLE \"CGMCorporationAssignment\" (",
+      "60: CREATE INDEX \"ix_cgmca_active_region\" ON \"CGMCorporationAssignment\" (\"RegionID\") WHERE \"IsActive\" = TRUE;",
+      "61: CREATE INDEX \"ix_cgmca_user\" ON \"CGMCorporationAssignment\" (\"UserID\");",
+      "63: CREATE TABLE \"AssignmentAudit\" (",
+      "74: CREATE INDEX \"ix_assignment_audit_user\" ON \"AssignmentAudit\" (\"UserID\", \"ChangedAt\" DESC);"
+    ]
+  },
+  {
+    "path": "db/migrations/045_role_permission_management.sql",
+    "lines": 54,
+    "tables": [
+      "Permission",
+      "PermissionChangeAudit",
+      "Role",
+      "RolePermission"
+    ],
+    "operations": [
+      "10: INSERT INTO \"Permission\" (\"PermissionKey\", \"Description\", \"Module\") VALUES",
+      "28: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "35: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")",
+      "43: CREATE TABLE IF NOT EXISTS \"PermissionChangeAudit\" (",
+      "53: CREATE INDEX IF NOT EXISTS \"PermissionChangeAudit_CreatedAt_idx\""
+    ]
+  },
+  {
+    "path": "db/migrations/046_dgm_forward_permission.sql",
+    "lines": 12,
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "operations": [
+      "7: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")"
+    ]
+  },
+  {
+    "path": "db/migrations/047_dgm_edit_permission.sql",
+    "lines": 11,
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "operations": [
+      "6: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")"
+    ]
+  },
+  {
+    "path": "db/migrations/048_chain_authoring_permissions.sql",
+    "lines": 11,
+    "tables": [
+      "Role",
+      "RolePermission"
+    ],
+    "operations": [
+      "6: INSERT INTO \"RolePermission\" (\"RoleID\", \"PermissionID\")"
+    ]
+  },
+  {
+    "path": "db/migrations/049_as_ts_sanction_numbers.sql",
+    "lines": 57,
+    "tables": [
+      "AdministrativeSanction",
+      "SanctionSequence",
+      "TechnicalSanction"
+    ],
+    "operations": [
+      "8: CREATE TABLE IF NOT EXISTS \"SanctionSequence\" (",
+      "48: CREATE UNIQUE INDEX IF NOT EXISTS \"AdminSanction_SanctionNo_unique\" ON \"AdministrativeSanction\"(\"SanctionNo\");",
+      "55: CREATE UNIQUE INDEX IF NOT EXISTS \"TechnicalSanction_TSNo_unique\" ON \"TechnicalSanction\"(\"TSNo\");"
+    ]
+  },
+  {
+    "path": "db/migrations/050_work_progress_photos.sql",
+    "lines": 24,
+    "tables": [
+      "WorkProgressImages"
+    ],
+    "operations": [
+      "10: CREATE TABLE IF NOT EXISTS \"WorkProgressImages\" (",
+      "23: CREATE INDEX IF NOT EXISTS \"ix_workprogressimages_estimate\""
+    ]
+  },
+  {
+    "path": "db/migrations/051_dop_corporation_assignment.sql",
+    "lines": 32,
+    "tables": [
+      "DOPCorporationAssignment",
+      "Users"
+    ],
+    "operations": [
+      "8: CREATE TABLE IF NOT EXISTS \"DOPCorporationAssignment\" (",
+      "18: CREATE INDEX IF NOT EXISTS \"ix_dopca_active_region\" ON \"DOPCorporationAssignment\" (\"RegionID\") WHERE \"IsActive\" = TRUE;",
+      "19: CREATE INDEX IF NOT EXISTS \"ix_dopca_user\" ON \"DOPCorporationAssignment\" (\"UserID\");"
+    ]
+  },
+  {
+    "path": "db/migrations/052_work_execution_hardening.sql",
+    "lines": 43,
+    "tables": [
+      "MeasurementBook",
+      "SlaDefinition",
+      "WorkProgress"
+    ],
+    "operations": [
+      "22: CREATE UNIQUE INDEX IF NOT EXISTS uq_workprogress_duplicate",
+      "36: CREATE UNIQUE INDEX IF NOT EXISTS uq_measurementbook_duplicate"
+    ]
+  },
+  {
+    "path": "db/migrations/053_letter_of_award.sql",
+    "lines": 40,
+    "tables": [
+      "LetterOfAward"
+    ],
+    "operations": [
+      "24: CREATE TABLE IF NOT EXISTS \"LetterOfAward\" ("
+    ]
+  },
+  {
+    "path": "db/migrations/054_agency_work_order_no.sql",
+    "lines": 19,
+    "tables": [
+      "Agency"
+    ],
+    "operations": [
+      "17: ALTER TABLE \"Agency\" ADD COLUMN IF NOT EXISTS \"WorkOrderNo\" TEXT;"
+    ]
+  }
+]

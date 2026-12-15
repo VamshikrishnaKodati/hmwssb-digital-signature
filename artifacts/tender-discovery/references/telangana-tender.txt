@@ -1,0 +1,135 @@
+  
+ Select Language
+Skip to Content
+ 
+  
+  
+Guidelines
+MIS Reports
+ G.O.s
+ FAQ's 
+ Downloads
+ Technical HelpDesk
+Suggestions
+Reset DSC
+ Login  
+Important Alerts
+ Help Desk Contact Numbers has been Updated, Could be reached on 7337445545 / 7337445546 / 73370 23377 / 73370 26677.
+Live Tenders
+Corrigendums
+More...
+Bid Closing Date
+December
+24
+05:00 PM
+
+Tender ID: 752140
+
+Enquiry/IFB/Tender Notice Number: E0326O0218
+
+Procurement of CT Scanning Machine with 3 years warranty and 7 years Comprehensive Maintenance Contract(CMC) for use at various SCCL Hospitals. in Division No:Corp-MP.
+
+ 
+Bid Closing Date
+December
+24
+03:00 PM
+
+Tender ID: 752239
+
+Enquiry/IFB/Tender Notice Number: E1426O0130
+
+Transportation of Coal from IK OCP to SRP CHP and SRP OCP GL Bunkers on weight basis for a period of two years. in Division No:Corp-MP.
+
+ 
+Bid Closing Date
+December
+23
+05:00 PM
+
+Tender ID: 751111
+
+Enquiry/IFB/Tender Notice Number: E0226O0206
+
+Procurement of Tooth Points and Adopeters for TATA-HITACHI EX2600, EX1900, EX1200, ZX470/490 Hydraulic Shovels on Rate Contract for a period of one year against Open tender through tender cum Reverse auction. in Division No:Corp-MP.
+
+ 
+Bid Closing Date
+December
+23
+03:00 PM
+
+Tender ID: 752099
+
+Enquiry/IFB/Tender Notice Number: E1426O0143
+
+Transportation and Delivering of Bottom Ash from STPP to Kasipet-1 Incline mine stowing bunkers, Mandamarri Area for a period of two years. in Division No:Corp-MP.
+
+ 
+Bid Closing Date
+December
+28
+05:00 PM
+
+Tender ID: 752570
+
+Enquiry/IFB/Tender Notice Number: E2126O0223
+
+Procurement of Paints for use at 132KV Substation, Central Workshop and Main Workshop, Corporate. in Division No:Corp-MP.
+
+Welcome to Telangana State eProcurement Portal
+
+The **eProcurement Project** is a core e-Governance initiative of the Government of Telangana and serves as the common electronic procurement platform for Government Departments, Public Sector Undertakings, Urban Local Bodies, Universities and other Government entities across the State. The platform has brought greater **transparency, efficiency and standardisation** to public procurement, while contributing to competitive price discovery, cost savings and reduction in tender processing time..
+
+read more
+
+New Registration  
+➜
+ Forgot User ID?
+ Check Your DSC Token
+ Check EMD Status
+Tenders @ A Glance !
+Live Tenders
+1900
+Tenders Closing Today
+0
+QUICK LINKS
+Digital Signature
+Blocked Suppliers
+Districts Wise Tenders
+Latest Updates
+ The eProcurement Project is a core eGovernance initiative and the platform of the Telangana State Government and is being used by all Government Departments, Public Sector Undertakings, Urban Local Bodies and Universities in the State.
+Home Guidelines MIS Reports G.O.s RTI Act 2005 FAQ's Terms & Conditions Privacy Policy Website Policy Disclaimer Accessibility Technical HelpDesk Contact Us
+
+Information Technology, Electronics & Communications Department, Government of Telangana, India. All rights reserved.
+
+Last Updated on: Mon Dec 07 2026 18:34:34 GMT+0530 (India Standard Time) .
+IMPORTANT
+emSigner upgraded to Version 1.3.1 - install it and check your token before you log in or decrypt tenders.
+View steps
+Download User Guide
+IMPORTANT NOTICE - All Users: emSigner upgraded to Version 1.3.1
+
+Dear users, As per the CCA Guidelines, the Digital Signature Token security standard has been upgraded from FIPS 140-2 to FIPS 140-3. Accordingly, the Telangana eProcurement emSigner has been upgraded from Version 1.3 to Version 1.3.1. Please complete the following steps before accessing the e-Tender application:
+
+1
+Install emSigner Ver 1.3.1
+Uninstall the old one (Control Panel -> Programs and Features), then install "emSigner Windows (OS) Setup File Ver 1.3.1 - NEW" from the Download section.
+2
+Check token compatibility
+Hyper Key: run "Test Hyper2003 Token OAEP Supported Check" (Download section) -> readOAEP: Y = compatible, N = not compatible.
+Other tokens: insert token, click "Check Your DSC Token" on home page -> OAEP Supported: true = compatible, false = not compatible.
+If N / false: contact your DSC token vendor for a compatible token.
+3
+Repeated Token PIN requests
+Open Hyper Token Driver -> Settings and enable Single Sign-On (SSO).
+4
+WatchData Token users
+Go to Quick Links -> Digital Signature and install the WatchData Token Driver.
+5
+Dashboard not loading after login (Firefox)
+Open about:config in the address bar, accept the warning, search network.lna.websocket.enabled and set it to false.
+Login Instructions
+Step-by-step guide with screenshots for installation, token check, setup and login.
+Download User Guide
+Please wait... (0)

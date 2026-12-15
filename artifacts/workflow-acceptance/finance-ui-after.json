@@ -1,0 +1,9 @@
+{
+  "filterChanged": true,
+  "row": "—\tLAB-BILL-2\tEST/2026-27/001/0002\tFictional verified estimate-to-bill walkthrough\t₹30,516\t\nAwaiting inward\t—\tRecord Inward",
+  "recordInwardAvailable": true,
+  "pageErrors": [],
+  "amount": "30516.00",
+  "amountReadOnly": true,
+  "escapeCloses": true
+}

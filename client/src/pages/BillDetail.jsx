@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { ArrowLeft, Send, RotateCcw, CheckCircle2, Paperclip, Plus, Trash2, History, Receipt, Building2, User2, FileText, Ruler, ScrollText } from 'lucide-react'
 import api from '../utils/api'
+import { labDownload } from '../utils/labApi'
 import toast from 'react-hot-toast'
 import OtpModal from '../components/billing/OtpModal'
 import BillingWorkflowPipeline from '../components/billing/BillingWorkflowPipeline'
@@ -117,6 +118,7 @@ export default function BillDetail() {
 
   return (
     <div className="min-w-0 space-y-4">
+      {bill.IsPractice && <aside className="rounded-md border-l-4 border-amber-700 bg-amber-50 p-4 text-sm text-amber-900">Demonstration bill. Non-binding; not a payment instrument</aside>}
       <Link to="/billing" className="text-xs text-[#2563EB] hover:underline inline-flex items-center gap-1"><ArrowLeft className="w-3 h-3" /> Back to Billing</Link>
 
       {/* HEADER */}
@@ -133,6 +135,7 @@ export default function BillDetail() {
             <SlaProgress sla={sla} compact />
           </p>
         </div>
+        {bill.IsPractice && (user.Permissions || []).includes('bill.create') && <button type="button" className="min-h-11 rounded-md bg-[#142D48] px-4 py-2 text-sm text-white" onClick={() => labDownload(`/lab/bills/${bill.BillID}/pdf`,`UNOFFICIAL-LAB-BILL-${bill.BillID}.pdf`,true).catch(e => toast.error(e.message))}>Download bill PDF</button>}
       </div>
 
       {bill.Status?.startsWith('ReturnedTo') && (

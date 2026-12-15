@@ -1,5 +1,8 @@
+import { practiceUI } from '../utils/deployment'
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import Logo from '../components/Logo'
+import headquarters from '../assets/login/hmwssb-headquarters.png'
 import { useAuth } from '../contexts/AuthContext'
 import { LogIn, User } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -34,7 +37,7 @@ export default function Login() {
   const submitting = useRef(false)
 
   useEffect(() => {
-    usernameRef.current?.focus()
+    if (window.matchMedia('(min-width: 901px)').matches) usernameRef.current?.focus({ preventScroll: true })
   }, [])
 
   const validate = useCallback((field, value) => {
@@ -109,17 +112,24 @@ export default function Login() {
   }
 
   return (
-    <div className="enterprise-login login-option-a">
-      <img className="login-option-a-artwork" src="/image.png"
-        alt="HMWSSB — Hyderabad Metropolitan Water Supply and Sewerage Board. Clean water, healthy Hyderabad, brighter tomorrow."
-        fetchpriority="high" />
-      <main className="login-option-a-main">
+    <div className="enterprise-login login-option-a wms-login">
+      <a className="login-skip" href="#employee-sign-in">Skip to sign in</a>
+      <section className="login-branding" aria-label="HMWSSB branding">
+        <Link className="login-identity" to={practiceUI ? '/procurement-lab' : '/login'}>
+          <Logo size={56}/><span><strong>HMWSSB</strong><span>Hyderabad Metropolitan Water Supply<br className="login-brand-break"/> &amp; Sewerage Board</span></span>
+        </Link>
+        <div className="login-brand-story"><div className="login-brand-intro"><span className="login-brand-rule" aria-hidden="true"/><h2>Works Management System</h2><p>From estimate to execution.<br/>A connected workspace for every responsible desk.</p></div>
+          <figure className="login-illustration"><img src={headquarters} width="1536" height="1024" alt="Illustration of the HMWSSB headquarters" fetchPriority="high" decoding="async"/></figure>
+        </div>
+        <p className="login-brand-motto">Clean water. Healthy Hyderabad. Brighter tomorrow.</p>
+      </section>
+      <main className="login-option-a-main" id="employee-sign-in" tabIndex={-1}>
         <div className="login-option-a-workspace">
           <section className="login-option-a-panel" aria-labelledby="login-heading">
             <div className="login-option-a-heading">
-              <p className="login-option-a-context">Works Management System</p>
+              <p className="login-option-a-context">Employee access</p>
               <h1 id="login-heading">Sign in</h1>
-              <p>Use your HMWSSB account to continue</p>
+              <p>Use your assigned HMWSSB username and password.</p>
             </div>
 
             <form onSubmit={handleSubmit} noValidate className="login-option-a-form">
@@ -133,7 +143,6 @@ export default function Login() {
                 icon={User}
                 error={errors.username}
                 autoComplete="username"
-                autoFocus
                 spellCheck={false}
                 onKeyDown={handleUsernameKey}
                 disabled={loading}
@@ -165,11 +174,12 @@ export default function Login() {
                 Sign In
               </LoadingButton>
             </form>
+            <details className="login-recovery"><summary>Forgot password?</summary><p>Contact your WMS administrator to reset your account password. Keep your employee username ready. Self-service password recovery is not available on this service.</p></details>
             {import.meta.env.DEV && <DemoAccounts onSelect={handleDemoSelect} className="login-option-a-demo" />}
           </section>
+          {practiceUI && <nav className="login-other-services" aria-label="Other services"><Link to="/procurement-lab">Tender notices</Link><Link to="/procurement-lab/sign-in">Contractor sign-in</Link></nav>}
           <footer className="login-option-a-footer">
-            <p>Government of Telangana</p>
-            <p>&copy; {new Date().getFullYear()} HMWSSB <span aria-hidden="true">·</span> Version 1.0.0</p>
+            <p>&copy; {new Date().getFullYear()} HMWSSB <span aria-hidden="true">·</span> Works Management System</p>
           </footer>
         </div>
       </main>

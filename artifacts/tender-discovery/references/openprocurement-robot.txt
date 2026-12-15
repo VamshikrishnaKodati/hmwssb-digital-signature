@@ -1,0 +1,159 @@
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+openprocurement
+robot_tests
+Repository navigation
+Code
+Issues
+5
+ (5)
+Pull requests
+12
+ (12)
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+robot_tests
+Public
+Notifications
+Fork80
+ (80)
+Star14
+ (14)
+master
+17 Branches
+13 Tags
+Code
+Latest commit
+ivanka12
+Merge pull request #1078 from orest77/master
+4c6cf75
+ · 
+History
+1,855 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+op_robot_tests
+	
+remove keywords
+	
+
+
+robot_tests_arguments
+	
+add new argument file for negative tests
+	
+
+
+.gitignore
+	
+Update .gitignore
+	
+
+
+LICENSE.txt
+	
+Update content of file LICENSE.txt
+	
+
+
+README.rst
+	
+Convert README.md to README.rst
+	
+
+
+bootstrap.py
+	
+change setuptools version
+	
+
+
+buildout.cfg
+	
+add version for dpath
+	
+
+
+ez_setup.py
+	
+Update ez_setup.py
+	
+
+
+setup.cfg
+	
+Added initial files
+	
+
+
+setup.py
+	
+Add negative tests and create new user
+	
+Repository files navigation
+README
+Apache-2.0 license
+robot_tests
+User acceptance tests for OpenProcurement
+
+This repository contains tests which are aimed to verify performance of the central database and the brokers.
+
+Please visit the Wiki for more information.
+
+About
+
+Automated testing solution for OpenProcurement-based systems
+
+groups.google.com/group/open-procurement-testing
+Topics
+automated-testing
+openprocurement
+robotframework
+Resources
+Readme
+Apache-2.0 license
+Activity
+Custom properties
+Stars
+14 stars
+Watchers
+11 watching
+Forks
+80 forks
+Report repository
+Releases
+13tags
+Contributors
+40
+ (40)
++ 26 contributors
+Languages
+RobotFramework
+89.6%
+Python
+10.4%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

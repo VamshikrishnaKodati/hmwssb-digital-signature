@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react'
 import { animate } from 'animejs'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import toast from 'react-hot-toast'
 import api from '../utils/api'
 import { Menu, Bell, ChevronDown, LogOut, Sun, Moon } from 'lucide-react'
-import Logo from './Logo'
+import WmsBrand from './WmsBrand'
 import NavigationDrawer from './NavigationDrawer'
 import Breadcrumb from './Breadcrumb'
 import LogoutConfirmationDialog from './shared/LogoutConfirmationDialog'
 import useNavigation from '../hooks/useNavigation'
 import { getVisibleNavItems, roleLabel } from '../config/navConfig'
+import useCurrentUser from '../utils/useCurrentUser'
 import { buildBreadcrumbs } from '../utils/breadcrumbs'
 
 function NotificationBell() {
@@ -44,6 +45,7 @@ function NotificationBell() {
 
 export default function Layout({ children }) {
   const { user, logout } = useAuth()
+  const permissionUser = useCurrentUser({ requireFresh: true })
   const location = useLocation()
   const navigate = useNavigate()
   const nav = useNavigation()
@@ -125,7 +127,7 @@ export default function Layout({ children }) {
     else nav.toggleDrawer()
   }
 
-  const visibleItems = getVisibleNavItems(user?.Designation)
+  const visibleItems = getVisibleNavItems(user?.Designation, permissionUser)
   const breadcrumbs = buildBreadcrumbs(location.pathname)
 
   const contentPadding = nav.pinned && !nav.mobileOpen && !isMobile
@@ -164,13 +166,7 @@ export default function Layout({ children }) {
             <Menu className="w-5 h-5" />
           </button>
 
-          <Link to="/dashboard" className="flex items-center gap-2.5 min-w-0" title="HMWSSB Works Management System">
-            <Logo size={30} />
-            <div className="leading-tight min-w-0 hidden sm:block">
-              <p className="text-sm font-bold text-[#0F172A] truncate">HMWSSB</p>
-              <p className="text-[10px] text-[#475569] truncate hidden md:block">Works Management System</p>
-            </div>
-          </Link>
+          <WmsBrand compact/>
 
           <div className="ml-auto flex items-center gap-4 md:gap-6 relative">
             {/* Water Tank Watermark & Motto matching reference image */}
@@ -260,6 +256,11 @@ export default function Layout({ children }) {
             </div>
           </div>
         </header>
+
+        {isPilot && <nav className="wms-workspace-nav" aria-label="Workspace shortcuts">
+          {visibleItems.filter(item => !item.isLogout && ['main', 'workflow'].includes(item.group) && item.path !== '/notifications').map(item =>
+            <NavLink key={item.label} to={item.path} end>{item.label}</NavLink>)}
+        </nav>}
 
         {breadcrumbs.length > 0 && (
           <div className="app-breadcrumb h-8 bg-white border-b border-[#CBD5E1] flex items-center px-3 md:px-5 shrink-0 overflow-x-auto">

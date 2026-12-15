@@ -1,0 +1,27 @@
+{
+  "hybridJourney": true,
+  "upstream": "Actual isolated APIs",
+  "finance": "Actual browser interactions",
+  "estimateId": 5099,
+  "bill": {
+    "billId": 107,
+    "billAmount": 30516,
+    "items": 3,
+    "pdfBytes": 2378,
+    "status": "SubmittedToFinance"
+  },
+  "stages": [
+    "Inward",
+    "Verification",
+    "Recommended",
+    "Approved",
+    "ChequeIssued"
+  ],
+  "payments": [
+    {
+      "PaymentAmount": "30516.00",
+      "TransactionRef": "LAB-NONPAYABLE-BROWSER-107"
+    }
+  ],
+  "pageErrors": []
+}

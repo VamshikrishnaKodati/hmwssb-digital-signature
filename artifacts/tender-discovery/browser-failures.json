@@ -1,0 +1,245 @@
+[
+  {
+    "number": 1,
+    "test": "tests\\e2e\\01-login.spec.js:50:5 \u203a PART 1: All Role Logins \u203a Login as Manager (manager) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "errors": [
+      "Error: page.goto: net::ERR_ABORTED at http://localhost:5175/login"
+    ]
+  },
+  {
+    "number": 2,
+    "test": "tests\\e2e\\01-login.spec.js:50:5 \u203a PART 1: All Role Logins \u203a Login as GM (gm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "errors": [
+      "Error: page.goto: net::ERR_ABORTED at http://localhost:5175/login"
+    ]
+  },
+  {
+    "number": 3,
+    "test": "tests\\e2e\\01-login.spec.js:50:5 \u203a PART 1: All Role Logins \u203a Login as TenderOfficer (tender_officer)",
+    "errors": [
+      "Error: page.goto: net::ERR_ABORTED at http://localhost:5175/login"
+    ]
+  },
+  {
+    "number": 4,
+    "test": "tests\\e2e\\01-login.spec.js:50:5 \u203a PART 1: All Role Logins \u203a Login as SiteEngineer (site_engineer)",
+    "errors": [
+      "Error: page.goto: net::ERR_ABORTED at http://localhost:5175/login"
+    ]
+  },
+  {
+    "number": 5,
+    "test": "tests\\e2e\\01-login.spec.js:50:5 \u203a PART 1: All Role Logins \u203a Login as FinanceClerk (finance_clerk)",
+    "errors": [
+      "Error: page.goto: net::ERR_ABORTED at http://localhost:5175/login"
+    ]
+  },
+  {
+    "number": 6,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:162:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 1: Manager creates estimate with one item and submits to DGM",
+    "errors": [
+      "Error: locator.fill: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 7,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:221:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 1b: Manager submits estimate to DGM (OTP)",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 8,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:230:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 2: DGM approves -> GM",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 9,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:238:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 3: GM reviews and forwards to CGM",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 10,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:246:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 4: CGM submits to DOP",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 11,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:254:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 5: DOP approves -> ED",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 12,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:262:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 6: ED approves -> MD",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 13,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:270:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 7: MD final approves",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 14,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:278:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 8: Director generates FCN",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 15,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:286:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 9: Director generates Admin Sanction",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 16,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:294:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 10: GM assigned as TS authority approves TS",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 17,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:313:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 11: Tender Officer publishes auto-created tender & opens bids",
+    "errors": [
+      "Error: expect(received).toBeTruthy()",
+      "Received: null"
+    ]
+  },
+  {
+    "number": 18,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:378:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 12: Tender Officer tech + fin eval, L1 identified",
+    "errors": [
+      "Error: Status never became [\"L1Identified\",\"WorkAwarded\"] (got null) for tender/undefined"
+    ]
+  },
+  {
+    "number": 19,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:397:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 13: Director awards & issues WO & records agreement",
+    "errors": [
+      "Error: Status never became [\"AgreementExecuted\"] (got null) for tender/undefined"
+    ]
+  },
+  {
+    "number": 20,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:449:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 14: SiteEngineer starts work, records progress + measurement, completes",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 21,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:486:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 15: BillingOfficer creates a bill and submits to Manager",
+    "errors": [
+      "TimeoutError: locator.waitFor: Timeout 20000ms exceeded."
+    ]
+  },
+  {
+    "number": 22,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:519:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 16: Manager -> DGM -> GM check bill to finance",
+    "errors": [
+      "Error: expect(received).toContain(expected) // indexOf",
+      "Expected value: null",
+      "Received array: [\"SubmittedToFinance\", \"Finance\", \"ChequeIssued\", \"Inward\", \"SubmittedToManager\"]"
+    ]
+  },
+  {
+    "number": 23,
+    "test": "tests\\e2e\\04-golden-lifecycle.spec.js:546:3 \u203a GOLDEN LIFECYCLE: full canonical officer chain (browser E2E) \u203a STEP 17: Finance clerk inward+verify, manager recommend, head approve+cheque",
+    "errors": [
+      "Error: locator.click: Test timeout of 60000ms exceeded."
+    ]
+  },
+  {
+    "number": 24,
+    "test": "tests\\e2e\\07-workflow-progress.spec.js:13:3 \u203a Frozen WorkflowProgress \u2014 current-phase-only \u203a ESTIMATE record (Draft): only ESTIMATE tracker, NO future phase rows",
+    "errors": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Expected: visible",
+      "Error: element(s) not found"
+    ]
+  },
+  {
+    "number": 25,
+    "test": "tests\\e2e\\07-workflow-progress.spec.js:35:3 \u203a Frozen WorkflowProgress \u2014 current-phase-only \u203a PROCUREMENT record (FCNGenerated): ESTIMATE COMPLETE + PROCUREMENT tracker only",
+    "errors": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Expected: visible",
+      "Error: element(s) not found"
+    ]
+  },
+  {
+    "number": 26,
+    "test": "tests\\e2e\\07-workflow-progress.spec.js:58:3 \u203a Frozen WorkflowProgress \u2014 current-phase-only \u203a WORK EXECUTION record (WorkStarted): 4 completed summaries + WORK EXECUTION tracker only",
+    "errors": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Expected: visible",
+      "Error: element(s) not found"
+    ]
+  },
+  {
+    "number": 27,
+    "test": "tests\\e2e\\07-workflow-progress.spec.js:83:3 \u203a Frozen WorkflowProgress \u2014 current-phase-only \u203a Stage click opens workflow stage detail drawer with canonical label",
+    "errors": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Expected: visible",
+      "Error: element(s) not found"
+    ]
+  },
+  {
+    "number": 28,
+    "test": "tests\\e2e\\08-officer-data-flow.spec.js:13:3 \u203a Officer data-flow correctness (real DB \u2192 API \u2192 UI) \u203a KPI rule: DGM \"Pending Review\" card == drilldown rows; filters reach backend",
+    "errors": [
+      "Error: expect(received).toBeGreaterThan(expected)",
+      "Expected: > 0",
+      "Received:   0"
+    ]
+  },
+  {
+    "number": 29,
+    "test": "tests\\e2e\\08-officer-data-flow.spec.js:41:3 \u203a Officer data-flow correctness (real DB \u2192 API \u2192 UI) \u203a Search and status filter reach the backend (server-side, not client-side)",
+    "errors": [
+      "TimeoutError: page.waitForSelector: Timeout 20000ms exceeded."
+    ]
+  },
+  {
+    "number": 30,
+    "test": "tests\\e2e\\08-officer-data-flow.spec.js:75:3 \u203a Officer data-flow correctness (real DB \u2192 API \u2192 UI) \u203a Direct URL + refresh: filtered list survives reload with real rows",
+    "errors": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Expected: visible",
+      "Error: element(s) not found"
+    ]
+  },
+  {
+    "number": 31,
+    "test": "tests\\e2e\\08-officer-data-flow.spec.js:85:3 \u203a Officer data-flow correctness (real DB \u2192 API \u2192 UI) \u203a Drill-down: dashboard pipeline stage opens the estimate list; a row opens a real detail",
+    "errors": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Expected: visible",
+      "Error: element(s) not found"
+    ]
+  },
+  {
+    "number": 32,
+    "test": "tests\\e2e\\09-director-agency-selection.spec.js:13:3 \u203a PHASE2: Director agency-selection queue (post-publish ownership) \u203a Director dashboard renders the agency-selection queue with publish-owner records",
+    "errors": [
+      "Error: expect(locator).toBeVisible() failed",
+      "Expected: visible",
+      "Error: element(s) not found"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "originalRecords": {
+    "estimates": 5,
+    "tenders": 3,
+    "bills": 0
+  },
+  "originalHasPracticeSchema": false,
+  "labRecords": {
+    "estimates": 3,
+    "tenders": 3,
+    "bills": 1
+  },
+  "extraLabGrants": [
+    "TenderOfficer:contractor.review"
+  ],
+  "missingLabGrants": [],
+  "apiHealth": 200,
+  "portalHealth": 200,
+  "databasePublicationCount": 3,
+  "countReconciles": true,
+  "publishedNotices": 3
+}

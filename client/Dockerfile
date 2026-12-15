@@ -9,6 +9,7 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
+ENV VITE_PROCUREMENT_LAB_ENABLED=false
 
 RUN npm run build
 

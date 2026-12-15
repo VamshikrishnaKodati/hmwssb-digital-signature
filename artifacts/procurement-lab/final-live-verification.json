@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-08T04:24:32.273Z",
+  "publicUrl": "http://localhost:5176/procurement-lab",
+  "livePages": true,
+  "noBrowserErrors": true,
+  "originalWms": {
+    "estimates": 5,
+    "tenders": 3,
+    "bills": 0,
+    "practiceMigrationApplied": false
+  },
+  "additionalPracticeGrants": [
+    "TenderOfficer:contractor.review"
+  ],
+  "missingStaffGrants": [],
+  "bill": {
+    "BillID": 1,
+    "BillAmount": "30516.00",
+    "Status": "SubmittedToFinance",
+    "ItemSum": "30516.00"
+  }
+}

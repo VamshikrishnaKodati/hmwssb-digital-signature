@@ -52,6 +52,9 @@ exports.createMeasurement = async (req, res, next) => {
 
     const est = await db.query('SELECT "Status","CurrentOwner" FROM "EstimateHeader" WHERE "EstimateID" = $1', [EstimateID]);
     if (!est.rows.length) return res.status(404).json({ error: 'Estimate not found' });
+    const practice = await db.query(`SELECT 1 FROM "Tender" t WHERE t."EstimateID"=$1 AND to_jsonb(t)->>'ProcurementChannel'='PRACTICE'`, [EstimateID]);
+    if (practice.rows.length && !['WorkStarted','WorkCompleted'].includes(est.rows[0].Status))
+      return res.status(409).json({ error: 'Practice work must be commenced by its assigned Site Engineer before measurements are recorded' });
     if (!['AgencySelected', 'WorkStarted', 'WorkCompleted'].includes(est.rows[0].Status))
       return res.status(400).json({ error: 'Measurements can only be recorded for active works' });
     if (est.rows[0].CurrentOwner !== req.user.UserID)

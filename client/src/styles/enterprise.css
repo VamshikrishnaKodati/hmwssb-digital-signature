@@ -25,10 +25,10 @@
   .app-shell.pilot-shell.enterprise-shell, .enterprise-login { --pilot-muted: #5e6c80; }
   html.dark .app-shell.pilot-shell.enterprise-shell, html.dark .enterprise-login { --pilot-muted: #929cab; }
 
-  /* Official masthead and navigation, shared across authenticated workspaces. */
-  .app-shell.pilot-shell.enterprise-shell .app-header { height: 64px; background: var(--enterprise-navy) !important; border-color: #3d5573 !important; }
-  .app-shell.pilot-shell.enterprise-shell .app-header :is(p, a, button, svg, .text-sky-500, .text-sky-600, .text-sky-700) { color: #e7eef9 !important; }
-  .app-shell.pilot-shell.enterprise-shell .app-header :is(button, a[aria-label]):hover { background: #2c4668 !important; }
+  /* Institutional masthead, shared across authenticated workspaces. */
+  .app-shell.pilot-shell.enterprise-shell .app-header { background: var(--pilot-surface) !important; border-color: var(--pilot-border) !important; }
+  .app-shell.pilot-shell.enterprise-shell .app-header :is(p, a, button, svg, .text-sky-500, .text-sky-600, .text-sky-700) { color: var(--pilot-text) !important; }
+  .app-shell.pilot-shell.enterprise-shell .app-header :is(button, a[aria-label]):hover { background: var(--pilot-raised) !important; }
   .enterprise-shell .app-header > a img { background: white; border-radius: 4px; padding: 3px; }
   .enterprise-shell .app-header > a p:first-child { font-size: 16px; letter-spacing: .01em; }
   .enterprise-shell .app-header > a p + p { font-size: 12px; }
@@ -37,7 +37,7 @@
   .app-shell.pilot-shell.enterprise-shell .app-header [role="menu"] :is(p, a, button, svg) { color: var(--pilot-text) !important; }
   .app-shell.pilot-shell.enterprise-shell .app-header [role="menu"] :is(a, button):hover { background: var(--pilot-raised) !important; }
   .app-shell.pilot-shell.enterprise-shell .app-header [role="menu"] button[role="menuitem"] { color: var(--pilot-danger) !important; }
-  .enterprise-shell .app-header :is(button, a):focus-visible { outline-color: #c3daff !important; }
+  .enterprise-shell .app-header :is(button, a):focus-visible { outline-color: var(--pilot-blue) !important; }
   .enterprise-shell #app-navigation .uppercase { font-size: 12px; letter-spacing: 0; text-transform: none; }
   .app-shell.enterprise-shell #app-navigation > div:last-child button { color: var(--pilot-danger) !important; }
   .app-shell.enterprise-shell #app-navigation > div:last-child button:hover { background: var(--pilot-danger-bg) !important; }
@@ -157,31 +157,30 @@
   .enterprise-shell .enterprise-main [data-testid^="phase-active-"] button > div.rounded-full:has(svg) { background: var(--pilot-primary); border-color: var(--pilot-primary); color: white; }
   .enterprise-shell .enterprise-main [data-testid="workflow-progress"] > p:last-child { font-size: 12px; color: var(--pilot-secondary); }
 
-  /* Login belongs to the same civic identity; keep existing authentication and
-     DEV/UAT account controls, with no decorative artwork or gradient layers. */
-  .enterprise-login { color-scheme: light; background: var(--pilot-canvas); color: var(--pilot-text); }
-  html.dark .enterprise-login { color-scheme: dark; }
+  /* Legacy login presentation. The illustrated WMS login owns its scoped styles. */
+  .enterprise-login:not(.wms-login) { color-scheme: light; background: var(--pilot-canvas); color: var(--pilot-text); }
+  html.dark .enterprise-login:not(.wms-login) { color-scheme: dark; }
   .enterprise-login-header { background: #122b49; color: #e7eef9; border-bottom: 1px solid #3d5573; }
-  .enterprise-login .enterprise-login-header :is(p, span) { color: #e7eef9 !important; }
+  .enterprise-login:not(.wms-login) .enterprise-login-header :is(p, span) { color: #e7eef9 !important; }
   .enterprise-login-header img { padding: 3px; background: white; border-radius: 4px; }
   .enterprise-login-card { background: var(--pilot-surface); border-color: var(--pilot-border); box-shadow: 0 4px 16px rgb(15 23 42 / .04); }
   .enterprise-login-rule { height: 4px; background: var(--pilot-primary); }
   .enterprise-login-card > div.text-center { padding-top: 24px; padding-bottom: 20px; }
   .enterprise-login-card > div.text-center img { margin-inline: auto; background: white; border-radius: 8px; padding: 6px; }
-  .enterprise-login h2 { font-size: 22px; font-weight: 600; color: var(--pilot-text) !important; }
-  .enterprise-login :is(.ec-label, [class~="text-[#475569]"], [class~="text-[#94A3B8]"], [class~="text-[#CBD5E1]"]) { color: var(--pilot-secondary) !important; font-size: 12px; }
-  .enterprise-login :is([class~="text-[#0F172A]"], [class~="text-[#1E293B]"]) { color: var(--pilot-text) !important; }
-  .enterprise-login :is(.ec-error-text, [class~="text-[#DC2626]"], [class~="text-[#EF4444]"]) { color: var(--pilot-danger) !important; }
-  .enterprise-login input { background: var(--pilot-surface); color: var(--pilot-text); border-color: var(--pilot-control); font-size: 16px; border-radius: 8px; }
-  .enterprise-login input::placeholder { color: var(--pilot-muted); }
-  .enterprise-login .ec-btn-primary { background: var(--pilot-primary) !important; color: white !important; box-shadow: none; transform: none; font-weight: 500; }
-  .enterprise-login .ec-btn-primary:hover { background: #1e40af !important; }
-  .enterprise-login .max-w-\[440px\] > div:last-child:not(.enterprise-login-card) { border-color: var(--pilot-border); background: var(--pilot-surface); }
-  .enterprise-login .max-w-\[440px\] > div:last-child:not(.enterprise-login-card) button { font-size: 12px; min-height: 32px; color: var(--pilot-blue); }
-  .enterprise-login [class~="border-[#CBD5E1]"] { border-color: var(--pilot-border); }
-  .enterprise-login [class~="border-[#CBD5E1]"].overflow-hidden { background: var(--pilot-surface); }
-  .enterprise-login [class~="bg-[#F1F5F9]"] { background: var(--pilot-raised); }
-  .enterprise-login :is(button, input):focus-visible { outline: 2px solid var(--pilot-blue); outline-offset: 3px; }
+  .enterprise-login:not(.wms-login) h2 { font-size: 22px; font-weight: 600; color: var(--pilot-text) !important; }
+  .enterprise-login:not(.wms-login) :is(.ec-label, [class~="text-[#475569]"], [class~="text-[#94A3B8]"], [class~="text-[#CBD5E1]"]) { color: var(--pilot-secondary) !important; font-size: 12px; }
+  .enterprise-login:not(.wms-login) :is([class~="text-[#0F172A]"], [class~="text-[#1E293B]"]) { color: var(--pilot-text) !important; }
+  .enterprise-login:not(.wms-login) :is(.ec-error-text, [class~="text-[#DC2626]"], [class~="text-[#EF4444]"]) { color: var(--pilot-danger) !important; }
+  .enterprise-login:not(.wms-login) input { background: var(--pilot-surface); color: var(--pilot-text); border-color: var(--pilot-control); font-size: 16px; border-radius: 8px; }
+  .enterprise-login:not(.wms-login) input::placeholder { color: var(--pilot-muted); }
+  .enterprise-login:not(.wms-login) .ec-btn-primary { background: var(--pilot-primary) !important; color: white !important; box-shadow: none; transform: none; font-weight: 500; }
+  .enterprise-login:not(.wms-login) .ec-btn-primary:hover { background: #1e40af !important; }
+  .enterprise-login:not(.wms-login) .max-w-\[440px\] > div:last-child:not(.enterprise-login-card) { border-color: var(--pilot-border); background: var(--pilot-surface); }
+  .enterprise-login:not(.wms-login) .max-w-\[440px\] > div:last-child:not(.enterprise-login-card) button { font-size: 12px; min-height: 32px; color: var(--pilot-blue); }
+  .enterprise-login:not(.wms-login) [class~="border-[#CBD5E1]"] { border-color: var(--pilot-border); }
+  .enterprise-login:not(.wms-login) [class~="border-[#CBD5E1]"].overflow-hidden { background: var(--pilot-surface); }
+  .enterprise-login:not(.wms-login) [class~="bg-[#F1F5F9]"] { background: var(--pilot-raised); }
+  .enterprise-login:not(.wms-login) :is(button, input):focus-visible { outline: 2px solid var(--pilot-blue); outline-offset: 3px; }
   @media (max-width: 1100px) {
     .enterprise-pipeline { grid-template-columns: 1fr; }
     .enterprise-pipeline li:not(:last-child)::after { left: 16px; top: 28px; width: 1px; height: 100%; }

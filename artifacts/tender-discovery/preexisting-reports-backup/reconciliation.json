@@ -1,0 +1,96 @@
+{
+  "asOf": "2026-12-07T12:55:46.115Z",
+  "source": "Current local PostgreSQL database; no writes",
+  "permissionRole": "Administrator",
+  "counts": {
+    "total": 5,
+    "pending": 3,
+    "reverted": 0,
+    "currentlyApproved": 2,
+    "totalValue": "243564.68",
+    "valueCoverage": 5,
+    "historicallyApproved": 3,
+    "verifiedApprovedValue": "212844.12",
+    "approvedValueCoverage": 3,
+    "overdue": 0
+  },
+  "totalValue": "243564.68",
+  "approvedValueCoverage": 3,
+  "monthly": [
+    {
+      "label": "2026-09",
+      "count": 3,
+      "value": "212844.12"
+    },
+    {
+      "label": "2026-12",
+      "count": 2,
+      "value": "30720.56"
+    }
+  ],
+  "statuses": [
+    {
+      "label": "AgencySelected",
+      "count": 1
+    },
+    {
+      "label": "Billing",
+      "count": 1
+    },
+    {
+      "label": "DGM_Approved",
+      "count": 1
+    },
+    {
+      "label": "Submitted",
+      "count": 2
+    }
+  ],
+  "coverage": {
+    "pending": 3,
+    "aged": 3,
+    "slaTracked": 2,
+    "historicalSlaCompliance": {
+      "state": "unavailable",
+      "reason": "Approval-episode SLA targets were not snapshotted"
+    }
+  },
+  "drills": [
+    {
+      "metric": "total",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "metric": "pending",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "metric": "historical-approved",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "metric": "reverted",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "metric": "overdue",
+      "expected": 0,
+      "actual": 0
+    }
+  ],
+  "advancedStates": {
+    "tender": "available",
+    "agency": "available",
+    "progress": "unavailable",
+    "billing": "unavailable",
+    "finance": "unavailable"
+  },
+  "orphanAbstracts": 0,
+  "testRecords": 0,
+  "summaryDurationMs": 140.66,
+  "loadTested": false
+}

@@ -339,6 +339,7 @@ describe('Agreement → estimate reconciliation (tender-side authority)', () => 
     const agencyRes = await request('POST', '/api/agency', {
       EstimateID: eid, AgencyName: 'Legacy Agency Pvt Ltd', AgencyCode: 'LGY-001',
       AgreementNo: 'AGT-LGY-001', AgreementDate: day(0), TenderValue: 1000000,
+      WorkOrderNo: 'WO-LGY-001', WorkOrderDate: day(0),
       CompletionPeriod: '6 months', SecurityDeposit: 50000, PerformanceGuarantee: 100000,
       ContractorName: 'Legacy Contractor', ContactDetails: 'legacy@test.in',
     }, directorToken);

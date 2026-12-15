@@ -1,0 +1,249 @@
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+openprocurement
+openprocurement.api
+Repository navigation
+Code
+Issues
+13
+ (13)
+Pull requests
+57
+ (57)
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+openprocurement.api
+Public
+Notifications
+Fork86
+ (86)
+Star117
+ (117)
+master
+Branches
+Tags
+Code
+Latest commit
+ 
+History
+1,621 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+docs
+	
+ 
+	
+ 
+
+
+src
+	
+ 
+	
+ 
+
+
+.coveragerc
+	
+ 
+	
+ 
+
+
+.gitignore
+	
+ 
+	
+ 
+
+
+.travis.yml
+	
+ 
+	
+ 
+
+
+LICENSE.txt
+	
+ 
+	
+ 
+
+
+MANIFEST.in
+	
+ 
+	
+ 
+
+
+README.rst
+	
+ 
+	
+ 
+
+
+bootstrap.py
+	
+ 
+	
+ 
+
+
+buildout.cfg
+	
+ 
+	
+ 
+
+
+docs.cfg
+	
+ 
+	
+ 
+
+
+docs.py
+	
+ 
+	
+ 
+
+
+ez_setup.py
+	
+ 
+	
+ 
+
+
+openprocurement.api.ini
+	
+ 
+	
+ 
+
+
+requirements.txt
+	
+ 
+	
+ 
+
+
+setup.cfg
+	
+ 
+	
+ 
+
+
+setup.py
+	
+ 
+	
+ 
+
+
+versions.cfg
+	
+ 
+	
+ 
+Repository files navigation
+README
+Apache-2.0 license
+    
+Documentation
+
+OpenProcurement is initiative to develop software powering tenders database and reverse auction.
+
+'openprocurement.api' is component responsible for exposing the tenders database to brokers and public.
+
+Documentation about this API is accessible at http://api-docs.openprocurement.org/
+
+Building documentation
+
+Use following commands to build documentation from docs/source into docs/html:
+
+python bootstrap.py -c docs.cfg
+bin/buildout -N -c docs.cfg
+bin/docs
+
+
+For translation into <lang> (2 letter ISO language code), you have to follow the scenario:
+
+Pull all translatable strings out of documentation:
+
+(cd docs/_build; make gettext)
+
+
+Update translation with new/changed strings:
+
+bin/sphinx-intl update -c docs/source/conf.py -p docs/_build/locale -l <lang>
+
+
+Update updated/missing strings in docs/source/locale/<lang>/LC_MESSAGES/*.po with your-favorite-editor/poedit/transifex/pootle/etc. to have all translations complete/updated.
+
+Compile the translation:
+
+bin/sphinx-intl build -c docs/source/conf.py
+
+
+Build translated documentations:
+
+(cd docs/_build; make -e SPHINXOPTS="-D language='uk'" html)
+
+About
+
+API interface to OpenProcurement database
+
+api-docs.openprocurement.org/
+Topics
+procurement
+python
+Resources
+Readme
+Apache-2.0 license
+Activity
+Custom properties
+Stars
+117 stars
+Watchers
+25 watching
+Forks
+86 forks
+Report repository
+Releases
+Packages
+Used by
+Contributors
+Languages
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

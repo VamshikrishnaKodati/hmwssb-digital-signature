@@ -1,62 +1,77 @@
-/* Login-only Option A. Unslop by Damir Sokolovsky (CC BY 4.0):
-   https://github.com/heydamir/unslop. Existing artwork is served unchanged. */
-@media screen {
-  .enterprise-login.login-option-a,
-  html.dark .enterprise-login.login-option-a {
-    --pilot-canvas: #edf7fd;
-    --pilot-surface: #fff;
-    --pilot-raised: #f3f6f9;
-    --pilot-text: #081d32;
-    --pilot-secondary: #455c70;
-    --pilot-muted: #5c7082;
-    --pilot-border: #d7e1e9;
-    --pilot-control: #8797a6;
-    --pilot-primary: #123d5d;
-    --pilot-blue: #123d5d;
-    --pilot-danger: #b42332;
-    min-height: 100vh;
-    min-height: 100svh;
-    position: relative;
-    isolation: isolate;
-    background: var(--pilot-canvas);
-    color: var(--pilot-text);
-    color-scheme: light;
-  }
-  .login-option-a-artwork { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: auto; }
-  .login-option-a-main { min-height: inherit; display: flex; justify-content: center; align-items: center; padding: clamp(200px, 20vw, 288px) 24px 64px; }
-  .login-option-a-workspace { width: 100%; max-width: 384px; }
-  .login-option-a-panel { padding: 28px; background: #fff; border: 1px solid var(--pilot-border); border-radius: 12px; box-shadow: 0 4px 16px rgb(8 29 50 / .04); }
-  .login-option-a-heading { margin-bottom: 24px; }
-  .login-option-a-heading .login-option-a-context { color: #123d5d; font-size: 13px; font-weight: 500; line-height: 20px; margin-bottom: 8px; }
-  .login-option-a-heading h1 { color: #081d32; font-size: 28px; font-weight: 600; line-height: 36px; letter-spacing: -.02em; margin: 0 0 8px; }
-  .login-option-a-heading > p:last-child { color: var(--pilot-secondary); font-size: 14px; line-height: 20px; }
-  .login-option-a-form { display: grid; gap: 20px; }
-  .login-option-a-form .ec-form-group { margin: 0; }
-  .enterprise-login.login-option-a .ec-label { font-size: 13px; line-height: 20px; font-weight: 500; margin-bottom: 8px; }
-  .enterprise-login.login-option-a input { height: 48px; background: white !important; color: #081d32 !important; border: 1px solid var(--pilot-control) !important; border-radius: 8px; box-shadow: none; font-size: 16px; }
-  .enterprise-login.login-option-a input[aria-invalid="true"] { border-color: var(--pilot-danger) !important; }
-  .enterprise-login.login-option-a input::placeholder { color: #5c7082 !important; opacity: 1; }
-  .enterprise-login.login-option-a input:focus { border-color: #123d5d !important; }
-  .enterprise-login.login-option-a .ec-btn-primary { height: 48px; border-radius: 8px; background: #123d5d !important; color: white !important; font-size: 14px; font-weight: 500; }
-  .enterprise-login.login-option-a .ec-btn-primary:hover { background: #081d32 !important; }
-  .login-option-a-form button[aria-label$="password"] { width: 44px; height: 44px; right: 4px; display: flex; align-items: center; justify-content: center; }
-  .login-option-a-form button[aria-label$="password"]:hover { background: var(--pilot-raised); border-radius: 6px; }
-  .enterprise-login.login-option-a .login-option-a-demo { border: 0; border-top: 1px solid var(--pilot-border); border-radius: 0; margin-top: 24px; padding-top: 8px; background: #fff; }
-  .login-option-a-demo > button { min-height: 44px; font-size: 12px; padding-inline: 0; }
-  .login-option-a-demo > button:hover { background: transparent; color: #081d32; }
-  .login-option-a-demo > div { padding: 8px 0 0; }
-  .login-option-a-demo > div button { min-height: 36px; font-size: 12px; }
-  .login-option-a-footer { margin-top: 20px; text-align: center; font-size: 12px; line-height: 20px; color: #455c70; }
-  .login-option-a-footer > p:first-child { font-weight: 500; }
-  .enterprise-login.login-option-a *, .enterprise-login.login-option-a *::before, .enterprise-login.login-option-a *::after { transition: none; }
-  .enterprise-login.login-option-a .animate-fadeIn { animation: none; }
-  .enterprise-login.login-option-a :is(input, button):focus-visible { outline: 2px solid #123d5d; outline-offset: 3px; }
-  @media (min-width: 640px) and (max-height: 850px) {
-    .login-option-a-main { padding-top: 176px; padding-bottom: 24px; }
-  }
-  @media (max-width: 639px) {
-    .login-option-a-main { align-items: flex-start; padding: max(176px, 38vw) 20px 32px; }
-    .login-option-a-panel { padding: 24px; }
-    .login-option-a-heading h1 { font-size: 26px; line-height: 32px; }
-  }
+/* Login presentation only. Unslop by Damir Sokolovsky, CC BY 4.0:
+   https://heydamir.design/unslop. Headquarters artwork supplied by the user. */
+.enterprise-login.login-option-a.wms-login {
+  --login-blue:#14558c;--login-orange:#f45b24;--login-teal:#0d9488;
+  --login-ice:#f0f7f9;--login-white:#fff;--login-ink:#17354b;
+  --login-secondary:#4d6475;--login-border:#cbdce5;--login-error:#b42332;
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);min-height:100vh;min-height:100svh;
+  background:var(--login-white);color:var(--login-ink);color-scheme:light;font-size:16px;line-height:1.5;
 }
+.wms-login * {box-sizing:border-box}
+.wms-login .login-branding {display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0;padding:40px clamp(32px,4.5vw,72px) 28px;background:var(--login-ice);border-right:1px solid var(--login-border)}
+.wms-login .login-identity {display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--login-blue)}
+.login-identity>span {display:grid;gap:4px;min-width:0}
+.login-identity strong {font-size:24px;line-height:1.2;font-weight:650;letter-spacing:.01em}
+.login-identity>span>span {font-size:13px;color:var(--login-secondary);line-height:1.4}
+.login-identity img {max-width:64px;object-fit:contain;flex-shrink:0}
+.login-brand-story {display:grid;gap:24px;min-width:0}
+.login-brand-intro h2 {font-size:clamp(30px,2.6vw,42px);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--login-blue);margin:16px 0 12px}
+.login-brand-intro p {font-size:16px;line-height:1.7;color:var(--login-secondary);margin:0}
+.login-brand-rule {display:block;width:48px;height:4px;background:var(--login-orange);border-radius:2px}
+.login-illustration {margin:0;min-width:0;background:white;border:1px solid #e2ebee;border-radius:12px;overflow:hidden}
+.login-illustration img {display:block;width:100%;height:auto;max-height:calc(100svh - 360px);min-height:180px;object-fit:contain}
+.login-brand-motto {font-size:13px;color:var(--login-secondary);margin:0;padding-left:12px;border-left:3px solid var(--login-teal)}
+.wms-login .login-option-a-main {display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;padding:48px clamp(28px,4vw,64px);background:var(--login-white)}
+.wms-login .login-option-a-workspace {width:100%;max-width:400px}
+.wms-login .login-option-a-panel {padding:0;border:0;background:var(--login-white);box-shadow:none}
+.login-option-a-heading {margin-bottom:32px}
+.wms-login .login-option-a-context {margin:0 0 12px;color:#0f766e;font-size:14px;font-weight:500}
+.wms-login #login-heading {margin:0 0 12px;font-size:32px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--login-ink)}
+.login-option-a-heading>p:last-child {margin:0;color:var(--login-secondary);font-size:15px;line-height:1.6}
+.login-option-a-form {display:grid;gap:24px}
+.login-option-a-form .ec-form-group {margin:0}
+.wms-login .ec-label {font-size:14px;font-weight:500;line-height:1.5;color:var(--login-ink);margin-bottom:8px}
+.wms-login input {height:48px;background:var(--login-white) !important;color:var(--login-ink) !important;border:1px solid #839cab !important;border-radius:6px;box-shadow:none;font-size:16px}
+.wms-login input::placeholder {color:#61798a !important;opacity:1}
+.wms-login input:focus {border-color:var(--login-blue) !important}
+.wms-login input[aria-invalid=true] {border-color:var(--login-error) !important}
+.wms-login .ec-error-text {font-size:13px;line-height:1.5;color:var(--login-error);margin-top:8px}
+.wms-login .ec-btn-primary {height:48px;border-radius:6px;background:var(--login-blue) !important;color:white !important;font-size:15px;font-weight:500;box-shadow:none;transition:background-color .15s}
+.wms-login .ec-btn-primary:hover {background:#104673 !important}
+.wms-login .ec-btn-primary:disabled {opacity:.6;cursor:wait}
+.wms-login .login-option-a-form button[aria-label$=password] {right:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--login-secondary)}
+.wms-login .login-option-a-form button[aria-label$=password]:hover {background:var(--login-ice);border-radius:4px}
+.wms-login .login-recovery {margin-top:16px;font-size:14px;color:var(--login-secondary)}
+.login-recovery summary {min-height:44px;display:flex;align-items:center;justify-content:flex-end;cursor:pointer;color:var(--login-blue);text-decoration:underline;text-underline-offset:3px}
+.login-recovery summary::after {content:'+';margin-left:8px;text-decoration:none}
+.login-recovery[open] summary::after {content:'-'}
+.login-recovery p {margin:8px 0 0;padding:12px 16px;background:var(--login-ice);border-left:2px solid var(--login-teal);line-height:1.6}
+.wms-login .login-option-a-demo {border:0;border-top:1px solid var(--login-border);border-radius:0;background:white;margin-top:24px;padding-top:8px}
+.login-option-a-demo>button {min-height:44px;padding-inline:0;font-size:12px;color:var(--login-secondary)}
+.login-option-a-demo>div {padding:8px 0 0}
+.login-option-a-demo>div button {min-height:44px;font-size:12px}
+.login-other-services {display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin-top:24px;padding-top:16px;border-top:1px solid var(--login-border)}
+.login-other-services a {display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--login-blue)}
+.login-option-a-footer {margin-top:24px;text-align:center;font-size:12px;line-height:1.6;color:var(--login-secondary)}
+.login-option-a-footer p {margin:0}
+.wms-login :is(input,button,a,summary):focus-visible {outline:2px solid var(--login-blue);outline-offset:3px}
+.login-skip {position:absolute;top:-100px;left:16px;z-index:100;padding:12px;background:white;color:var(--login-blue)}
+.login-skip:focus {top:12px}
+.wms-login .animate-fadeIn {animation:none}
+@media(min-width:901px) and (max-height:720px) {.wms-login .login-branding{padding-block:28px;gap:24px}.login-brand-story{gap:16px}.login-illustration img{min-height:140px}.wms-login .login-option-a-main{padding-block:32px}}
+@media(max-width:1100px) and (min-width:901px) {.wms-login .login-branding{padding-inline:32px}.wms-login .login-option-a-main{padding-inline:24px}.login-identity{gap:12px}.login-identity strong{font-size:22px}.login-identity>span>span{font-size:12px}.login-brand-intro h2{font-size:32px}}
+@media(max-width:900px) {
+  .enterprise-login.login-option-a.wms-login{grid-template-columns:minmax(0,1fr)}
+  .wms-login .login-branding{padding:24px;gap:20px;border-right:0;border-bottom:1px solid var(--login-border)}
+  .login-identity img{height:44px !important;max-width:48px}.login-identity strong{font-size:20px}.login-identity>span>span{font-size:12px}.login-brand-break{display:none}
+  .login-brand-story{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+  .login-brand-intro h2{font-size:28px;margin:12px 0 0}.login-brand-intro p,.login-brand-motto{display:none}
+  .login-illustration img{height:152px;min-height:0;max-height:none;object-fit:contain}
+  .wms-login .login-option-a-main{padding:32px 24px 24px;justify-content:flex-start}.wms-login #login-heading{font-size:28px}
+}
+@media(max-width:480px) {
+  .wms-login .login-branding{padding:20px;gap:16px}.login-brand-story{grid-template-columns:minmax(0,1fr);gap:16px}.login-brand-intro h2{font-size:26px;margin-top:12px}
+  .login-illustration img{height:128px}.login-illustration{max-width:100%;border-radius:6px}.login-brand-rule{width:36px;height:3px}
+  .wms-login .login-option-a-main{padding:28px 20px 24px}.login-option-a-heading{margin-bottom:24px}.login-option-a-form{gap:20px}
+}
+@media(prefers-reduced-motion:reduce) {.wms-login *{animation:none !important;transition:none !important}}
