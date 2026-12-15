@@ -1,3 +1,4 @@
+import { SiteLocationSummary } from '../components/estimate/SiteLocation'
 import { useState, useEffect, useRef } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import {
@@ -1251,6 +1252,7 @@ const canSubmitBill = isOwner && estimate.Status === 'WorkCompleted' && hasPermi
                   </span>
                 </div>
               )}
+              <SiteLocationSummary value={estimate.SiteLocation} />
             </div>
           </div>
         </div>

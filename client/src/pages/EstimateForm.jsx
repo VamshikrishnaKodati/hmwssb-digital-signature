@@ -1,3 +1,4 @@
+import { SiteLocationFields, SiteLocationSummary } from '../components/estimate/SiteLocation'
 import { useState, useEffect, useRef, useCallback, useMemo, useDeferredValue, Fragment } from 'react'
 import { useParams, useNavigate, useBlocker, Link } from 'react-router-dom'
 import { Search, X, Save, RotateCcw, Send, Eye, Upload,
@@ -61,6 +62,7 @@ export default function EstimateForm() {
     NameOfWork: '',
     WorkCategory: '',
     RegionID: '', ZoneID: '', DivisionID: '', CircleID: '', WardID: '',
+    SiteLocation: null,
     GSTPercent: 18, FinancialYear: currentFY,
     Status: '', ActionTakenReport: '',
   })
@@ -215,6 +217,7 @@ export default function EstimateForm() {
         EstimateNo: e.EstimateNo || e.WorkID || '', NameOfWork: e.NameOfWork || '', WorkCategory: e.WorkCategory || '',
         RegionID: e.RegionID || '', ZoneID: e.ZoneID || '', DivisionID: e.DivisionID || '',
         CircleID: e.CircleID || '', WardID: e.WardID || '',
+        SiteLocation: e.SiteLocation ?? null,
         GSTPercent: e.GSTPercent || 18,
         FinancialYear: e.FinancialYear || currentFY,
         Status: e.Status || 'Draft',
@@ -675,6 +678,7 @@ export default function EstimateForm() {
     DivisionID: parseInt(header.DivisionID) || null,
     CircleID: parseInt(header.CircleID) || null,
     WardID: parseInt(header.WardID) || null,
+    SiteLocation: header.SiteLocation,
     FinancialYear: header.FinancialYear || currentFY,
     WorkCategory: header.WorkCategory,
     ActionTakenReport: header.ActionTakenReport || null,
@@ -1049,6 +1053,16 @@ export default function EstimateForm() {
                 </div>
               </div>
             </fieldset>
+            {readOnly ? <SiteLocationSummary value={header.SiteLocation} /> : (
+              <SiteLocationFields
+                key={id ?? 'new'}
+                value={header.SiteLocation}
+                onChange={value => {
+                  setHeader(current => ({ ...current, SiteLocation: value }))
+                  setDirty(true)
+                }}
+              />
+            )}
           </div>
 
           {isEdit && header.Status === 'Reverted' && !readOnly && (

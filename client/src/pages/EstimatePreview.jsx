@@ -1,3 +1,4 @@
+import { SiteLocationSummary } from '../components/estimate/SiteLocation'
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { ArrowLeft, Printer, Download, FileText, Loader } from 'lucide-react'
@@ -105,6 +106,7 @@ export default function EstimatePreview() {
               </div>
             ))}
           </div>
+          <SiteLocationSummary value={estimate.SiteLocation} />
         </div>
       </div>
 
