@@ -2,12 +2,12 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
-import dotenv from 'dotenv';
 
 // Use createRequire to resolve deps from server's node_modules
 const serverDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../server');
 const require = createRequire(path.join(serverDir, 'noop.mjs'));
 const pkg = require('pg');
+const dotenv = require('dotenv');
 
 dotenv.config({ path: '../server/.env' });
 const { Pool } = pkg;
