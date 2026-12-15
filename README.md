@@ -1,6 +1,63 @@
 # HMWSSB Works Management System
 
-A complete works management system for Hyderabad Metropolitan Water Supply and Sewerage Board (HMWSSB) covering estimate preparation, multi-level approval workflow, tenders, agencies, work progress, billing, reports and PDF/Excel document export.
+**From the first estimate to the payment record**
+
+[Project abstract](#project-abstract) · [Sample work](#one-pipeline-repair) · [Workflow](#how-a-work-moves-between-teams) · [Developer guide](#developer-guide)
+
+> Independent demonstration project for discussion with the Hyderabad Metropolitan Water Supply and Sewerage Board (HMWSSB). The workflow is illustrative and has not been endorsed or certified by the Board.
+
+## Project abstract
+
+When a contractor submits a bill for a pipeline repair, a reviewer needs to know three things. **What was approved? What did the site engineer measure? What is being billed?**
+
+The Works Management System (WMS) brings those records together across engineering, procurement, field operations, billing and finance. Engineers prepare itemised estimates using location details, quantities and Schedule of Rates (SoR) items. Reviewers can return an estimate for corrections, examine revisions and record approval and signing decisions. Tender and award records identify the selected agency and document the handover to the field team.
+
+During execution, site engineers record progress and completed quantities in the Measurement Book. Billing officers prepare bills for review, and finance staff record receipt and cheque details. Pending queues help officers find their next action. Managers can use reports, version history and audit logs to trace how a work reached its current stage.
+
+## One pipeline repair
+
+*Illustrative figures for a demonstration*
+
+An engineer proposes replacing **100 metres** of pipe. At the first billing stage, the site engineer records **80 metres** in the Measurement Book. The contractor claims **90 metres**.
+
+| Record | Quantity | Question for the reviewer |
+| --- | ---: | --- |
+| Approved estimate | 100 m | What scope was sanctioned? |
+| Measurement Book | 80 m | How much work has been recorded on site? |
+| Current claim | 90 m | What supports the additional 10 m claimed? |
+
+The reviewer can ask the field team to reconcile the 10 m difference before recommending payment. This example illustrates a human review of the records. It assumes no previous bills for this item.
+
+## How a work moves between teams
+
+| Stage | Responsible team | Record or decision |
+| --- | --- | --- |
+| 01 · Estimate | Engineering | Select the administrative area, enter items and quantities, and prepare the cost abstract. |
+| 02 · Review | Manager, DGM and GM | Submit, return with remarks, respond to corrections, approve and sign. |
+| 03 · Tender | Tender team | Prepare and publish tender details for the approved work. |
+| 04 · Award | Procurement | Record the selected agency and prepare the Letter of Acceptance (LoA) and contract documents. |
+| 05 · Execution | Site engineering | Track commencement, progress and completion. |
+| 06 · Measurement | Site engineering | Enter measured quantities against work items in the Measurement Book. |
+| 07 · Billing | Billing and reviewing officers | Prepare a bill, examine supporting measurements and route it for approval. |
+| 08 · Finance | Finance | Register the incoming bill and record cheque issuance. |
+| 09 · Closure | Authorised officers | Review completion, archive the work and retain its history for reporting. |
+
+### What management can review
+
+- **Pending decisions** — Open the approval queue and follow the movement history to see where a file is waiting.
+- **Changes to scope** — Compare estimate versions and review the response to a returned estimate.
+- **Delivery and expenditure** — Follow an agency’s work through progress, measurement, billing and finance records.
+- **Supporting documents** — Review printable estimates, award letters and bills, with PDF and Excel exports for estimates.
+
+### Suggested demonstration
+
+Follow one sample work through a returned estimate, a corrected submission and an award. Then open the Measurement Book beside the bill and finish with the finance entry and audit trail. The main question for departmental review is which officers should verify each handover under the Board’s procedures.
+
+---
+
+## Developer guide
+
+[Setup](#quick-start) · [Configuration](#environment-variables) · [Project structure](#project-structure) · [API](#api-endpoints) · [Tests](#running-tests)
 
 ## Tech Stack
 
@@ -133,16 +190,6 @@ Main groups (all under `/api`):
 | GET | `/api/exports/:id/{pdf,excel}` | Complete PDF / Excel document export |
 | GET | `/api/dashboard/stats` | Dashboard statistics |
 
-## Workflow
-
-```
-Draft → Submitted → DGM_Approved → Approved → Signed → TenderPublished → AgencySelected → WorkStarted → WorkCompleted → Billing → Completed
-   │       ↑
-   └───────┴── Reverted (returns to creator, requires Action Taken Report)
-```
-
-Roles: Manager (create/submit) → DGM (approve) → GM (approve + digital sign & audit) → TenderOfficer (publish tender) → ProcurementOfficer (select agency) → SiteEngineer (start/complete work) → BillingOfficer (submit bill) → Administrator (archive/complete).
-
 ## Running Tests
 
 ```bash
@@ -150,7 +197,7 @@ cd server
 npm test
 ```
 
-Seeds a golden estimate and asserts the full workflow end-to-end (9 tests).
+Use a dedicated test database for workflows that seed sample records.
 
 ## Common Commands
 
